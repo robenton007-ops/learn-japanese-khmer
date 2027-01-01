@@ -4,6 +4,8 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Insets;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
@@ -15,11 +17,17 @@ import android.os.Looper;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.LinearLayout;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -74,7 +82,83 @@ public class MainActivity extends Activity {
         initTextToSpeech("com.google.android.tts");
 
         webView.addJavascriptInterface(new AndroidTTSBridge(), "AndroidTTS");
-        setContentView(webView);
+
+        Window window = getWindow();
+        if (Build.VERSION.SDK_INT < 35) {
+            window.setStatusBarColor(Color.parseColor("#BE123C"));
+            window.setNavigationBarColor(Color.WHITE);
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController controller = window.getInsetsController();
+            if (controller != null) {
+                controller.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+                controller.setSystemBarsAppearance(
+                    WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+                    WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+                );
+            }
+        }
+
+        LinearLayout rootLayout = new LinearLayout(this);
+        rootLayout.setOrientation(LinearLayout.VERTICAL);
+        rootLayout.setBackgroundColor(Color.parseColor("#BE123C"));
+
+        final View statusSpacer = new View(this);
+        statusSpacer.setBackgroundColor(Color.parseColor("#BE123C"));
+        rootLayout.addView(statusSpacer, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, 0
+        ));
+
+        LinearLayout.LayoutParams webParams = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f
+        );
+        rootLayout.addView(webView, webParams);
+
+        final View navSpacer = new View(this);
+        navSpacer.setBackgroundColor(Color.WHITE);
+        rootLayout.addView(navSpacer, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, 0
+        ));
+
+        rootLayout.setOnApplyWindowInsetsListener((v, insets) -> {
+            int top = 0;
+            int bottom = 0;
+            int left = 0;
+            int right = 0;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                Insets ime = insets.getInsets(WindowInsets.Type.ime());
+                top = bars.top;
+                bottom = Math.max(bars.bottom, ime.bottom);
+                left = bars.left;
+                right = bars.right;
+            } else {
+                top = insets.getSystemWindowInsetTop();
+                bottom = insets.getSystemWindowInsetBottom();
+                left = insets.getSystemWindowInsetLeft();
+                right = insets.getSystemWindowInsetRight();
+            }
+
+            ViewGroup.LayoutParams topLp = statusSpacer.getLayoutParams();
+            if (topLp.height != top) {
+                topLp.height = top;
+                statusSpacer.setLayoutParams(topLp);
+            }
+            ViewGroup.LayoutParams botLp = navSpacer.getLayoutParams();
+            if (botLp.height != bottom) {
+                botLp.height = bottom;
+                navSpacer.setLayoutParams(botLp);
+            }
+            rootLayout.setPadding(left, 0, right, 0);
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                return WindowInsets.CONSUMED;
+            }
+            return insets.consumeSystemWindowInsets();
+        });
+
+        setContentView(rootLayout);
+        rootLayout.requestApplyInsets();
         webView.loadUrl("file:///android_asset/index.html");
     }
 
