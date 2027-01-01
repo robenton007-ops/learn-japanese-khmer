@@ -7,7 +7,8 @@
 - ឬទាញយកពី Repository: [`learn-japanese-khmer.apk`](./learn-japanese-khmer.apk)
 
 ## 🍎 ដំឡើងសម្រាប់ iPhone / iPad (iOS)
-- **ឯកសារដំឡើង iOS (`.mobileconfig`)**: https://robenton007-ops.github.io/learn-japanese-khmer/learn-japanese-khmer.mobileconfig *(បើកក្នុង Safari → Allow → Settings → Profile Downloaded → Install)*
+- **ឯកសារ iOS `.ipa` (Sideloadly / AltStore / SideStore / TrollStore)**: https://raw.githubusercontent.com/robenton007-ops/learn-japanese-khmer/main/learn-japanese-khmer.ipa (ឬ [`learn-japanese-khmer.ipa`](./learn-japanese-khmer.ipa))
+- **ឯកសារដំឡើងដោយផ្ទាល់លើ iPhone (`.mobileconfig`)**: https://robenton007-ops.github.io/learn-japanese-khmer/learn-japanese-khmer.mobileconfig *(បើកក្នុង Safari → Allow → Settings → Profile Downloaded → Install)*
 - **បើក & ដំឡើងផ្ទាល់លើ Safari (PWA Offline)**: https://robenton007-ops.github.io/learn-japanese-khmer/ *(ចុច Share → Add to Home Screen)*
 - **កូដដើម Swift/Xcode (`WKWebView` + `AVSpeechSynthesizer`)**: [`ios-app/`](./ios-app)
 
