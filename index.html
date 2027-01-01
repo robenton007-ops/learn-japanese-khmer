@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="referrer" content="no-referrer" />
   <title>រៀនភាសាជប៉ុន N5–N1 - សំនៀងខ្មែរ</title>
   <meta name="description" content="កម្មវិធីរៀនភាសាជប៉ុនកម្រិត N5 ដល់ N1 សន្ទនាជីវភាព និងការងារនៅជប៉ុន តួអក្សរ Hiragana, Katakana, Kanji និងវេយ្យាករណ៍ ជាមួយសំឡេងអាន" />
   <!-- ប្រើ Font ខ្មែរស្អាតៗពី Google Fonts -->
@@ -1217,8 +1218,9 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
     }
 
-    // មុខងារចាក់សំឡេងជប៉ុន (Android TTS Bridge + Online Fallback + Web Speech API)
+    // មុខងារចាក់សំឡេងជប៉ុន (Android TTS Bridge + Native MP3 Cache + Web Audio Fallback)
     let speechTimer = null;
+    let activeHtmlAudio = null;
 
     window.onAndroidTtsStatus = function(status) {
       const banner = document.getElementById('ttsBanner');
@@ -1228,6 +1230,10 @@
       } else {
         banner.classList.remove('show');
       }
+    };
+
+    window.onAndroidAudioError = function(msg) {
+      showToast('⚠️ ' + msg);
     };
 
     const ttsInstallBtn = document.getElementById('ttsInstallBtn');
@@ -1243,6 +1249,36 @@
       window.onAndroidTtsStatus(window.AndroidTTS.getStatus());
     }
 
+    function playWebAudioFallback(cleanText, rate, sourceEl) {
+      try {
+        if (activeHtmlAudio) {
+          activeHtmlAudio.pause();
+          activeHtmlAudio = null;
+        }
+        const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=' + encodeURIComponent(cleanText);
+        const audio = new Audio(url);
+        audio.playbackRate = rate;
+        activeHtmlAudio = audio;
+        audio.onended = () => {
+          if (sourceEl) sourceEl.classList.remove('speaking');
+        };
+        audio.onerror = () => {
+          if (sourceEl) sourceEl.classList.remove('speaking');
+          showToast('មិនអាចចាក់សំឡេងបានទេ សូមពិនិត្យអ៊ីនធឺណិត ឬប្រើ APK លើទូរស័ព្ទ');
+        };
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            if (sourceEl) sourceEl.classList.remove('speaking');
+            showToast('សូមចុចប៊ូតុងសំឡេងម្តងទៀតដើម្បីអនុញ្ញាតសំឡេង');
+          });
+        }
+      } catch {
+        if (sourceEl) sourceEl.classList.remove('speaking');
+        showToast('មិនអាចចាក់សំឡេងបានទេ');
+      }
+    }
+
     function speakJapanese(text, sourceEl = null) {
       const cleanText = text.split('/')[0].replace(/\(.*?\)/g, '').replace(/（.*?）/g, '').trim();
       const rate = slowSpeech ? 0.65 : 0.95;
@@ -1256,15 +1292,18 @@
           showToast('🔇 សូមបើកសំឡេង Media របស់ទូរស័ព្ទ!');
         } else if (res === 'MISSING_DATA' || res === 'UNSUPPORTED') {
           window.onAndroidTtsStatus(res);
-          showToast('🔊 កំពុងចាក់សំឡេងតាមអ៊ីនធឺណិត...');
         }
-        if (sourceEl) setTimeout(() => sourceEl.classList.remove('speaking'), 1100);
+        if (sourceEl) setTimeout(() => sourceEl.classList.remove('speaking'), 1300);
         return;
       }
 
-      if (!('speechSynthesis' in window)) {
-        if (sourceEl) sourceEl.classList.remove('speaking');
-        showToast('កម្មវិធីរុករកនេះមិនគាំទ្រសំឡេងនិយាយទេ');
+      const hasSpeech = ('speechSynthesis' in window);
+      const voices = hasSpeech ? window.speechSynthesis.getVoices() : [];
+      const jpVoice = voices.find(v => v.lang.toLowerCase() === 'ja-jp')
+        || voices.find(v => v.lang.toLowerCase().startsWith('ja'));
+
+      if (!hasSpeech || !jpVoice) {
+        playWebAudioFallback(cleanText, rate, sourceEl);
         return;
       }
 
@@ -1280,20 +1319,13 @@
         const utterance = new SpeechSynthesisUtterance(cleanText);
         utterance.lang = 'ja-JP';
         utterance.rate = rate;
-
-        const voices = window.speechSynthesis.getVoices();
-        const jpVoice = voices.find(v => v.lang.toLowerCase() === 'ja-jp')
-          || voices.find(v => v.lang.toLowerCase().startsWith('ja'));
-        if (jpVoice) {
-          utterance.voice = jpVoice;
-        }
+        utterance.voice = jpVoice;
 
         utterance.onend = () => {
           if (sourceEl) sourceEl.classList.remove('speaking');
         };
         utterance.onerror = () => {
-          if (sourceEl) sourceEl.classList.remove('speaking');
-          showToast('មិនអាចចាក់សំឡេងនៅក្នុងកម្មវិធីនេះបានទេ (សូមសាកល្បងនៅលើទូរស័ព្ទ/Chrome)');
+          playWebAudioFallback(cleanText, rate, sourceEl);
         };
 
         window.speechSynthesis.speak(utterance);

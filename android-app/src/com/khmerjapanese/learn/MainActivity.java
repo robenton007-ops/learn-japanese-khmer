@@ -7,19 +7,29 @@ import android.content.Intent;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
-import android.net.Uri;
+import android.media.PlaybackParams;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.net.URLEncoder;
-import java.util.HashMap;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Set;
 
 public class MainActivity extends Activity {
@@ -27,8 +37,11 @@ public class MainActivity extends Activity {
     private WebView webView;
     private TextToSpeech tts;
     private MediaPlayer mediaPlayer;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private volatile boolean ttsReady = false;
     private volatile String ttsStatus = "INIT";
+    private volatile String lastText = "";
+    private volatile float lastRate = 0.95f;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -66,35 +79,40 @@ public class MainActivity extends Activity {
     }
 
     private void initTextToSpeech(String enginePackage) {
-        if (tts != null) {
-            try { tts.shutdown(); } catch (Exception ignored) {}
+        final TextToSpeech oldTts = this.tts;
+        if (oldTts != null) {
+            mainHandler.post(() -> {
+                try { oldTts.shutdown(); } catch (Exception ignored) {}
+            });
         }
 
+        final TextToSpeech[] holder = new TextToSpeech[1];
         TextToSpeech.OnInitListener listener = status -> {
-            if (status == TextToSpeech.SUCCESS && tts != null) {
-                configureTtsAudio();
-                int res = tryConfigureJapanese(tts);
-                if (res == TextToSpeech.LANG_AVAILABLE
-                        || res == TextToSpeech.LANG_COUNTRY_AVAILABLE
-                        || res == TextToSpeech.LANG_COUNTRY_VAR_AVAILABLE) {
+            TextToSpeech engine = holder[0];
+            if (status == TextToSpeech.SUCCESS && engine != null) {
+                configureTtsAudio(engine);
+                attachUtteranceListener(engine);
+                int res = tryConfigureJapanese(engine);
+                if (res >= TextToSpeech.LANG_AVAILABLE) {
+                    tts = engine;
                     ttsReady = true;
                     ttsStatus = "READY";
                     notifyWebTtsStatus();
                     return;
                 }
 
-                // If default engine lacked Japanese, try Google TTS engine explicitly
                 if (enginePackage == null) {
-                    initTextToSpeech("com.google.android.tts");
+                    mainHandler.post(() -> initTextToSpeech("com.google.android.tts"));
                     return;
                 }
 
+                tts = engine;
                 ttsReady = false;
                 ttsStatus = (res == TextToSpeech.LANG_MISSING_DATA) ? "MISSING_DATA" : "UNSUPPORTED";
                 notifyWebTtsStatus();
             } else {
                 if (enginePackage == null) {
-                    initTextToSpeech("com.google.android.tts");
+                    mainHandler.post(() -> initTextToSpeech("com.google.android.tts"));
                     return;
                 }
                 ttsReady = false;
@@ -104,61 +122,93 @@ public class MainActivity extends Activity {
         };
 
         if (enginePackage != null) {
-            tts = new TextToSpeech(this, listener, enginePackage);
+            holder[0] = new TextToSpeech(this, listener, enginePackage);
         } else {
-            tts = new TextToSpeech(this, listener);
+            holder[0] = new TextToSpeech(this, listener);
         }
+        this.tts = holder[0];
     }
 
-    private void configureTtsAudio() {
+    private void configureTtsAudio(TextToSpeech engine) {
         try {
-            tts.setAudioAttributes(new AudioAttributes.Builder()
+            engine.setAudioAttributes(new AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                 .build());
         } catch (Exception ignored) {}
     }
 
+    private void attachUtteranceListener(TextToSpeech engine) {
+        engine.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+            @Override
+            public void onStart(String utteranceId) {}
+
+            @Override
+            public void onDone(String utteranceId) {}
+
+            @Override
+            public void onError(String utteranceId) {
+                ttsReady = false;
+                ttsStatus = "MISSING_DATA";
+                notifyWebTtsStatus();
+                playOnlineTtsFallback(lastText, lastRate);
+            }
+
+            @Override
+            public void onError(String utteranceId, int errorCode) {
+                ttsReady = false;
+                ttsStatus = "MISSING_DATA";
+                notifyWebTtsStatus();
+                playOnlineTtsFallback(lastText, lastRate);
+            }
+        });
+    }
+
     private int tryConfigureJapanese(TextToSpeech engine) {
+        try {
+            Set<Voice> voices = engine.getVoices();
+            if (voices != null) {
+                // First pass: look for a genuinely installed offline Japanese voice
+                for (Voice v : voices) {
+                    if (v != null && v.getLocale() != null
+                            && "ja".equalsIgnoreCase(v.getLocale().getLanguage())
+                            && !v.isNetworkConnectionRequired()) {
+                        Set<String> features = v.getFeatures();
+                        boolean notInstalled = (features != null && features.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED));
+                        if (!notInstalled) {
+                            engine.setVoice(v);
+                            return TextToSpeech.LANG_AVAILABLE;
+                        }
+                    }
+                }
+            }
+        } catch (Exception ignored) {}
+
+        // Second pass: only trust setLanguage if engine reports available AND has no notInstalled flag
         Locale[] candidates = new Locale[] {
             Locale.JAPAN,
             Locale.JAPANESE,
             Locale.forLanguageTag("ja-JP")
         };
 
-        int bestResult = TextToSpeech.LANG_NOT_SUPPORTED;
         for (Locale loc : candidates) {
             int r = engine.setLanguage(loc);
             if (r >= TextToSpeech.LANG_AVAILABLE) {
+                try {
+                    Voice active = engine.getVoice();
+                    if (active != null && active.getFeatures() != null
+                            && active.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) {
+                        return TextToSpeech.LANG_MISSING_DATA;
+                    }
+                    if (active != null && active.isNetworkConnectionRequired()) {
+                        return TextToSpeech.LANG_MISSING_DATA;
+                    }
+                } catch (Exception ignored) {}
                 return r;
-            }
-            if (r == TextToSpeech.LANG_MISSING_DATA) {
-                bestResult = r;
             }
         }
 
-        try {
-            Set<Voice> voices = engine.getVoices();
-            if (voices != null) {
-                for (Voice v : voices) {
-                    if (v != null && v.getLocale() != null
-                            && "ja".equalsIgnoreCase(v.getLocale().getLanguage())
-                            && !v.isNetworkConnectionRequired()) {
-                        engine.setVoice(v);
-                        return TextToSpeech.LANG_AVAILABLE;
-                    }
-                }
-                for (Voice v : voices) {
-                    if (v != null && v.getLocale() != null
-                            && "ja".equalsIgnoreCase(v.getLocale().getLanguage())) {
-                        engine.setVoice(v);
-                        return TextToSpeech.LANG_AVAILABLE;
-                    }
-                }
-            }
-        } catch (Exception ignored) {}
-
-        return bestResult;
+        return TextToSpeech.LANG_MISSING_DATA;
     }
 
     private void notifyWebTtsStatus() {
@@ -167,6 +217,12 @@ public class MainActivity extends Activity {
             String js = "if (window.onAndroidTtsStatus) window.onAndroidTtsStatus('" + ttsStatus + "');";
             webView.evaluateJavascript(js, null);
         });
+    }
+
+    private void notifyWebAudioError(String msg) {
+        if (webView == null) return;
+        final String safe = msg.replace("'", "\\'");
+        webView.post(() -> webView.evaluateJavascript("if (window.onAndroidAudioError) window.onAndroidAudioError('" + safe + "');", null));
     }
 
     private boolean isMediaMuted() {
@@ -179,36 +235,107 @@ public class MainActivity extends Activity {
         return false;
     }
 
-    private void playOnlineTtsFallback(String text) {
-        new Thread(() -> {
+    private String sha256Short(String input) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        byte[] hash = md.digest(input.getBytes(StandardCharsets.UTF_8));
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 8; i++) {
+            sb.append(String.format("%02x", hash[i]));
+        }
+        return sb.toString();
+    }
+
+    private void playLocalMp3(File mp3File, float rate) {
+        mainHandler.post(() -> {
             try {
                 if (mediaPlayer != null) {
                     try {
-                        mediaPlayer.stop();
+                        if (mediaPlayer.isPlaying()) mediaPlayer.stop();
                         mediaPlayer.release();
                     } catch (Exception ignored) {}
                     mediaPlayer = null;
                 }
-                String encoded = URLEncoder.encode(text, "UTF-8");
-                String url = "https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=" + encoded;
-
                 MediaPlayer mp = new MediaPlayer();
                 mp.setAudioAttributes(new AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_MEDIA)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                     .build());
-                Map<String, String> headers = new HashMap<>();
-                headers.put("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36");
-                mp.setDataSource(MainActivity.this, Uri.parse(url), headers);
-                mp.setOnPreparedListener(MediaPlayer::start);
-                mp.setOnCompletionListener(MediaPlayer::release);
+                mp.setDataSource(mp3File.getAbsolutePath());
+                mp.prepare();
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    try {
+                        PlaybackParams params = mp.getPlaybackParams();
+                        params.setSpeed(rate);
+                        mp.setPlaybackParams(params);
+                    } catch (Exception ignored) {}
+                }
+                mp.setOnCompletionListener(player -> {
+                    try { player.release(); } catch (Exception ignored) {}
+                });
                 mp.setOnErrorListener((player, what, extra) -> {
                     try { player.release(); } catch (Exception ignored) {}
+                    notifyWebAudioError("មិនអាចចាក់ឯកសារសំឡេងបានទេ");
                     return true;
                 });
                 mediaPlayer = mp;
-                mp.prepareAsync();
-            } catch (Exception ignored) {}
+                mp.start();
+            } catch (Exception e) {
+                notifyWebAudioError("កំហុសក្នុងការចាក់សំឡេង៖ " + e.getMessage());
+            }
+        });
+    }
+
+    private void playOnlineTtsFallback(String text, float rate) {
+        if (text == null || text.trim().isEmpty()) return;
+        new Thread(() -> {
+            try {
+                String key = sha256Short(text);
+                File cacheDir = new File(getCacheDir(), "tts_cache");
+                if (!cacheDir.exists()) cacheDir.mkdirs();
+                File mp3File = new File(cacheDir, "jp_" + key + ".mp3");
+
+                if (!mp3File.exists() || mp3File.length() < 200) {
+                    String encoded = URLEncoder.encode(text, "UTF-8").replace("+", "%20");
+                    String urlStr = "https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=" + encoded;
+                    HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
+                    conn.setRequestMethod("GET");
+                    conn.setConnectTimeout(8000);
+                    conn.setReadTimeout(8000);
+                    conn.setInstanceFollowRedirects(true);
+                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36");
+
+                    int code = conn.getResponseCode();
+                    if (code != 200) {
+                        conn.disconnect();
+                        notifyWebAudioError("មិនអាចទាញសំឡេងតាមអ៊ីនធឺណិតបានទេ (HTTP " + code + ")");
+                        return;
+                    }
+
+                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                    try (InputStream is = conn.getInputStream()) {
+                        byte[] buf = new byte[4096];
+                        int n;
+                        while ((n = is.read(buf)) != -1) {
+                            baos.write(buf, 0, n);
+                        }
+                    }
+                    conn.disconnect();
+
+                    byte[] audioBytes = baos.toByteArray();
+                    if (audioBytes.length < 200) {
+                        notifyWebAudioError("ទិន្នន័យសំឡេងមិនគ្រប់គ្រាន់");
+                        return;
+                    }
+
+                    try (FileOutputStream fos = new FileOutputStream(mp3File)) {
+                        fos.write(audioBytes);
+                    }
+                }
+
+                playLocalMp3(mp3File, rate);
+            } catch (Exception e) {
+                notifyWebAudioError("សូមភ្ជាប់អ៊ីនធឺណិត ឬដំឡើងសំឡេងជប៉ុន Offline");
+            }
         }).start();
     }
 
@@ -234,23 +361,26 @@ public class MainActivity extends Activity {
             if (isMediaMuted()) {
                 return "MUTED";
             }
+            final float safeRate = (rate >= 0.4f && rate <= 1.5f) ? rate : 0.95f;
+            lastText = text;
+            lastRate = safeRate;
+
             if (tts != null && ttsReady) {
-                final float safeRate = rate > 0.1f ? rate : 0.95f;
-                runOnUiThread(() -> {
+                mainHandler.post(() -> {
                     try {
                         tts.setSpeechRate(safeRate);
                         int res = tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "jp_" + System.currentTimeMillis());
                         if (res != TextToSpeech.SUCCESS) {
-                            playOnlineTtsFallback(text);
+                            playOnlineTtsFallback(text, safeRate);
                         }
                     } catch (Exception e) {
-                        playOnlineTtsFallback(text);
+                        playOnlineTtsFallback(text, safeRate);
                     }
                 });
                 return "OK";
             }
-            // Fallback to online TTS audio stream when offline Japanese TTS data is missing
-            playOnlineTtsFallback(text);
+
+            playOnlineTtsFallback(text, safeRate);
             return ttsStatus;
         }
 
@@ -266,7 +396,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void installJapaneseVoice() {
-            runOnUiThread(() -> {
+            mainHandler.post(() -> {
                 try {
                     Intent installIntent = new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA);
                     startActivity(installIntent);
@@ -278,7 +408,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void openTTSSettings() {
-            runOnUiThread(() -> {
+            mainHandler.post(() -> {
                 try {
                     Intent intent = new Intent("com.android.settings.TTS_SETTINGS");
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -303,8 +433,10 @@ public class MainActivity extends Activity {
             try { mediaPlayer.release(); } catch (Exception ignored) {}
         }
         if (tts != null) {
-            tts.stop();
-            tts.shutdown();
+            try {
+                tts.stop();
+                tts.shutdown();
+            } catch (Exception ignored) {}
         }
         if (webView != null) {
             webView.destroy();
