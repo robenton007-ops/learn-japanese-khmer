@@ -1,0 +1,17 @@
+name: LearnJapaneseKhmer
+options:
+  bundleIdPrefix: com.khmerjapanese
+targets:
+  LearnJapaneseKhmer:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: LearnJapaneseKhmer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.khmerjapanese.learn
+        MARKETING_VERSION: "2.2.1"
+        CURRENT_PROJECT_VERSION: "8"
+        INFOPLIST_FILE: LearnJapaneseKhmer/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"

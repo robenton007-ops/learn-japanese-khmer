@@ -2,8 +2,15 @@
 <html lang="km">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="រៀនជប៉ុន" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#be123c" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <title>រៀនភាសាជប៉ុន N5–N1 - សំនៀងខ្មែរ</title>
   <meta name="description" content="កម្មវិធីរៀនភាសាជប៉ុនកម្រិត N5 ដល់ N1 សន្ទនាជីវភាព និងការងារនៅជប៉ុន តួអក្សរ Hiragana, Katakana, Kanji និងវេយ្យាករណ៍ ជាមួយសំឡេងអាន" />
   <!-- ប្រើ Font ខ្មែរស្អាតៗពី Google Fonts -->
@@ -40,7 +47,7 @@
       font-family: 'Kantumruy Pro', 'Noto Sans JP', sans-serif;
       background-color: var(--bg);
       color: var(--text-dark);
-      padding-bottom: 92px; /* ទុកកន្លែងសម្រាប់ Bottom Nav */
+      padding-bottom: calc(92px + env(safe-area-inset-bottom)); /* ទុកកន្លែងសម្រាប់ Bottom Nav */
       min-height: 100vh;
     }
 
@@ -48,7 +55,7 @@
     header {
       background: linear-gradient(135deg, #be123c, #e11d48);
       color: white;
-      padding: 16px 16px 14px;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 14px;
       border-bottom-left-radius: 20px;
       border-bottom-right-radius: 20px;
       box-shadow: 0 4px 14px rgba(225, 29, 72, 0.22);
@@ -2368,6 +2375,14 @@
       document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
       if (sourceEl) sourceEl.classList.add('speaking');
 
+      if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.iosTTS) {
+        try {
+          window.webkit.messageHandlers.iosTTS.postMessage({ text: cleanText, rate: rate });
+          if (sourceEl) setTimeout(() => sourceEl.classList.remove('speaking'), 1300);
+          return;
+        } catch {}
+      }
+
       if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
         const res = String(window.AndroidTTS.speak(cleanText, rate));
         if (res === 'MUTED') {
@@ -2379,12 +2394,13 @@
         return;
       }
 
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       const hasSpeech = ('speechSynthesis' in window);
       const voices = hasSpeech ? window.speechSynthesis.getVoices() : [];
       const jpVoice = voices.find(v => v.lang.toLowerCase() === 'ja-jp')
         || voices.find(v => v.lang.toLowerCase().startsWith('ja'));
 
-      if (!hasSpeech || !jpVoice) {
+      if (!hasSpeech || (!jpVoice && !isIOS)) {
         playWebAudioFallback(cleanText, rate, sourceEl);
         return;
       }
@@ -2396,12 +2412,11 @@
         }
       } catch {}
 
-      clearTimeout(speechTimer);
-      speechTimer = setTimeout(() => {
+      const doSpeak = () => {
         const utterance = new SpeechSynthesisUtterance(cleanText);
         utterance.lang = 'ja-JP';
         utterance.rate = rate;
-        utterance.voice = jpVoice;
+        if (jpVoice) utterance.voice = jpVoice;
 
         utterance.onend = () => {
           if (sourceEl) sourceEl.classList.remove('speaking');
@@ -2411,7 +2426,14 @@
         };
 
         window.speechSynthesis.speak(utterance);
-      }, 45);
+      };
+
+      clearTimeout(speechTimer);
+      if (isIOS) {
+        doSpeak();
+      } else {
+        speechTimer = setTimeout(doSpeak, 45);
+      }
     }
 
     if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
@@ -2963,6 +2985,12 @@
     renderFavorites();
     renderQuizFilters();
     loadQuizQuestion();
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

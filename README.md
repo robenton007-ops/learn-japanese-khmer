@@ -2,9 +2,14 @@
 
 កម្មវិធីទូរស័ព្ទ Android និង Web App សម្រាប់រៀនភាសាជប៉ុនកម្រិត **N5 ដល់ N1** រួមជាមួយសន្ទនាគ្រប់ប្រភេទសម្រាប់ការរស់នៅ និងធ្វើការនៅប្រទេសជប៉ុន ជាមួយសំនៀងអានជាភាសាខ្មែរ អត្ថន័យខ្មែរ និងសំឡេងអានជប៉ុន។
 
-## 📥 ទាញយកឯកសារ APK (v2.2.0)
+## 📥 ទាញយកឯកសារ Android APK (v2.2.0)
 - **តំណទាញយកផ្ទាល់ (Direct Download)**: https://raw.githubusercontent.com/robenton007-ops/learn-japanese-khmer/main/learn-japanese-khmer.apk
 - ឬទាញយកពី Repository: [`learn-japanese-khmer.apk`](./learn-japanese-khmer.apk)
+
+## 🍎 ដំឡើងសម្រាប់ iPhone / iPad (iOS)
+- **ឯកសារដំឡើង iOS (`.mobileconfig`)**: https://robenton007-ops.github.io/learn-japanese-khmer/learn-japanese-khmer.mobileconfig *(បើកក្នុង Safari → Allow → Settings → Profile Downloaded → Install)*
+- **បើក & ដំឡើងផ្ទាល់លើ Safari (PWA Offline)**: https://robenton007-ops.github.io/learn-japanese-khmer/ *(ចុច Share → Add to Home Screen)*
+- **កូដដើម Swift/Xcode (`WKWebView` + `AVSpeechSynthesizer`)**: [`ios-app/`](./ios-app)
 
 ## ✨ មុខងារសំខាន់ៗ (v2.2.0)
 - **សន្ទនាគ្រប់ប្រភេទសម្រាប់រស់នៅ & ធ្វើការនៅជប៉ុន (៨១១ ប្រយោគ • ១៣ ប្រភេទ)**:

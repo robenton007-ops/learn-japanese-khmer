@@ -1,0 +1,29 @@
+{
+  "name": "រៀនភាសាជប៉ុន N5–N1 - សំនៀងខ្មែរ",
+  "short_name": "រៀនជប៉ុន",
+  "description": "កម្មវិធីរៀនភាសាជប៉ុនកម្រិត N5 ដល់ N1 សន្ទនា ៨១១ ប្រយោគ វេយ្យាករណ៍ ២២៥ ទម្រង់ និងសៀវភៅថ្នាក់ទី ១",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#be123c",
+  "lang": "km",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
