@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>រៀនភាសាជប៉ុន - សំនៀងខ្មែរ</title>
+  <meta name="description" content="កម្មវិធីរៀនភាសាជប៉ុនជាមួយសំនៀងខ្មែរ អត្ថន័យខ្មែរ តួអក្សរ Hiragana, Katakana, Kanji N5 និងសំឡេងអានច្បាស់ៗ" />
+  <!-- ប្រើ Font ខ្មែរស្អាតៗពី Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #e11d48; /* ពណ៌ក្រហមជប៉ុន */
+      --primary-dark: #be123c;
+      --primary-light: #fff1f2;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Kantumruy Pro', 'Noto Sans JP', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-dark);
+      padding-bottom: 90px; /* ទុកកន្លែងសម្រាប់ Bottom Nav */
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      color: white;
+      padding: 18px 16px 16px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.3;
+    }
+
+    header p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .speed-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .speed-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .speed-btn.slow {
+      background: white;
+      color: var(--primary-dark);
+    }
+
+    /* Container */
+    .container {
+      padding: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Search & Filter */
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .chips-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Card ទូទៅ */
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+
+    .card:active {
+      transform: scale(0.99);
+    }
+
+    .card.speaking {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.12);
+    }
+
+    .card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .jp-text {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .romaji {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .kh-sound {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 7px;
+      background: var(--primary-light);
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .kh-meaning {
+      font-size: 0.94rem;
+      color: #334155;
+      margin-top: 7px;
+      line-height: 1.45;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Kanji N5 Card */
+    .kanji-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .kanji-card.speaking {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.12);
+    }
+
+    .kanji-box {
+      width: 66px;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .kanji-glyph {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      background: var(--primary-light);
+      border: 1px solid #fecdd3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .kanji-strokes {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .kanji-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .kanji-meaning {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .kanji-readings {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .reading-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+
+    .tag-on {
+      background: var(--accent-light);
+      color: #0369a1;
+    }
+
+    .tag-kun {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .kanji-example {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .kanji-example strong {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text-dark);
+    }
+
+    .kanji-ex-sound {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* ប៊ូតុងចាក់សំឡេង */
+    .play-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(225, 29, 72, 0.25);
+      transition: transform 0.15s, background 0.15s;
+      font-size: 1.1rem;
+    }
+
+    .play-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .play-btn:active {
+      transform: scale(0.92);
+    }
+
+    .fav-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      line-height: 1;
+      transition: transform 0.15s, color 0.15s;
+    }
+
+    .fav-btn.saved {
+      color: #f59e0b;
+    }
+
+    .fav-btn:active {
+      transform: scale(1.2);
+    }
+
+    /* Kana Grid */
+    .kana-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--card-bg);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .kana-toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .kana-toggle-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .kana-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .kana-cell {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+
+    .kana-cell:active {
+      transform: scale(0.95);
+    }
+
+    .kana-cell.speaking {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .kana-cell.empty {
+      background: transparent;
+      border: 1px dashed #e2e8f0;
+      cursor: default;
+      opacity: 0.4;
+    }
+
+    .kana-char {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+    }
+
+    .kana-romaji {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .kana-kh {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    /* Quiz */
+    .quiz-mode-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card-bg);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .quiz-mode-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-mode-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .quiz-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .quiz-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .quiz-prompt {
+      text-align: center;
+      padding: 18px 12px;
+      background: var(--bg);
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-jp {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .quiz-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .quiz-listen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .quiz-opt.correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 22px;
+    }
+
+    .quiz-next-btn {
+      width: 100%;
+      margin-top: 12px;
+      background: var(--text-dark);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    .quiz-next-btn.show {
+      display: block;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--card-bg);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Toast notice for TTS */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: white;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 2px calc(8px + env(safe-area-inset-bottom));
+      z-index: 150;
+    }
+
+    .nav-item {
+      flex: 1;
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 2px;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: color 0.15s;
+      min-width: 0;
+    }
+
+    .nav-item .nav-icon {
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>🇯🇵 រៀនភាសាជប៉ុន - សំនៀងខ្មែរ</h1>
+        <p>រៀនពាក្យ តួអក្សរ Kanji N5 និងសំឡេងអានជប៉ុន</p>
+      </div>
+      <button id="speedToggle" class="speed-btn" type="button" aria-label="ប្តូរល្បឿនសំឡេង">
+        🐢 យឺត: បិទ
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Tab 1: ពាក្យ និងប្រយោគប្រចាំថ្ងៃ -->
+    <section id="tab-phrases" class="tab-panel active">
+      <div class="section-title">
+        <span>ឃ្លា និងប្រយោគប្រចាំថ្ងៃ</span>
+        <span id="phraseCount" class="badge">0 ឃ្លា</span>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="ស្វែងរកពាក្យជប៉ុន Romaji ឬអត្ថន័យខ្មែរ..."
+        />
+      </div>
+
+      <div id="categoryChips" class="chips-row"></div>
+      <div id="phraseList"></div>
+    </section>
+
+    <!-- Tab 2: តួអក្សរជប៉ុន (Hiragana & Katakana) -->
+    <section id="tab-kana" class="tab-panel">
+      <div class="section-title">
+        <span>តារាងតួអក្សរជប៉ុន</span>
+        <span id="kanaBadge" class="badge">Hiragana</span>
+      </div>
+
+      <div class="kana-toggle">
+        <button id="btnHiragana" class="kana-toggle-btn active" type="button">ហ៊ីរ៉ាហ្គាណា (あ)</button>
+        <button id="btnKatakana" class="kana-toggle-btn" type="button">កាតាកាណា (ア)</button>
+      </div>
+
+      <div id="kanaGrid" class="kana-grid"></div>
+    </section>
+
+    <!-- Tab 3: Kanji កម្រិត N5 -->
+    <section id="tab-kanji" class="tab-panel">
+      <div class="section-title">
+        <span>មេរៀន Kanji កម្រិត N5</span>
+        <span id="kanjiCount" class="badge">0 អក្សរ</span>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          id="kanjiSearchInput"
+          class="search-input"
+          type="search"
+          placeholder="ស្វែងរក Kanji អាន ឬអត្ថន័យខ្មែរ..."
+        />
+      </div>
+
+      <div id="kanjiCategoryChips" class="chips-row"></div>
+      <div id="kanjiList"></div>
+    </section>
+
+    <!-- Tab 4: លេខ និងថ្ងៃ -->
+    <section id="tab-numbers" class="tab-panel">
+      <div class="section-title">
+        <span>លេខរាប់ និងថ្ងៃក្នុងសប្តាហ៍</span>
+        <span class="badge">មូលដ្ឋានគ្រឹះ</span>
+      </div>
+      <div id="numberList"></div>
+    </section>
+
+    <!-- Tab 5: សំណួរសាកល្បង -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="section-title">
+        <span>សាកល្បងចំណេះដឹង</span>
+        <span class="badge">ស្តាប់ &amp; ជ្រើសរើស</span>
+      </div>
+
+      <div class="quiz-mode-row">
+        <button class="quiz-mode-btn active" data-mode="all" type="button">ទាំងអស់</button>
+        <button class="quiz-mode-btn" data-mode="phrases" type="button">ពាក្យប្រចាំថ្ងៃ</button>
+        <button class="quiz-mode-btn" data-mode="kanji" type="button">Kanji N5</button>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-stats">
+          <span id="quizScore">ពិន្ទុ: 0 / 0</span>
+          <span id="quizStreak">ជាប់គ្នា: 0 🔥</span>
+        </div>
+
+        <div class="quiz-prompt">
+          <div id="quizJp" class="quiz-jp">こんにちは</div>
+          <div id="quizRomaji" class="quiz-sub">Konnichiwa • កូននីឈីវ៉ា</div>
+          <button id="quizSpeakBtn" class="quiz-listen-btn" type="button">
+            🔊 ស្តាប់សំឡេងម្តងទៀត
+          </button>
+        </div>
+
+        <div id="quizOptions" class="quiz-options"></div>
+        <div id="quizFeedback" class="quiz-feedback"></div>
+        <button id="quizNextBtn" class="quiz-next-btn" type="button">សំណួរបន្ទាប់ →</button>
+      </div>
+    </section>
+
+    <!-- Tab 6: ចំណូលចិត្ត -->
+    <section id="tab-favorites" class="tab-panel">
+      <div class="section-title">
+        <span>ពាក្យ និង Kanji ដែលបានរក្សាទុក</span>
+        <span id="favCount" class="badge">0 មុខ</span>
+      </div>
+      <div id="favList"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="ម៉ឺនុយខាងក្រោម">
+    <button class="nav-item active" data-tab="tab-phrases" type="button">
+      <span class="nav-icon">💬</span>
+      <span>ពាក្យ</span>
+    </button>
+    <button class="nav-item" data-tab="tab-kana" type="button">
+      <span class="nav-icon">あ</span>
+      <span>តួអក្សរ</span>
+    </button>
+    <button class="nav-item" data-tab="tab-kanji" type="button">
+      <span class="nav-icon">漢</span>
+      <span>Kanji N5</span>
+    </button>
+    <button class="nav-item" data-tab="tab-numbers" type="button">
+      <span class="nav-icon">🔢</span>
+      <span>លេខ</span>
+    </button>
+    <button class="nav-item" data-tab="tab-quiz" type="button">
+      <span class="nav-icon">🎯</span>
+      <span>សំណួរ</span>
+    </button>
+    <button class="nav-item" data-tab="tab-favorites" type="button">
+      <span class="nav-icon">⭐</span>
+      <span>រក្សាទុក</span>
+    </button>
+  </nav>
+
+  <script>
+    // ទិន្នន័យពាក្យ និងប្រយោគជប៉ុន
+    const CATEGORIES = [
+      { id: 'all', label: 'ទាំងអស់' },
+      { id: 'greetings', label: 'សួរស្តី' },
+      { id: 'polite', label: 'ការសន្ទនា' },
+      { id: 'food', label: 'អាហារ' },
+      { id: 'travel', label: 'ធ្វើដំណើរ & ទិញឥវ៉ាន់' }
+    ];
+
+    const PHRASES = [
+      { id: 'p1', cat: 'greetings', jp: 'おはようございます', romaji: 'Ohayou gozaimasu', khSound: 'អូហាយ៉ូ ហ្គោហ្សៃម៉ាសឹ', khMeaning: 'អរុណសួស្តី (ផ្លូវការ)' },
+      { id: 'p2', cat: 'greetings', jp: 'こんにちは', romaji: 'Konnichiwa', khSound: 'កូននីឈីវ៉ា', khMeaning: 'សួស្តី (ពេលថ្ងៃ)' },
+      { id: 'p3', cat: 'greetings', jp: 'こんばんは', romaji: 'Konbanwa', khSound: 'កូនបានវ៉ា', khMeaning: 'សួស្តីពេលល្ងាច' },
+      { id: 'p4', cat: 'greetings', jp: 'おやすみなさい', romaji: 'Oyasuminasai', khSound: 'អូយ៉ាស៊ុមីណាសៃ', khMeaning: 'រាត្រីសួស្តី / សុបិន្តល្អ' },
+      { id: 'p5', cat: 'greetings', jp: 'さようなら', romaji: 'Sayounara', khSound: 'សាយ៉ូណារ៉ា', khMeaning: 'លាហើយ' },
+      { id: 'p6', cat: 'greetings', jp: 'またね', romaji: 'Mata ne', khSound: 'ម៉ាតា ណេ', khMeaning: 'ជួបគ្នាពេលក្រោយណា (ស្និទ្ធស្នាល)' },
+      { id: 'p7', cat: 'greetings', jp: 'お元気ですか', romaji: 'Ogenki desu ka', khSound: 'អូហ្គេនគី ដេសឹ កា', khMeaning: 'តើអ្នកសុខសប្បាយជាទេ?' },
+      { id: 'p8', cat: 'greetings', jp: 'はい、元気です', romaji: 'Hai, genki desu', khSound: 'ហៃ ហ្គេនគី ដេសឹ', khMeaning: 'បាទ/ចាស ខ្ញុំសុខសប្បាយទេ' },
+
+      { id: 'p9', cat: 'polite', jp: 'ありがとうございます', romaji: 'Arigatou gozaimasu', khSound: 'អារីហ្កាតូ ហ្គោហ្សៃម៉ាសឹ', khMeaning: 'សូមអរគុណច្រើន (ផ្លូវការ)' },
+      { id: 'p10', cat: 'polite', jp: 'どういたしまして', romaji: 'Dou itashimashite', khSound: 'ដូ អ៊ីតាឈីម៉ាឈីតេ', khMeaning: 'មិនអីទេ / ដោយក្តីរីករាយ' },
+      { id: 'p11', cat: 'polite', jp: 'すみません', romaji: 'Sumimasen', khSound: 'ស៊ុមីម៉ាសេន', khMeaning: 'សូមទោស / សុំអនុញ្ញាតសួរ' },
+      { id: 'p12', cat: 'polite', jp: 'ごめんなさい', romaji: 'Gomennasai', khSound: 'ហ្គោមេនណាសៃ', khMeaning: 'ខ្ញុំសុំទោស' },
+      { id: 'p13', cat: 'polite', jp: 'お願いします', romaji: 'Onegaishimasu', khSound: 'អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'សូមមេត្តា / សូមជួយផង' },
+      { id: 'p14', cat: 'polite', jp: 'わかりました', romaji: 'Wakarimashita', khSound: 'វ៉ាការីម៉ាឈីតា', khMeaning: 'ខ្ញុំយល់ហើយ' },
+      { id: 'p15', cat: 'polite', jp: 'わかりません', romaji: 'Wakarimasen', khSound: 'វ៉ាការីម៉ាសេន', khMeaning: 'ខ្ញុំមិនយល់ទេ' },
+      { id: 'p16', cat: 'polite', jp: 'もう一度お願いします', romaji: 'Mou ichido onegaishimasu', khSound: 'ម៉ូ អ៊ីឈីដុ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'សូមនិយាយម្តងទៀត' },
+
+      { id: 'p17', cat: 'food', jp: 'いただきます', romaji: 'Itadakimasu', khSound: 'អ៊ីតាដាគីម៉ាសឹ', khMeaning: 'សូមអនុញ្ញាតពិសា (មុនញ៉ាំអាហារ)' },
+      { id: 'p18', cat: 'food', jp: 'ごちそうさまでした', romaji: 'Gochisousama deshita', khSound: 'ហ្គោឈីសូសាម៉ា ដេឈីតា', khMeaning: 'អរគុណសម្រាប់អាហារ (ក្រោយញ៉ាំរួច)' },
+      { id: 'p19', cat: 'food', jp: 'おいしいです', romaji: 'Oishii desu', khSound: 'អូអ៊ីឈី ដេសឹ', khMeaning: 'ឆ្ងាញ់ណាស់' },
+      { id: 'p20', cat: 'food', jp: 'お水をお願いします', romaji: 'Omizu wo onegaishimasu', khSound: 'អូមីហ្ស៊ុ អូ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'សូមទឹកមួយកែវ' },
+      { id: 'p21', cat: 'food', jp: 'メニューをください', romaji: 'Menyuu wo kudasai', khSound: 'មេនញូ អូ គុដាសៃ', khMeaning: 'សូមមើលបញ្ជីមុខម្ហូប' },
+      { id: 'p22', cat: 'food', jp: 'お会計お願いします', romaji: 'Okaikei onegaishimasu', khSound: 'អូកៃកេ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'សូមគិតលុយ' },
+
+      { id: 'p23', cat: 'travel', jp: 'これはいくらですか', romaji: 'Kore wa ikura desu ka', khSound: 'កូរ៉េ វ៉ា អ៊ីគុរ៉ា ដេសឹ កា', khMeaning: 'តើនេះថ្លៃប៉ុន្មាន?' },
+      { id: 'p24', cat: 'travel', jp: 'これをください', romaji: 'Kore wo kudasai', khSound: 'កូរ៉េ អូ គុដាសៃ', khMeaning: 'សូមយកមួយនេះ' },
+      { id: 'p25', cat: 'travel', jp: 'トイレはどこですか', romaji: 'Toire wa doko desu ka', khSound: 'តូអ៊ីរ៉េ វ៉ា ដូកូ ដេសឹ កា', khMeaning: 'តើបន្ទប់ទឹកនៅឯណា?' },
+      { id: 'p26', cat: 'travel', jp: '駅はどこですか', romaji: 'Eki wa doko desu ka', khSound: 'អេគី វ៉ា ដូកូ ដេសឹ កា', khMeaning: 'តើស្ថានីយ៍រថភ្លើងនៅឯណា?' },
+      { id: 'p27', cat: 'travel', jp: '助けてください', romaji: 'Tasukete kudasai', khSound: 'តាស៊ុគិតេ គុដាសៃ', khMeaning: 'សូមជួយផង!' },
+      { id: 'p28', cat: 'travel', jp: '大丈夫です', romaji: 'Daijoubu desu', khSound: 'ដៃចូប៊ុ ដេសឹ', khMeaning: 'មិនអីទេ / អូខេ' }
+    ];
+
+    // តារាងតួអក្សរ Hiragana & Katakana (46 តួមូលដ្ឋាន)
+    const KANA_DATA = [
+      { h: 'あ', k: 'ア', r: 'a', kh: 'អា' }, { h: 'い', k: 'イ', r: 'i', kh: 'អ៊ី' }, { h: 'う', k: 'ウ', r: 'u', kh: 'អ៊ុ' }, { h: 'え', k: 'エ', r: 'e', kh: 'អេ' }, { h: 'お', k: 'オ', r: 'o', kh: 'អូ' },
+      { h: 'か', k: 'カ', r: 'ka', kh: 'កា' }, { h: 'き', k: 'キ', r: 'ki', kh: 'គី' }, { h: 'く', k: 'ク', r: 'ku', kh: 'គុ' }, { h: 'け', k: 'ケ', r: 'ke', kh: 'កេ' }, { h: 'こ', k: 'コ', r: 'ko', kh: 'កូ' },
+      { h: 'さ', k: 'サ', r: 'sa', kh: 'សា' }, { h: 'し', k: 'シ', r: 'shi', kh: 'ឈី' }, { h: 'す', k: 'ス', r: 'su', kh: 'ស៊ុ' }, { h: 'せ', k: 'セ', r: 'se', kh: 'សេ' }, { h: 'そ', k: 'ソ', r: 'so', kh: 'សូ' },
+      { h: 'た', k: 'タ', r: 'ta', kh: 'តា' }, { h: 'ち', k: 'チ', r: 'chi', kh: 'ឈី' }, { h: 'つ', k: 'ツ', r: 'tsu', kh: 'ស៊ឹ' }, { h: 'て', k: 'テ', r: 'te', kh: 'តេ' }, { h: 'と', k: 'ト', r: 'to', kh: 'តូ' },
+      { h: 'な', k: 'ナ', r: 'na', kh: 'ណា' }, { h: 'に', k: 'ニ', r: 'ni', kh: 'នី' }, { h: 'ぬ', k: 'ヌ', r: 'nu', kh: 'នុ' }, { h: 'ね', k: 'ネ', r: 'ne', kh: 'ណេ' }, { h: 'の', k: 'ノ', r: 'no', kh: 'ណូ' },
+      { h: 'は', k: 'ハ', r: 'ha', kh: 'ហា' }, { h: 'ひ', k: 'ヒ', r: 'hi', kh: 'ហ៊ី' }, { h: 'ふ', k: 'フ', r: 'fu', kh: 'ហ៊្វុ' }, { h: 'へ', k: 'ヘ', r: 'he', kh: 'ហេ' }, { h: 'ほ', k: 'ホ', r: 'ho', kh: 'ហូ' },
+      { h: 'ま', k: 'マ', r: 'ma', kh: 'ម៉ា' }, { h: 'み', k: 'ミ', r: 'mi', kh: 'មី' }, { h: 'む', k: 'ム', r: 'mu', kh: 'មុ' }, { h: 'め', k: 'メ', r: 'me', kh: 'មេ' }, { h: 'も', k: 'モ', r: 'mo', kh: 'ម៉ូ' },
+      { h: 'や', k: 'ヤ', r: 'ya', kh: 'យ៉ា' }, null, { h: 'ゆ', k: 'ユ', r: 'yu', kh: 'យុ' }, null, { h: 'よ', k: 'ヨ', r: 'yo', kh: 'យ៉ូ' },
+      { h: 'ら', k: 'ラ', r: 'ra', kh: 'រ៉ា' }, { h: 'り', k: 'リ', r: 'ri', kh: 'រី' }, { h: 'る', k: 'ル', r: 'ru', kh: 'រុ' }, { h: 'れ', k: 'レ', r: 're', kh: 'រ៉េ' }, { h: 'ろ', k: 'ロ', r: 'ro', kh: 'រ៉ូ' },
+      { h: 'わ', k: 'ワ', r: 'wa', kh: 'វ៉ា' }, null, null, null, { h: 'を', k: 'ヲ', r: 'wo', kh: 'អូ' },
+      { h: 'ん', k: 'ン', r: 'n', kh: 'ន' }, null, null, null, null
+    ];
+
+    // ប្រភេទ និងទិន្នន័យ Kanji កម្រិត JLPT N5
+    const KANJI_CATEGORIES = [
+      { id: 'all', label: 'ទាំងអស់' },
+      { id: 'nature', label: 'ធម្មជាតិ & ពេលវេលា' },
+      { id: 'people', label: 'មនុស្ស & រាងកាយ' },
+      { id: 'place', label: 'ទិសដៅ & កន្លែង' },
+      { id: 'action', label: 'កិរិយាសព្ទ & គុណនាម' }
+    ];
+
+    const KANJI_N5 = [
+      // ធម្មជាតិ & ពេលវេលា
+      { id: 'k1', cat: 'nature', kanji: '日', strokes: 4, on: 'ニチ・ジツ (នីឈិ / ជិតស៊ឹ)', kun: 'ひ・か (ហ៊ី / កា)', khMeaning: 'ថ្ងៃ / ព្រះអាទិត្យ', exWord: '日本', exKana: 'にほん', exRomaji: 'Nihon', exKhSound: 'នីហុង', exKhMeaning: 'ប្រទេសជប៉ុន' },
+      { id: 'k2', cat: 'nature', kanji: '月', strokes: 4, on: 'ゲツ・ガツ (ហ្គេតស៊ឹ / ហ្កាតស៊ឹ)', kun: 'つき (ត្ស៊ឹគី)', khMeaning: 'ខែ / ព្រះច័ន្ទ', exWord: '今月', exKana: 'こんげつ', exRomaji: 'Kongetsu', exKhSound: 'កូនហ្គេតស៊ឹ', exKhMeaning: 'ខែនេះ' },
+      { id: 'k3', cat: 'nature', kanji: '火', strokes: 4, on: 'カ (កា)', kun: 'ひ (ហ៊ី)', khMeaning: 'ភ្លើង', exWord: '火曜日', exKana: 'かようび', exRomaji: 'Kayoubi', exKhSound: 'កាយ៉ូប៊ី', exKhMeaning: 'ថ្ងៃអង្គារ' },
+      { id: 'k4', cat: 'nature', kanji: '水', strokes: 4, on: 'スイ (ស៊ុយ)', kun: 'みず (មីហ្ស៊ុ)', khMeaning: 'ទឹក', exWord: 'お水', exKana: 'おみず', exRomaji: 'Omizu', exKhSound: 'អូមីហ្ស៊ុ', exKhMeaning: 'ទឹកផឹក' },
+      { id: 'k5', cat: 'nature', kanji: '木', strokes: 4, on: 'モク・ボク (ម៉ូគុ / បូគុ)', kun: 'き (គី)', khMeaning: 'ដើមឈើ / ឈើ', exWord: '木曜日', exKana: 'もくようび', exRomaji: 'Mokuyoubi', exKhSound: 'ម៉ូគុយ៉ូប៊ី', exKhMeaning: 'ថ្ងៃព្រហស្បតិ៍' },
+      { id: 'k6', cat: 'nature', kanji: '金', strokes: 8, on: 'キン・コン (គីន / កូន)', kun: 'かね (កាណេ)', khMeaning: 'មាស / លុយ', exWord: 'お金', exKana: 'おかね', exRomaji: 'Okane', exKhSound: 'អូកាណេ', exKhMeaning: 'លុយ / ប្រាក់' },
+      { id: 'k7', cat: 'nature', kanji: '土', strokes: 3, on: 'ド・ト (ដូ / តូ)', kun: 'つち (ត្ស៊ឹឈី)', khMeaning: 'ដី', exWord: '土曜日', exKana: 'どようび', exRomaji: 'Doyoubi', exKhSound: 'ដូយ៉ូប៊ី', exKhMeaning: 'ថ្ងៃសៅរ៍' },
+      { id: 'k8', cat: 'nature', kanji: '山', strokes: 3, on: 'サン (សាន់)', kun: 'やま (យ៉ាម៉ា)', khMeaning: 'ភ្នំ', exWord: '富士山', exKana: 'ふじさん', exRomaji: 'Fujisan', exKhSound: 'ហ៊្វុជីសាន់', exKhMeaning: 'ភ្នំហ៊្វុជី' },
+      { id: 'k9', cat: 'nature', kanji: '川', strokes: 3, on: 'セン (សេន)', kun: 'かわ (កាវ៉ា)', khMeaning: 'ទន្លេ / ស្ទឹង', exWord: '川', exKana: 'かわ', exRomaji: 'Kawa', exKhSound: 'កាវ៉ា', exKhMeaning: 'ទន្លេ' },
+      { id: 'k10', cat: 'nature', kanji: '雨', strokes: 8, on: 'ウ (អ៊ុ)', kun: 'あめ (អាម៉េ)', khMeaning: 'ភ្លៀង', exWord: '大雨', exKana: 'おおあめ', exRomaji: 'Ooame', exKhSound: 'អូអាម៉េ', exKhMeaning: 'ភ្លៀងធំ' },
+      { id: 'k11', cat: 'nature', kanji: '年', strokes: 6, on: 'ネン (ណេន)', kun: 'とし (តូឈី)', khMeaning: 'ឆ្នាំ', exWord: '今年', exKana: 'ことし', exRomaji: 'Kotoshi', exKhSound: 'កូតូឈី', exKhMeaning: 'ឆ្នាំនេះ' },
+      { id: 'k12', cat: 'nature', kanji: '今', strokes: 4, on: 'コン (កូន)', kun: 'いま (អ៊ីម៉ា)', khMeaning: 'ឥឡូវនេះ', exWord: '今日', exKana: 'きょう', exRomaji: 'Kyou', exKhSound: 'ឃ្យូ', exKhMeaning: 'ថ្ងៃនេះ' },
+      { id: 'k13', cat: 'nature', kanji: '時', strokes: 10, on: 'ジ (ជី)', kun: 'とき (តូគី)', khMeaning: 'ម៉ោង / ពេលវេលា', exWord: '時間', exKana: 'じかん', exRomaji: 'Jikan', exKhSound: 'ជីកាន់', exKhMeaning: 'ពេលវេលា' },
+
+      // មនុស្ស & រាងកាយ
+      { id: 'k14', cat: 'people', kanji: '人', strokes: 2, on: 'ジン・ニン (ជីន / នីន)', kun: 'ひと (ហ៊ីតូ)', khMeaning: 'មនុស្ស', exWord: '日本人', exKana: 'にほんじん', exRomaji: 'Nihonjin', exKhSound: 'នីហុងជីន', exKhMeaning: 'ជនជាតិជប៉ុន' },
+      { id: 'k15', cat: 'people', kanji: '男', strokes: 7, on: 'ダン・ナン (ដាន់ / ណាន់)', kun: 'おとこ (អូតូកូ)', khMeaning: 'បុរស / ប្រុស', exWord: '男の人', exKana: 'おとこのひと', exRomaji: 'Otoko no hito', exKhSound: 'អូតូកូ ណូ ហ៊ីតូ', exKhMeaning: 'បុរស' },
+      { id: 'k16', cat: 'people', kanji: '女', strokes: 3, on: 'ジョ・ニョ (ចូ / ញ៉ូ)', kun: 'おんな (អូនណា)', khMeaning: 'ស្ត្រី / ស្រី', exWord: '女の人', exKana: 'おんなのひと', exRomaji: 'Onna no hito', exKhSound: 'អូនណា ណូ ហ៊ីតូ', exKhMeaning: 'ស្ត្រី' },
+      { id: 'k17', cat: 'people', kanji: '子', strokes: 3, on: 'シ・ス (ឈី / ស៊ុ)', kun: 'こ (កូ)', khMeaning: 'កូន / ក្មេង', exWord: '子ども', exKana: 'こども', exRomaji: 'Kodomo', exKhSound: 'កូដូម៉ូ', exKhMeaning: 'កុមារ / ក្មេង' },
+      { id: 'k18', cat: 'people', kanji: '父', strokes: 4, on: 'フ (ហ៊្វុ)', kun: 'ちち (ឈីឈី)', khMeaning: 'ឪពុក', exWord: 'お父さん', exKana: 'おとうさん', exRomaji: 'Otousan', exKhSound: 'អូតូសាន់', exKhMeaning: 'លោកប៉ា / ឪពុក' },
+      { id: 'k19', cat: 'people', kanji: '母', strokes: 5, on: 'ボ (បូ)', kun: 'はは (ហាហា)', khMeaning: 'ម្តាយ', exWord: 'お母さん', exKana: 'おかあさん', exRomaji: 'Okaasan', exKhSound: 'អូកាសាន់', exKhMeaning: 'អ្នកម៉ាក់ / ម្តាយ' },
+      { id: 'k20', cat: 'people', kanji: '友', strokes: 4, on: 'ユウ (យូ)', kun: 'とも (តូម៉ូ)', khMeaning: 'មិត្តភក្តិ', exWord: '友だち', exKana: 'ともだち', exRomaji: 'Tomodachi', exKhSound: 'តូម៉ូដាឈី', exKhMeaning: 'មិត្តភក្តិ' },
+      { id: 'k21', cat: 'people', kanji: '目', strokes: 5, on: 'モク (ម៉ូគុ)', kun: 'め (ម៉េ)', khMeaning: 'ភ្នែក', exWord: '目', exKana: 'め', exRomaji: 'Me', exKhSound: 'ម៉េ', exKhMeaning: 'ភ្នែក' },
+      { id: 'k22', cat: 'people', kanji: '口', strokes: 3, on: 'コウ (កូ)', kun: 'くち (គុឈី)', khMeaning: 'មាត់ / ច្រក', exWord: '入口', exKana: 'いりぐち', exRomaji: 'Iriguchi', exKhSound: 'អ៊ីរីហ្គុឈី', exKhMeaning: 'ច្រកចូល' },
+      { id: 'k23', cat: 'people', kanji: '手', strokes: 4, on: 'シュ (ស្យ៊ុ)', kun: 'て (តេ)', khMeaning: 'ដៃ', exWord: '手紙', exKana: 'てがみ', exRomaji: 'Tegami', exKhSound: 'តេហ្កាមី', exKhMeaning: 'សំបុត្រ' },
+      { id: 'k24', cat: 'people', kanji: '足', strokes: 7, on: 'ソク (សូគុ)', kun: 'あし (អាឈី)', khMeaning: 'ជើង / គ្រប់គ្រាន់', exWord: '足', exKana: 'あし', exRomaji: 'Ashi', exKhSound: 'អាឈី', exKhMeaning: 'ជើង' },
+
+      // ទិសដៅ & កន្លែង
+      { id: 'k25', cat: 'place', kanji: '上', strokes: 3, on: 'ジョウ (ចូ)', kun: 'うえ (អ៊ុអេ)', khMeaning: 'ខាងលើ / ឡើង', exWord: '机の上', exKana: 'つくえのうえ', exRomaji: 'Tsukue no ue', exKhSound: 'ត្ស៊ឹគុអេ ណូ អ៊ុអេ', exKhMeaning: 'នៅលើតុ' },
+      { id: 'k26', cat: 'place', kanji: '下', strokes: 3, on: 'カ・ゲ (កា / ហ្គេ)', kun: 'した (ឈីតា)', khMeaning: 'ខាងក្រោម / ចុះ', exWord: '地下鉄', exKana: 'ちかてつ', exRomaji: 'Chikatetsu', exKhSound: 'ឈីកាតេតស៊ឹ', exKhMeaning: 'រថភ្លើងក្រោមដី' },
+      { id: 'k27', cat: 'place', kanji: '左', strokes: 5, on: 'サ (សា)', kun: 'ひだり (ហ៊ីដារី)', khMeaning: 'ខាងឆ្វេង', exWord: '左', exKana: 'ひだり', exRomaji: 'Hidari', exKhSound: 'ហ៊ីដារី', exKhMeaning: 'ខាងឆ្វេង' },
+      { id: 'k28', cat: 'place', kanji: '右', strokes: 5, on: 'ウ・ユウ (អ៊ុ / យូ)', kun: 'みぎ (មីហ្គី)', khMeaning: 'ខាងស្តាំ', exWord: '右', exKana: 'みぎ', exRomaji: 'Migi', exKhSound: 'មីហ្គី', exKhMeaning: 'ខាងស្តាំ' },
+      { id: 'k29', cat: 'place', kanji: '中', strokes: 4, on: 'チュウ (ឈូ)', kun: 'なか (ណាកា)', khMeaning: 'ខាងក្នុង / កណ្តាល', exWord: '中国', exKana: 'ちゅうごく', exRomaji: 'Chuugoku', exKhSound: 'ឈូហ្គោគុ', exKhMeaning: 'ប្រទេសចិន' },
+      { id: 'k30', cat: 'place', kanji: '外', strokes: 5, on: 'ガイ (ហ្កៃ)', kun: 'そと (សូតូ)', khMeaning: 'ខាងក្រៅ', exWord: '外国人', exKana: 'がいこくじん', exRomaji: 'Gaikokujin', exKhSound: 'ហ្កៃកូគុជីន', exKhMeaning: 'ជនបរទេស' },
+      { id: 'k31', cat: 'place', kanji: '前', strokes: 9, on: 'ゼン (ហ្សេន)', kun: 'まえ (ម៉ាអេ)', khMeaning: 'ខាងមុខ / មុន', exWord: '名前', exKana: 'なまえ', exRomaji: 'Namae', exKhSound: 'ណាម៉ាអេ', exKhMeaning: 'ឈ្មោះ' },
+      { id: 'k32', cat: 'place', kanji: '後', strokes: 9, on: 'ゴ・コウ (ហ្គោ / កូ)', kun: 'うしろ・あと (អ៊ុឈីរ៉ូ / អាតូ)', khMeaning: 'ខាងក្រោយ / ក្រោយ', exWord: '後ろ', exKana: 'うしろ', exRomaji: 'Ushiro', exKhSound: 'អ៊ុឈីរ៉ូ', exKhMeaning: 'ខាងក្រោយ' },
+      { id: 'k33', cat: 'place', kanji: '国', strokes: 8, on: 'コク (កូគុ)', kun: 'くに (គុនី)', khMeaning: 'ប្រទេស', exWord: '外国', exKana: 'がいこく', exRomaji: 'Gaikoku', exKhSound: 'ហ្កៃកូគុ', exKhMeaning: 'បរទេស' },
+      { id: 'k34', cat: 'place', kanji: '学', strokes: 8, on: 'ガク (ហ្កាគុ)', kun: 'まなぶ (ម៉ាណាប៊ុ)', khMeaning: 'រៀនសូត្រ', exWord: '学生', exKana: 'がくせい', exRomaji: 'Gakusei', exKhSound: 'ហ្កាគុសេ', exKhMeaning: 'សិស្ស / និស្សិត' },
+      { id: 'k35', cat: 'place', kanji: '校', strokes: 10, on: 'コウ (កូ)', kun: '—', khMeaning: 'សាលារៀន', exWord: '学校', exKana: 'がっこう', exRomaji: 'Gakkou', exKhSound: 'ហ្កាក់កូ', exKhMeaning: 'សាលារៀន' },
+      { id: 'k36', cat: 'place', kanji: '駅', strokes: 14, on: 'エキ (អេគី)', kun: '—', khMeaning: 'ស្ថានីយ៍រថភ្លើង', exWord: '東京駅', exKana: 'とうきょうえき', exRomaji: 'Toukyoueki', exKhSound: 'តូក្យូអេគី', exKhMeaning: 'ស្ថានីយ៍តូក្យូ' },
+
+      // កិរិយាសព្ទ & គុណនាម
+      { id: 'k37', cat: 'action', kanji: '大', strokes: 3, on: 'ダイ・タイ (ដៃ / តៃ)', kun: 'おおきい (អូគី)', khMeaning: 'ធំ', exWord: '大きい', exKana: 'おおきい', exRomaji: 'Ookii', exKhSound: 'អូគី', exKhMeaning: 'ធំ' },
+      { id: 'k38', cat: 'action', kanji: '小', strokes: 3, on: 'ショウ (ស្យូ)', kun: 'ちいさい (ឈីសៃ)', khMeaning: 'តូច', exWord: '小さい', exKana: 'ちいさい', exRomaji: 'Chiisai', exKhSound: 'ឈីសៃ', exKhMeaning: 'តូច' },
+      { id: 'k39', cat: 'action', kanji: '新', strokes: 13, on: 'シン (ស៊ីន)', kun: 'あたらしい (អាតារ៉ាឈី)', khMeaning: 'ថ្មី', exWord: '新しい', exKana: 'あたらしい', exRomaji: 'Atarashii', exKhSound: 'អាតារ៉ាឈី', exKhMeaning: 'ថ្មី' },
+      { id: 'k40', cat: 'action', kanji: '古', strokes: 5, on: 'コ (កូ)', kun: 'ふるい (ហ៊្វុរុយ)', khMeaning: 'ចាស់', exWord: '古い', exKana: 'ふるい', exRomaji: 'Furui', exKhSound: 'ហ៊្វុរុយ', exKhMeaning: 'ចាស់' },
+      { id: 'k41', cat: 'action', kanji: '高', strokes: 10, on: 'コウ (កូ)', kun: 'たかい (តាកៃ)', khMeaning: 'ខ្ពស់ / ថ្លៃ', exWord: '高い', exKana: 'たかい', exRomaji: 'Takai', exKhSound: 'តាកៃ', exKhMeaning: 'ខ្ពស់ / ថ្លៃ' },
+      { id: 'k42', cat: 'action', kanji: '安', strokes: 6, on: 'アン (អាន)', kun: 'やすい (យ៉ាស៊ុយ)', khMeaning: 'ថោក / សុវត្ថិភាព', exWord: '安い', exKana: 'やすい', exRomaji: 'Yasui', exKhSound: 'យ៉ាស៊ុយ', exKhMeaning: 'ថោក' },
+      { id: 'k43', cat: 'action', kanji: '見', strokes: 7, on: 'ケン (កេន)', kun: 'みる (មីរឹ)', khMeaning: 'មើល / ឃើញ', exWord: '見る', exKana: 'みる', exRomaji: 'Miru', exKhSound: 'មីរឹ', exKhMeaning: 'មើល' },
+      { id: 'k44', cat: 'action', kanji: '行', strokes: 6, on: 'コウ (កូ)', kun: 'いく (អ៊ីគុ)', khMeaning: 'ទៅ', exWord: '行く', exKana: 'いく', exRomaji: 'Iku', exKhSound: 'អ៊ីគុ', exKhMeaning: 'ទៅ' },
+      { id: 'k45', cat: 'action', kanji: '来', strokes: 7, on: 'ライ (រ៉ៃ)', kun: 'くる (គុរឹ)', khMeaning: 'មក', exWord: '来る', exKana: 'くる', exRomaji: 'Kuru', exKhSound: 'គុរឹ', exKhMeaning: 'មក' },
+      { id: 'k46', cat: 'action', kanji: '食', strokes: 9, on: 'ショク (ស្យូគុ)', kun: 'たべる (តាបេរឹ)', khMeaning: 'ញ៉ាំ / អាហារ', exWord: '食べる', exKana: 'たべる', exRomaji: 'Taberu', exKhSound: 'តាបេរឹ', exKhMeaning: 'ញ៉ាំ' },
+      { id: 'k47', cat: 'action', kanji: '飲', strokes: 12, on: 'イン (អ៊ីន)', kun: 'のむ (ណូមុ)', khMeaning: 'ផឹក', exWord: '飲む', exKana: 'のむ', exRomaji: 'Nomu', exKhSound: 'ណូមុ', exKhMeaning: 'ផឹក' },
+      { id: 'k48', cat: 'action', kanji: '買', strokes: 12, on: 'バイ (បៃ)', kun: 'かう (កាអ៊ុ)', khMeaning: 'ទិញ', exWord: '買う', exKana: 'かう', exRomaji: 'Kau', exKhSound: 'កាអ៊ុ', exKhMeaning: 'ទិញ' },
+      { id: 'k49', cat: 'action', kanji: '読', strokes: 14, on: 'ドク (ដូគុ)', kun: 'よむ (យ៉ូមុ)', khMeaning: 'អាន', exWord: '読む', exKana: 'よむ', exRomaji: 'Yomu', exKhSound: 'យ៉ូមុ', exKhMeaning: 'អាន' },
+      { id: 'k50', cat: 'action', kanji: '書', strokes: 10, on: 'ショ (ស្យូ)', kun: 'かく (កាគុ)', khMeaning: 'សរសេរ / សៀវភៅ', exWord: '書く', exKana: 'かく', exRomaji: 'Kaku', exKhSound: 'កាគុ', exKhMeaning: 'សរសេរ' },
+      { id: 'k51', cat: 'action', kanji: '話', strokes: 13, on: 'ワ (វ៉ា)', kun: 'はなす (ហាណាស៊ុ)', khMeaning: 'និយាយ / រឿង', exWord: '話す', exKana: 'はなす', exRomaji: 'Hanasu', exKhSound: 'ហាណាស៊ុ', exKhMeaning: 'និយាយ' },
+      { id: 'k52', cat: 'action', kanji: '聞', strokes: 14, on: 'ブン・モン (ប៊ុន / ម៉ូន)', kun: 'きく (គីគុ)', khMeaning: 'ស្តាប់ / សួរ', exWord: '聞く', exKana: 'きく', exRomaji: 'Kiku', exKhSound: 'គីគុ', exKhMeaning: 'ស្តាប់ / សួរ' }
+    ];
+
+    // លេខរាប់ និងថ្ងៃ
+    const NUMBERS_AND_DAYS = [
+      { id: 'n0', jp: 'ゼロ / れい', romaji: 'Zero / Rei', khSound: 'ហ្សេរ៉ូ / រេ', khMeaning: 'លេខ ០ (សូន្យ)' },
+      { id: 'n1', jp: '一 (いち)', romaji: 'Ichi', khSound: 'អ៊ីឈិ', khMeaning: 'លេខ ១ (មួយ)' },
+      { id: 'n2', jp: '二 (に)', romaji: 'Ni', khSound: 'នី', khMeaning: 'លេខ ២ (ពីរ)' },
+      { id: 'n3', jp: '三 (さん)', romaji: 'San', khSound: 'សាន់', khMeaning: 'លេខ ៣ (បី)' },
+      { id: 'n4', jp: '四 (よん / し)', romaji: 'Yon / Shi', khSound: 'យ៉ុង / ឈី', khMeaning: 'លេខ ៤ (បួន)' },
+      { id: 'n5', jp: '五 (ご)', romaji: 'Go', khSound: 'ហ្គោ', khMeaning: 'លេខ ៥ (ប្រាំ)' },
+      { id: 'n6', jp: '六 (ろく)', romaji: 'Roku', khSound: 'រ៉ូគុ', khMeaning: 'លេខ ៦ (ប្រាំមួយ)' },
+      { id: 'n7', jp: '七 (なな / しち)', romaji: 'Nana / Shichi', khSound: 'ណាណា / ឈីឈិ', khMeaning: 'លេខ ៧ (ប្រាំពីរ)' },
+      { id: 'n8', jp: '八 (はち)', romaji: 'Hachi', khSound: 'ហាឈិ', khMeaning: 'លេខ ៨ (ប្រាំបី)' },
+      { id: 'n9', jp: '九 (きゅう)', romaji: 'Kyuu', khSound: 'ឃ្យូ', khMeaning: 'លេខ ៩ (ប្រាំបួន)' },
+      { id: 'n10', jp: '十 (じゅう)', romaji: 'Juu', khSound: 'ជូ', khMeaning: 'លេខ ១០ (ដប់)' },
+      { id: 'n100', jp: '百 (ひゃく)', romaji: 'Hyaku', khSound: 'ហ្យាគុ', khMeaning: 'លេខ ១០០ (មួយរយ)' },
+      { id: 'n1000', jp: '千 (せん)', romaji: 'Sen', khSound: 'សេន', khMeaning: 'លេខ ១,០០០ (មួយពាន់)' },
+      { id: 'd1', jp: '月曜日 (げつようび)', romaji: 'Getsuyoubi', khSound: 'ហ្គេតស៊ុយ៉ូប៊ី', khMeaning: 'ថ្ងៃច័ន្ទ' },
+      { id: 'd2', jp: '火曜日 (かようび)', romaji: 'Kayoubi', khSound: 'កាយ៉ូប៊ី', khMeaning: 'ថ្ងៃអង្គារ' },
+      { id: 'd3', jp: '水曜日 (すいようび)', romaji: 'Suiyoubi', khSound: 'ស៊ុយយ៉ូប៊ី', khMeaning: 'ថ្ងៃពុធ' },
+      { id: 'd4', jp: '木曜日 (もくようび)', romaji: 'Mokuyoubi', khSound: 'ម៉ូគុយ៉ូប៊ី', khMeaning: 'ថ្ងៃព្រហស្បតិ៍' },
+      { id: 'd5', jp: '金曜日 (きんようび)', romaji: 'Kinyoubi', khSound: 'គីនយ៉ូប៊ី', khMeaning: 'ថ្ងៃសុក្រ' },
+      { id: 'd6', jp: '土曜日 (どようび)', romaji: 'Doyoubi', khSound: 'ដូយ៉ូប៊ី', khMeaning: 'ថ្ងៃសៅរ៍' },
+      { id: 'd7', jp: '日曜日 (にちようび)', romaji: 'Nichiyoubi', khSound: 'នីឈីយ៉ូប៊ី', khMeaning: 'ថ្ងៃអាទិត្យ' }
+    ];
+
+    // State
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let activeKanjiCategory = 'all';
+    let kanjiSearchQuery = '';
+    let kanaMode = 'hiragana';
+    let slowSpeech = false;
+    let favorites = JSON.parse(localStorage.getItem('jp_kh_favs') || '[]');
+    let toastTimer = null;
+
+    // Quiz State
+    let quizMode = 'all';
+    let quizScore = 0;
+    let quizTotal = 0;
+    let quizStreak = 0;
+    let currentQuestion = null;
+    let quizAnswered = false;
+
+    // ជំនួយបង្ហាញ Toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    // មុខងារចាក់សំឡេងជប៉ុន (Android TTS Bridge ឬ Web Speech API)
+    function speakJapanese(text, sourceEl = null) {
+      const cleanText = text.split('/')[0].replace(/\(.*?\)/g, '').trim();
+      const rate = slowSpeech ? 0.65 : 0.95;
+
+      document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
+      if (sourceEl) {
+        sourceEl.classList.add('speaking');
+      }
+
+      if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+        const ok = window.AndroidTTS.speak(cleanText, rate);
+        if (!ok) {
+          showToast('សូមដំឡើងសំឡេងជប៉ុននៅក្នុង Text-to-Speech របស់ទូរស័ព្ទ');
+        }
+        if (sourceEl) {
+          setTimeout(() => sourceEl.classList.remove('speaking'), 1100);
+        }
+        return;
+      }
+
+      if (!('speechSynthesis' in window)) {
+        if (sourceEl) sourceEl.classList.remove('speaking');
+        showToast('កម្មវិធីរុករកនេះមិនគាំទ្រសំឡេងនិយាយទេ');
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = 'ja-JP';
+      utterance.rate = rate;
+
+      const voices = window.speechSynthesis.getVoices();
+      const jpVoice = voices.find(v => v.lang.toLowerCase().startsWith('ja'));
+      if (jpVoice) {
+        utterance.voice = jpVoice;
+      }
+
+      if (sourceEl) {
+        utterance.onend = () => sourceEl.classList.remove('speaking');
+        utterance.onerror = () => sourceEl.classList.remove('speaking');
+      }
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // ប៊ូតុងប្តូរល្បឿន
+    document.getElementById('speedToggle').addEventListener('click', (e) => {
+      slowSpeech = !slowSpeech;
+      e.currentTarget.classList.toggle('slow', slowSpeech);
+      e.currentTarget.textContent = slowSpeech ? '🐢 យឺត: បើក' : '🐢 យឺត: បិទ';
+      showToast(slowSpeech ? 'បានបើកសំឡេងអានយឺតៗ' : 'បានប្តូរទៅសំឡេងធម្មតា');
+    });
+
+    // រក្សាទុកចំណូលចិត្ត
+    function toggleFavorite(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+        showToast('បានដកចេញពីចំណូលចិត្ត');
+      } else {
+        favorites.push(id);
+        showToast('បានរក្សាទុក ⭐');
+      }
+      localStorage.setItem('jp_kh_favs', JSON.stringify(favorites));
+      renderPhrases();
+      renderKanji();
+      renderNumbers();
+      renderFavorites();
+    }
+
+    // បង្កើត HTML Card
+    function createItemCard(item) {
+      const isSaved = favorites.includes(item.id);
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-info">
+          <div class="jp-text">${item.jp}</div>
+          <div class="romaji">${item.romaji}</div>
+          <div class="kh-sound">🔊 ${item.khSound}</div>
+          <div class="kh-meaning">${item.khMeaning}</div>
+        </div>
+        <div class="card-actions">
+          <button class="play-btn" type="button" aria-label="ចាក់សំឡេង ${item.romaji}">🔊</button>
+          <button class="fav-btn ${isSaved ? 'saved' : ''}" type="button" aria-label="រក្សាទុក">
+            ${isSaved ? '★' : '☆'}
+          </button>
+        </div>
+      `;
+
+      card.querySelector('.play-btn').addEventListener('click', () => speakJapanese(item.jp, card));
+      card.querySelector('.fav-btn').addEventListener('click', () => toggleFavorite(item.id));
+      return card;
+    }
+
+    // បង្កើត Kanji N5 Card
+    function createKanjiCard(item) {
+      const isSaved = favorites.includes(item.id);
+      const card = document.createElement('div');
+      card.className = 'kanji-card';
+      card.innerHTML = `
+        <div class="kanji-box">
+          <div class="kanji-glyph">${item.kanji}</div>
+          <div class="kanji-strokes">${item.strokes} គំនូស</div>
+        </div>
+        <div class="kanji-details">
+          <div class="kanji-meaning">${item.khMeaning}</div>
+          <div class="kanji-readings">
+            <div><span class="reading-tag tag-on">On</span> ${item.on}</div>
+            <div><span class="reading-tag tag-kun">Kun</span> ${item.kun}</div>
+          </div>
+          <div class="kanji-example">
+            <strong>${item.exWord}</strong> (${item.exKana} • ${item.exRomaji})<br>
+            <span class="kanji-ex-sound">🔊 ${item.exKhSound}</span> — ${item.exKhMeaning}
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="play-btn" type="button" aria-label="ចាក់សំឡេង ${item.exRomaji}">🔊</button>
+          <button class="fav-btn ${isSaved ? 'saved' : ''}" type="button" aria-label="រក្សាទុក">
+            ${isSaved ? '★' : '☆'}
+          </button>
+        </div>
+      `;
+
+      card.querySelector('.play-btn').addEventListener('click', () => speakJapanese(item.exKana, card));
+      card.querySelector('.fav-btn').addEventListener('click', () => toggleFavorite(item.id));
+      return card;
+    }
+
+    // បង្ហាញ Chips ប្រភេទពាក្យ
+    function renderCategoryChips() {
+      const container = document.getElementById('categoryChips');
+      container.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `chip ${activeCategory === cat.id ? 'active' : ''}`;
+        btn.textContent = cat.label;
+        btn.addEventListener('click', () => {
+          activeCategory = cat.id;
+          renderCategoryChips();
+          renderPhrases();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    // បង្ហាញបញ្ជីពាក្យប្រចាំថ្ងៃ
+    function renderPhrases() {
+      const list = document.getElementById('phraseList');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = PHRASES.filter(p => {
+        const matchCat = activeCategory === 'all' || p.cat === activeCategory;
+        const matchQuery = !q ||
+          p.jp.toLowerCase().includes(q) ||
+          p.romaji.toLowerCase().includes(q) ||
+          p.khSound.toLowerCase().includes(q) ||
+          p.khMeaning.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      document.getElementById('phraseCount').textContent = `${filtered.length} ឃ្លា`;
+      list.innerHTML = '';
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="empty-state">រកមិនឃើញពាក្យដែលអ្នកស្វែងរកទេ 🔎</div>';
+        return;
+      }
+
+      filtered.forEach(item => list.appendChild(createItemCard(item)));
+    }
+
+    // បង្ហាញ Chips ប្រភេទ Kanji
+    function renderKanjiChips() {
+      const container = document.getElementById('kanjiCategoryChips');
+      container.innerHTML = '';
+      KANJI_CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `chip ${activeKanjiCategory === cat.id ? 'active' : ''}`;
+        btn.textContent = cat.label;
+        btn.addEventListener('click', () => {
+          activeKanjiCategory = cat.id;
+          renderKanjiChips();
+          renderKanji();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    // បង្ហាញ Kanji N5
+    function renderKanji() {
+      const list = document.getElementById('kanjiList');
+      const q = kanjiSearchQuery.trim().toLowerCase();
+
+      const filtered = KANJI_N5.filter(k => {
+        const matchCat = activeKanjiCategory === 'all' || k.cat === activeKanjiCategory;
+        const matchQuery = !q ||
+          k.kanji.includes(q) ||
+          k.on.toLowerCase().includes(q) ||
+          k.kun.toLowerCase().includes(q) ||
+          k.khMeaning.toLowerCase().includes(q) ||
+          k.exWord.toLowerCase().includes(q) ||
+          k.exKana.toLowerCase().includes(q) ||
+          k.exRomaji.toLowerCase().includes(q) ||
+          k.exKhSound.toLowerCase().includes(q) ||
+          k.exKhMeaning.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      document.getElementById('kanjiCount').textContent = `${filtered.length} អក្សរ`;
+      list.innerHTML = '';
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="empty-state">រកមិនឃើញអក្សរ Kanji ដែលអ្នកស្វែងរកទេ 🔎</div>';
+        return;
+      }
+
+      filtered.forEach(item => list.appendChild(createKanjiCard(item)));
+    }
+
+    // បង្ហាញតារាង Kana
+    function renderKana() {
+      const grid = document.getElementById('kanaGrid');
+      const badge = document.getElementById('kanaBadge');
+      badge.textContent = kanaMode === 'hiragana' ? 'Hiragana' : 'Katakana';
+      grid.innerHTML = '';
+
+      KANA_DATA.forEach(cell => {
+        const div = document.createElement('div');
+        if (!cell) {
+          div.className = 'kana-cell empty';
+          grid.appendChild(div);
+          return;
+        }
+        const ch = kanaMode === 'hiragana' ? cell.h : cell.k;
+        div.className = 'kana-cell';
+        div.innerHTML = `
+          <div class="kana-char">${ch}</div>
+          <div class="kana-romaji">${cell.r}</div>
+          <div class="kana-kh">${cell.kh}</div>
+        `;
+        div.addEventListener('click', () => speakJapanese(ch, div));
+        grid.appendChild(div);
+      });
+    }
+
+    document.getElementById('btnHiragana').addEventListener('click', () => {
+      kanaMode = 'hiragana';
+      document.getElementById('btnHiragana').classList.add('active');
+      document.getElementById('btnKatakana').classList.remove('active');
+      renderKana();
+    });
+
+    document.getElementById('btnKatakana').addEventListener('click', () => {
+      kanaMode = 'katakana';
+      document.getElementById('btnKatakana').classList.add('active');
+      document.getElementById('btnHiragana').classList.remove('active');
+      renderKana();
+    });
+
+    // បង្ហាញលេខ និងថ្ងៃ
+    function renderNumbers() {
+      const list = document.getElementById('numberList');
+      list.innerHTML = '';
+      NUMBERS_AND_DAYS.forEach(item => list.appendChild(createItemCard(item)));
+    }
+
+    // បង្ហាញចំណូលចិត្ត
+    function renderFavorites() {
+      const list = document.getElementById('favList');
+      const savedBasic = [...PHRASES, ...NUMBERS_AND_DAYS].filter(item => favorites.includes(item.id));
+      const savedKanji = KANJI_N5.filter(item => favorites.includes(item.id));
+      const totalSaved = savedBasic.length + savedKanji.length;
+
+      document.getElementById('favCount').textContent = `${totalSaved} មុខ`;
+      list.innerHTML = '';
+
+      if (totalSaved === 0) {
+        list.innerHTML = '<div class="empty-state">មិនទាន់មានពាក្យ ឬ Kanji រក្សាទុកទេ។ ចុចរូបផ្កាយ ☆ ដើម្បីរក្សាទុក!</div>';
+        return;
+      }
+
+      savedKanji.forEach(item => list.appendChild(createKanjiCard(item)));
+      savedBasic.forEach(item => list.appendChild(createItemCard(item)));
+    }
+
+    // មុខងារ Quiz
+    function getQuizPool() {
+      const kanjiPool = KANJI_N5.map(k => ({
+        id: k.id,
+        jp: `${k.kanji} (${k.exWord})`,
+        speakText: k.exKana,
+        romaji: k.exRomaji,
+        khSound: k.exKhSound,
+        khMeaning: `${k.khMeaning} — ឧ. ${k.exKhMeaning}`
+      }));
+
+      const phrasePool = [...PHRASES, ...NUMBERS_AND_DAYS].map(p => ({
+        ...p,
+        speakText: p.jp
+      }));
+
+      if (quizMode === 'kanji') return kanjiPool;
+      if (quizMode === 'phrases') return phrasePool;
+      return [...phrasePool, ...kanjiPool];
+    }
+
+    function loadQuizQuestion() {
+      quizAnswered = false;
+      const pool = getQuizPool();
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      currentQuestion = target;
+
+      const distractors = pool
+        .filter(item => item.id !== target.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+
+      const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      document.getElementById('quizJp').textContent = target.jp;
+      document.getElementById('quizRomaji').textContent = `${target.romaji} • ${target.khSound}`;
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('quizNextBtn').classList.remove('show');
+
+      const optionsBox = document.getElementById('quizOptions');
+      optionsBox.innerHTML = '';
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt';
+        btn.textContent = opt.khMeaning;
+        btn.addEventListener('click', () => handleQuizAnswer(btn, opt));
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(btn, selected) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      quizTotal += 1;
+
+      const allBtns = document.querySelectorAll('.quiz-opt');
+      allBtns.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === currentQuestion.khMeaning) {
+          b.classList.add('correct');
+        }
+      });
+
+      const feedback = document.getElementById('quizFeedback');
+      if (selected.id === currentQuestion.id) {
+        quizScore += 1;
+        quizStreak += 1;
+        feedback.style.color = 'var(--success)';
+        feedback.textContent = '🎉 ត្រឹមត្រូវ! ពូកែណាស់!';
+      } else {
+        btn.classList.add('wrong');
+        quizStreak = 0;
+        feedback.style.color = 'var(--danger)';
+        feedback.textContent = `❌ មិនត្រឹមត្រូវទេ — ចម្លើយគឺ៖ ${currentQuestion.khMeaning}`;
+      }
+
+      document.getElementById('quizScore').textContent = `ពិន្ទុ: ${quizScore} / ${quizTotal}`;
+      document.getElementById('quizStreak').textContent = `ជាប់គ្នា: ${quizStreak} 🔥`;
+      document.getElementById('quizNextBtn').classList.remove('hidden');
+      document.getElementById('quizNextBtn').classList.add('show');
+    }
+
+    document.querySelectorAll('.quiz-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        quizMode = btn.dataset.mode;
+        document.querySelectorAll('.quiz-mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadQuizQuestion();
+      });
+    });
+
+    document.getElementById('quizSpeakBtn').addEventListener('click', () => {
+      if (currentQuestion) speakJapanese(currentQuestion.speakText);
+    });
+
+    document.getElementById('quizNextBtn').addEventListener('click', () => {
+      loadQuizQuestion();
+      if (currentQuestion) speakJapanese(currentQuestion.speakText);
+    });
+
+    // ស្វែងរក
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderPhrases();
+    });
+
+    document.getElementById('kanjiSearchInput').addEventListener('input', (e) => {
+      kanjiSearchQuery = e.target.value;
+      renderKanji();
+    });
+
+    // ប្តូរ Tab ខាងក្រោម
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.tab;
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(targetId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // ចាប់ផ្តើមដំណើរការ
+    renderCategoryChips();
+    renderPhrases();
+    renderKana();
+    renderKanjiChips();
+    renderKanji();
+    renderNumbers();
+    renderFavorites();
+    loadQuizQuestion();
+  </script>
+</body>
+</html>
