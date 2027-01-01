@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
         });
         webView.setWebChromeClient(new WebChromeClient());
 
-        initTextToSpeech(null);
+        initTextToSpeech("com.google.android.tts");
 
         webView.addJavascriptInterface(new AndroidTTSBridge(), "AndroidTTS");
         setContentView(webView);
@@ -101,8 +101,8 @@ public class MainActivity extends Activity {
                     return;
                 }
 
-                if (enginePackage == null) {
-                    mainHandler.post(() -> initTextToSpeech("com.google.android.tts"));
+                if ("com.google.android.tts".equals(enginePackage)) {
+                    mainHandler.post(() -> initTextToSpeech(null));
                     return;
                 }
 
@@ -111,8 +111,8 @@ public class MainActivity extends Activity {
                 ttsStatus = (res == TextToSpeech.LANG_MISSING_DATA) ? "MISSING_DATA" : "UNSUPPORTED";
                 notifyWebTtsStatus();
             } else {
-                if (enginePackage == null) {
-                    mainHandler.post(() -> initTextToSpeech("com.google.android.tts"));
+                if ("com.google.android.tts".equals(enginePackage)) {
+                    mainHandler.post(() -> initTextToSpeech(null));
                     return;
                 }
                 ttsReady = false;
@@ -262,7 +262,7 @@ public class MainActivity extends Activity {
                     .build());
                 mp.setDataSource(mp3File.getAbsolutePath());
                 mp.prepare();
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && Math.abs(rate - 1.0f) > 0.05f) {
                     try {
                         PlaybackParams params = mp.getPlaybackParams();
                         params.setSpeed(rate);
@@ -270,9 +270,11 @@ public class MainActivity extends Activity {
                     } catch (Exception ignored) {}
                 }
                 mp.setOnCompletionListener(player -> {
+                    if (mediaPlayer == player) mediaPlayer = null;
                     try { player.release(); } catch (Exception ignored) {}
                 });
                 mp.setOnErrorListener((player, what, extra) -> {
+                    if (mediaPlayer == player) mediaPlayer = null;
                     try { player.release(); } catch (Exception ignored) {}
                     notifyWebAudioError("មិនអាចចាក់ឯកសារសំឡេងបានទេ");
                     return true;
