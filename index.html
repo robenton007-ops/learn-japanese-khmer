@@ -656,6 +656,37 @@
 
     .nav-item .nav-icon { font-size: 1.15rem; line-height: 1.1; }
     .nav-item.active { color: var(--primary); }
+
+    .tts-banner {
+      display: none;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tts-banner.show { display: flex; }
+
+    .tts-install-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -673,6 +704,10 @@
   </header>
 
   <main class="container">
+    <div id="ttsBanner" class="tts-banner">
+      <span>🔊 ទូរស័ព្ទមិនទាន់មានសំឡេងជប៉ុន (TTS) ទេ — កំពុងប្រើសំឡេងអនឡាញជំនួស ឬចុចដំឡើងដើម្បីប្រើ Offline៖</span>
+      <button id="ttsInstallBtn" class="tts-install-btn" type="button">ដំឡើងសំឡេង</button>
+    </div>
     <!-- Tab 1: សន្ទនាគ្រប់ប្រភេទ -->
     <section id="tab-phrases" class="tab-panel active">
       <div class="section-title">
@@ -1182,7 +1217,32 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
     }
 
-    // មុខងារចាក់សំឡេងជប៉ុន (Android TTS Bridge ឬ Web Speech API)
+    // មុខងារចាក់សំឡេងជប៉ុន (Android TTS Bridge + Online Fallback + Web Speech API)
+    let speechTimer = null;
+
+    window.onAndroidTtsStatus = function(status) {
+      const banner = document.getElementById('ttsBanner');
+      if (!banner) return;
+      if (status === 'MISSING_DATA' || status === 'UNSUPPORTED') {
+        banner.classList.add('show');
+      } else {
+        banner.classList.remove('show');
+      }
+    };
+
+    const ttsInstallBtn = document.getElementById('ttsInstallBtn');
+    if (ttsInstallBtn) {
+      ttsInstallBtn.addEventListener('click', () => {
+        if (window.AndroidTTS && typeof window.AndroidTTS.installJapaneseVoice === 'function') {
+          window.AndroidTTS.installJapaneseVoice();
+        }
+      });
+    }
+
+    if (window.AndroidTTS && typeof window.AndroidTTS.getStatus === 'function') {
+      window.onAndroidTtsStatus(window.AndroidTTS.getStatus());
+    }
+
     function speakJapanese(text, sourceEl = null) {
       const cleanText = text.split('/')[0].replace(/\(.*?\)/g, '').replace(/（.*?）/g, '').trim();
       const rate = slowSpeech ? 0.65 : 0.95;
@@ -1191,9 +1251,12 @@
       if (sourceEl) sourceEl.classList.add('speaking');
 
       if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
-        const ok = window.AndroidTTS.speak(cleanText, rate);
-        if (!ok) {
-          showToast('សូមដំឡើងសំឡេងជប៉ុននៅក្នុង Text-to-Speech របស់ទូរស័ព្ទ');
+        const res = String(window.AndroidTTS.speak(cleanText, rate));
+        if (res === 'MUTED') {
+          showToast('🔇 សូមបើកសំឡេង Media របស់ទូរស័ព្ទ!');
+        } else if (res === 'MISSING_DATA' || res === 'UNSUPPORTED') {
+          window.onAndroidTtsStatus(res);
+          showToast('🔊 កំពុងចាក់សំឡេងតាមអ៊ីនធឺណិត...');
         }
         if (sourceEl) setTimeout(() => sourceEl.classList.remove('speaking'), 1100);
         return;
@@ -1205,21 +1268,36 @@
         return;
       }
 
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(cleanText);
-      utterance.lang = 'ja-JP';
-      utterance.rate = rate;
+      try {
+        window.speechSynthesis.cancel();
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+      } catch {}
 
-      const voices = window.speechSynthesis.getVoices();
-      const jpVoice = voices.find(v => v.lang.toLowerCase().startsWith('ja'));
-      if (jpVoice) utterance.voice = jpVoice;
+      clearTimeout(speechTimer);
+      speechTimer = setTimeout(() => {
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = 'ja-JP';
+        utterance.rate = rate;
 
-      if (sourceEl) {
-        utterance.onend = () => sourceEl.classList.remove('speaking');
-        utterance.onerror = () => sourceEl.classList.remove('speaking');
-      }
+        const voices = window.speechSynthesis.getVoices();
+        const jpVoice = voices.find(v => v.lang.toLowerCase() === 'ja-jp')
+          || voices.find(v => v.lang.toLowerCase().startsWith('ja'));
+        if (jpVoice) {
+          utterance.voice = jpVoice;
+        }
 
-      window.speechSynthesis.speak(utterance);
+        utterance.onend = () => {
+          if (sourceEl) sourceEl.classList.remove('speaking');
+        };
+        utterance.onerror = () => {
+          if (sourceEl) sourceEl.classList.remove('speaking');
+          showToast('មិនអាចចាក់សំឡេងនៅក្នុងកម្មវិធីនេះបានទេ (សូមសាកល្បងនៅលើទូរស័ព្ទ/Chrome)');
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }, 45);
     }
 
     if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
