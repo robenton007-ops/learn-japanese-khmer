@@ -1,0 +1,63 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'ios-app/**'
+      - '.github/workflows/build-ios.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios-app
+        run: xcodegen generate
+
+      - name: Build unsigned iOS app
+        run: |
+          xcodebuild \
+            -project ios-app/LearnJapaneseKhmer.xcodeproj \
+            -scheme LearnJapaneseKhmer \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CONFIGURATION_BUILD_DIR="$PWD/ios-build" \
+            build
+
+      - name: Package IPA
+        run: |
+          ls -la ios-build/LearnJapaneseKhmer.app
+          test -f ios-build/LearnJapaneseKhmer.app/index.html
+          mkdir -p Payload
+          cp -R ios-build/LearnJapaneseKhmer.app Payload/
+          zip -r -y learn-japanese-khmer.ipa Payload
+          ls -lh learn-japanese-khmer.ipa
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: learn-japanese-khmer-ipa
+          path: learn-japanese-khmer.ipa
+
+      - name: Commit IPA to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f learn-japanese-khmer.ipa
+          git commit -m "Build learn-japanese-khmer.ipa (iOS v2.2.1) [skip ci]" || exit 0
+          git push origin main

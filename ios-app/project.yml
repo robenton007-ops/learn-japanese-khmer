@@ -15,3 +15,7 @@ targets:
         CURRENT_PROJECT_VERSION: "8"
         INFOPLIST_FILE: LearnJapaneseKhmer/Info.plist
         TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""
