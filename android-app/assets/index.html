@@ -767,15 +767,16 @@
       </div>
 
       <div class="seg-toggle">
-        <button id="btnModeKanji" class="seg-toggle-btn active" type="button">漢 អក្សរ Kanji</button>
-        <button id="btnModeGrammar" class="seg-toggle-btn" type="button">📘 វេយ្យាករណ៍ N5–N1</button>
+        <button id="btnModeKanji" class="seg-toggle-btn active" type="button">漢 Kanji</button>
+        <button id="btnModeGrammar" class="seg-toggle-btn" type="button">📘 វេយ្យាករណ៍ (២២៥)</button>
+        <button id="btnModeBook1" class="seg-toggle-btn" type="button">📖 ថ្នាក់ទី ១</button>
       </div>
 
       <div id="jlptLevelPills" class="level-pills"></div>
 
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input id="jlptSearchInput" class="search-input" type="search" placeholder="ស្វែងរក Kanji វេយ្យាករណ៍ ឬអត្ថន័យខ្មែរ..." />
+        <input id="jlptSearchInput" class="search-input" type="search" placeholder="ស្វែងរក Kanji វេយ្យាករណ៍ ថ្នាក់ទី ១ ឬអត្ថន័យខ្មែរ..." />
       </div>
 
       <div id="jlptList"></div>
@@ -863,6 +864,7 @@
     // =========================================================================
     const CATEGORIES = [
       { id: 'all', label: 'ទាំងអស់' },
+      { id: 'n5_lesson', label: 'មេរៀន N5 (២០០)' },
       { id: 'greetings', label: 'សួរស្តី & ណែនាំខ្លួន' },
       { id: 'work', label: 'ការងារ & រោងចក្រ/ការិយាល័យ' },
       { id: 'keigo', label: 'ភាសាគួរសម Keigo' },
@@ -1507,7 +1509,207 @@
       { id: 'soc32', cat: 'social', lvl: 'N2', jp: 'お互い様ですので、気にしないでください。', romaji: 'Otagaisama desu node, ki ni shinaide kudasai.', khSound: 'អូតាហ្កៃសាម៉ា ដេសឹ ណូដេ គី នី ឈីណៃដេ គុដាសៃ', khMeaning: 'យើងជួយគ្នាទៅវិញទៅមកទេ កុំគិតច្រើនអី។' },
       { id: 'soc33', cat: 'social', lvl: 'N2', jp: '百聞は一見にしかずと言いますね。', romaji: 'Hyakubun wa ikken ni shikazu to iimasu ne.', khSound: 'ហ្យាគុប៊ុន វ៉ា អ៊ីកកេន នី ឈីកាហ្ស៊ុ តូ អ៊ីអ៊ីម៉ាសឹ ណេ', khMeaning: 'ឮគេថា ១០០ ដង មិនស្មើនឹងឃើញផ្ទាល់ភ្នែក ១ ដងទេ។' },
       { id: 'soc34', cat: 'social', lvl: 'N1', jp: '思い立ったが吉日、すぐに行動しましょう。', romaji: 'Omoitatta ga kichijitsu, sugu ni koudou shimashou.', khSound: 'អូម៉ូអ៊ីតាត់តា ហ្កា គីឈីជិត្ស៊ឹ ស៊ុហ្គុ នី កូដូ ឈីម៉ាស្យូ', khMeaning: 'បើគិតចង់ធ្វើអ្វីហើយ ថ្ងៃនេះជាថ្ងៃល្អ ចាប់ផ្តើមធ្វើភ្លាមទៅ!' },
-      { id: 'soc35', cat: 'social', lvl: 'N1', jp: '郷愁の念に駆られながらも、夢に向かって邁進します。', romaji: 'Kyoushuu no nen ni kararenagara mo, yume ni mukatte maishin shimasu.', khSound: 'ឃ្យូស្យ៊ូ ណូ ណេន នី ការ៉ារ៉េណាហ្ការ៉ា ម៉ូ យុមេ នី មុគាត់តេ ម៉ៃស៊ីន ឈីម៉ាសឹ', khMeaning: 'ទោះបីជានឹកស្រុកកំណើតយ៉ាងណាក៏ដោយ ក៏នៅតែតស៊ូឆ្ពោះទៅរកក្តីសុបិន។' }
+      { id: 'soc35', cat: 'social', lvl: 'N1', jp: '郷愁の念に駆られながらも、夢に向かって邁進します。', romaji: 'Kyoushuu no nen ni kararenagara mo, yume ni mukatte maishin shimasu.', khSound: 'ឃ្យូស្យ៊ូ ណូ ណេន នី ការ៉ារ៉េណាហ្ការ៉ា ម៉ូ យុមេ នី មុគាត់តេ ម៉ៃស៊ីន ឈីម៉ាសឹ', khMeaning: 'ទោះបីជានឹកស្រុកកំណើតយ៉ាងណាក៏ដោយ ក៏នៅតែតស៊ូឆ្ពោះទៅរកក្តីសុបិន។' },
+      { id: 'n5_1', cat: 'n5_lesson', lvl: 'N5', jp: '私は学生です。', romaji: 'Watashi wa gakusei desu.', khSound: 'វ៉ាតាឈី វ៉ា ហ្កាគុសេ ដេសឹ', khMeaning: 'ខ្ញុំគឺជាសិស្ស។' },
+      { id: 'n5_2', cat: 'n5_lesson', lvl: 'N5', jp: '彼は会社員ではありません。', romaji: 'Kare wa kaishain dewa arimasen.', khSound: 'ការ៉េ វ៉ា កៃស្យាអ៊ីន ដេវ៉ា អារីម៉ាសេន', khMeaning: 'គាត់មិនមែនជាបុគ្គលិកក្រុមហ៊ុនទេ។' },
+      { id: 'n5_3', cat: 'n5_lesson', lvl: 'N5', jp: 'あなたは日本人ですか？', romaji: 'Anata wa nihonjin desu ka?', khSound: 'អាណាតា វ៉ា នីហុងជីន ដេសឹ កា?', khMeaning: 'តើអ្នកជាជនជាតិជប៉ុនមែនទេ?' },
+      { id: 'n5_4', cat: 'n5_lesson', lvl: 'N5', jp: 'はい、そうです。', romaji: 'Hai, sou desu.', khSound: 'ហៃ សូ ដេសឹ', khMeaning: 'បាទ/ចាស មែនហើយ។' },
+      { id: 'n5_5', cat: 'n5_lesson', lvl: 'N5', jp: 'いいえ、ちがいます。', romaji: 'Iie, chigaimasu.', khSound: 'អ៊ីអ៊ិ ឈីហ្កាអ៊ីម៉ាសឹ', khMeaning: 'ទេ មិនមែនទេ។' },
+      { id: 'n5_6', cat: 'n5_lesson', lvl: 'N5', jp: 'ご出身はどちらですか？', romaji: 'Goshusshin wa dochira desu ka?', khSound: 'ហ្គោស្យ៊ុសស៊ីន វ៉ា ដូឈីរ៉ា ដេសឹ កា?', khMeaning: 'តើស្រុកកំណើតរបស់អ្នកនៅឯណា?' },
+      { id: 'n5_7', cat: 'n5_lesson', lvl: 'N5', jp: 'プノンペンから来ました。', romaji: 'Punonpen kara kimashita.', khSound: 'ប៊ុណូនប៉េន ការ៉ា គីម៉ាឈីតា', khMeaning: 'ខ្ញុំមកពីទីក្រុងភ្នំពេញ។' },
+      { id: 'n5_8', cat: 'n5_lesson', lvl: 'N5', jp: 'おいくつですか？ / 二十歳です。', speakText: 'おいくつですか？はたちです。', romaji: 'Oikutsu desu ka? / Hatachi desu.', khSound: 'អូអ៊ីគុត្ស៊ឹ ដេសឹ កា? / ហាតាឈី ដេសឹ', khMeaning: 'តើអ្នកអាយុប៉ុន្មាន? / ខ្ញុំអាយុ ២០ ឆ្នាំ។' },
+      { id: 'n5_9', cat: 'n5_lesson', lvl: 'N5', jp: '田中さんも先生ですか？', romaji: 'Tanaka-san mo sensei desu ka?', khSound: 'តាណាកា-សាន់ ម៉ូ សេនសេ ដេសឹ កា?', khMeaning: 'តើលោកតាណាកាក៏ជាគ្រូបង្រៀនដែរឬ?' },
+      { id: 'n5_10', cat: 'n5_lesson', lvl: 'N5', jp: 'これは私の本です。', romaji: 'Kore wa watashi no hon desu.', khSound: 'កូរ៉េ វ៉ា វ៉ាតាឈី ណូ ហូន ដេសឹ', khMeaning: 'នេះគឺជាសៀវភៅរបស់ខ្ញុំ។' },
+      { id: 'n5_11', cat: 'n5_lesson', lvl: 'N5', jp: 'それは誰のかばんですか？', romaji: 'Sore wa dare no kaban desu ka?', khSound: 'សូរ៉េ វ៉ា ដារ៉េ ណូ កាបាន ដេសឹ កា?', khMeaning: 'នោះគឺជាកាបូបរបស់អ្នកណា?' },
+      { id: 'n5_12', cat: 'n5_lesson', lvl: 'N5', jp: 'あれは図書館の辞書です。', romaji: 'Are wa toshokan no jisho desu.', khSound: 'អារ៉េ វ៉ា តូស្យូកាន់ ណូ ជីស្យូ ដេសឹ', khMeaning: 'នុះគឺជាវចនានុក្រមរបស់បណ្ណាល័យ។' },
+      { id: 'n5_13', cat: 'n5_lesson', lvl: 'N5', jp: 'このペンはいくらですか？', romaji: 'Kono pen wa ikura desu ka?', khSound: 'កូណូ ប៉េន វ៉ា អ៊ីគុរ៉ា ដេសឹ កា?', khMeaning: 'តើប៊ិចនេះតម្លៃប៉ុន្មាន?' },
+      { id: 'n5_14', cat: 'n5_lesson', lvl: 'N5', jp: 'その時計は百円です。', romaji: 'Sono tokei wa hyaku-en desu.', khSound: 'សូណូ តូកេ វ៉ា ហ្យាគុ-អេន ដេសឹ', khMeaning: 'នាឡិកានោះតម្លៃ ១០០ យ៉េន។' },
+      { id: 'n5_15', cat: 'n5_lesson', lvl: 'N5', jp: 'あの車は新しいです。', romaji: 'Ano kuruma wa atarashii desu.', khSound: 'អាណូ គុរឹម៉ា វ៉ា អាតារ៉ាឈី ដេសឹ', khMeaning: 'ឡាននុះថ្មីណាស់។' },
+      { id: 'n5_16', cat: 'n5_lesson', lvl: 'N5', jp: 'ここは私の部屋です。', romaji: 'Koko wa watashi no heya desu.', khSound: 'កូកូ វ៉ា វ៉ាតាឈី ណូ ហេយ៉ា ដេសឹ', khMeaning: 'ទីនេះគឺជាបន្ទប់របស់ខ្ញុំ។' },
+      { id: 'n5_17', cat: 'n5_lesson', lvl: 'N5', jp: 'お手洗いはあそこです。', romaji: 'Otearai wa asoko desu.', khSound: 'អូតេអារ៉ៃ វ៉ា អាសូកូ ដេសឹ', khMeaning: 'បន្ទប់ទឹកនៅឯនុះ។' },
+      { id: 'n5_18', cat: 'n5_lesson', lvl: 'N5', jp: '教室は二階にあります。', romaji: 'Kyoushitsu wa nikai ni arimasu.', khSound: 'ឃ្យូឈីត្ស៊ឹ វ៉ា នីកៃ នី អារីម៉ាសឹ', khMeaning: 'ថ្នាក់រៀនស្ថិតនៅជាន់ទី ២។' },
+      { id: 'n5_19', cat: 'n5_lesson', lvl: 'N5', jp: 'デパートの隣に銀行があります。', romaji: 'Depaato no tonari ni ginkou ga arimasu.', khSound: 'ដេប៉ាតូ ណូ តូណារី នី ហ្គីនកូ ហ្កា អារីម៉ាសឹ', khMeaning: 'នៅជាប់ផ្សារទំនើបមានធនាគារ។' },
+      { id: 'n5_20', cat: 'n5_lesson', lvl: 'N5', jp: '机の上にパソコンがあります。', romaji: 'Tsukue no ue ni pasokon ga arimasu.', khSound: 'ត្ស៊ឹគុអេ ណូ អ៊ុអេ នី ប៉ាសូកូន ហ្កា អារីម៉ាសឹ', khMeaning: 'នៅលើតុមានកុំព្យូទ័រ។' },
+      { id: 'n5_21', cat: 'n5_lesson', lvl: 'N5', jp: '箱の中に猫がいます。', romaji: 'Hako no naka ni neko ga imasu.', khSound: 'ហាកូ ណូ ណាកា នី ណេកូ ហ្កា អ៊ីម៉ាសឹ', khMeaning: 'នៅក្នុងប្រអប់មានសត្វឆ្មា។' },
+      { id: 'n5_22', cat: 'n5_lesson', lvl: 'N5', jp: '公園に子どもがたくさんいます。', romaji: 'Kouen ni kodomo ga takusan imasu.', khSound: 'កូអេន នី កូដូម៉ូ ហ្កា តាគុសាន់ អ៊ីម៉ាសឹ', khMeaning: 'នៅក្នុងសួនច្បារមានក្មេងៗច្រើនណាស់។' },
+      { id: 'n5_23', cat: 'n5_lesson', lvl: 'N5', jp: '今、何時ですか？', romaji: 'Ima, nanji desu ka?', khSound: 'អ៊ីម៉ា ណាន់ជិ ដេសឹ កា?', khMeaning: 'តើឥឡូវម៉ោងប៉ុន្មានហើយ?' },
+      { id: 'n5_24', cat: 'n5_lesson', lvl: 'N5', jp: '今、午前八時半です。', romaji: 'Ima, gozen hachiji han desu.', khSound: 'អ៊ីម៉ា ហ្គោហ្សេន ហាឈីជិ ហាន់ ដេសឹ', khMeaning: 'ឥឡូវម៉ោង ៨:៣០ នាទីព្រឹក។' },
+      { id: 'n5_25', cat: 'n5_lesson', lvl: 'N5', jp: '毎朝六時に起きます。', romaji: 'Maiasa rokuji ni okimasu.', khSound: 'ម៉ៃអាសា រ៉ូគុជិ នី អូគីម៉ាសឹ', khMeaning: 'រាល់ព្រឹកខ្ញុំក្រោកពីគេងនៅម៉ោង ៦។' },
+      { id: 'n5_26', cat: 'n5_lesson', lvl: 'N5', jp: '毎晩十一時に寝ます。', romaji: 'Maiban juuichiji ni nemasu.', khSound: 'ម៉ៃបាន ជូអ៊ីឈិជិ នី ណេម៉ាសឹ', khMeaning: 'រាល់យប់ខ្ញុំចូលគេងនៅម៉ោង ១១។' },
+      { id: 'n5_27', cat: 'n5_lesson', lvl: 'N5', jp: '学校は九時から始まります。', romaji: 'Gakkou wa kuji kara hajimarimasu.', khSound: 'ហ្កាក់កូ វ៉ា គុជិ ការ៉ា ហាជីម៉ារីម៉ាសឹ', khMeaning: 'សាលារៀនចាប់ផ្តើមពីម៉ោង ៩។' },
+      { id: 'n5_28', cat: 'n5_lesson', lvl: 'N5', jp: '銀行は三時までです。', romaji: 'Ginkou wa sanji made desu.', khSound: 'ហ្គីនកូ វ៉ា សាន់ជិ ម៉ាដេ ដេសឹ', khMeaning: 'ធនាគារបើកដល់ម៉ោង ៣។' },
+      { id: 'n5_29', cat: 'n5_lesson', lvl: 'N5', jp: '昨日、友達と映画を見ました。', romaji: 'Kinou, tomodachi to eiga wo mimashita.', khSound: 'គីណូ តូម៉ូដាឈី តូ អេហ្កា អូ មីម៉ាឈីតា', khMeaning: 'ម្សិលមិញខ្ញុំបានមើលកុនជាមួយមិត្តភក្តិ។' },
+      { id: 'n5_30', cat: 'n5_lesson', lvl: 'N5', jp: '明日は日曜日ですから、休みます。', romaji: 'Ashita wa nichiyoubi desu kara, yasumimasu.', khSound: 'អាឈីតា វ៉ា នីឈីយ៉ូប៊ី ដេសឹ ការ៉ា យ៉ាស៊ុមីម៉ាសឹ', khMeaning: 'ថ្ងៃស្អែកជាថ្ងៃអាទិត្យ ដូច្នេះខ្ញុំឈប់សម្រាក។' },
+      { id: 'n5_31', cat: 'n5_lesson', lvl: 'N5', jp: '来週、東京へ行きます。', romaji: 'Raishuu, Toukyou e ikimasu.', khSound: 'រ៉ៃស្យ៊ូ តូក្យូ អេ អ៊ីគីម៉ាសឹ', khMeaning: 'សប្តាហ៍ក្រោយខ្ញុំនឹងទៅទីក្រុងតូក្យូ។' },
+      { id: 'n5_32', cat: 'n5_lesson', lvl: 'N5', jp: '先月、日本へ来ました。', romaji: 'Sengetsu, Nihon e kimashita.', khSound: 'សេនហ្គេត្ស៊ឹ នីហុង អេ គីម៉ាឈីតា', khMeaning: 'ខែមុនខ្ញុំបានមកប្រទេសជប៉ុន។' },
+      { id: 'n5_33', cat: 'n5_lesson', lvl: 'N5', jp: '電車で会社へ行きます。', romaji: 'Densha de kaisha e ikimasu.', khSound: 'ដេនស្យា ដេ កៃស្យា អេ អ៊ីគីម៉ាសឹ', khMeaning: 'ខ្ញុំទៅក្រុមហ៊ុនដោយរថភ្លើង។' },
+      { id: 'n5_34', cat: 'n5_lesson', lvl: 'N5', jp: '歩いて家へ帰ります。', romaji: 'Aruite ie e kaerimasu.', khSound: 'អារឹអ៊ីតេ អ៊ីអេ អេ កាអេរីម៉ាសឹ', khMeaning: 'ខ្ញុំដើរត្រឡប់ទៅផ្ទះវិញ។' },
+      { id: 'n5_35', cat: 'n5_lesson', lvl: 'N5', jp: '家族とレストランでご飯を食べます。', romaji: 'Kazoku to resutoran de gohan wo tabemasu.', khSound: 'កាហ្ស៊ូគុ តូ រ៉េស៊ុតូរ៉ាន់ ដេ ហ្គោហាន់ អូ តាបេម៉ាសឹ', khMeaning: 'ខ្ញុំញ៉ាំបាយនៅភោជនីយដ្ឋានជាមួយគ្រួសារ។' },
+      { id: 'n5_36', cat: 'n5_lesson', lvl: 'N5', jp: '朝、パンと卵を食べました。', romaji: 'Asa, pan to tamago wo tabemashita.', khSound: 'អាសា ប៉ាន់ តូ តាម៉ាហ្គោ អូ តាបេម៉ាឈីតា', khMeaning: 'ពេលព្រឹកខ្ញុំបានញ៉ាំនំប៉័ង និងពងមាន់។' },
+      { id: 'n5_37', cat: 'n5_lesson', lvl: 'N5', jp: '毎日、お茶かコーヒーを飲みます。', romaji: 'Mainichi, ocha ka koohii wo nomimasu.', khSound: 'ម៉ៃនីឈី អូឆា កា កូហ៊ី អូ ណូមីម៉ាសឹ', khMeaning: 'រាល់ថ្ងៃខ្ញុំផឹកតែ ឬកាហ្វេ។' },
+      { id: 'n5_38', cat: 'n5_lesson', lvl: 'N5', jp: '日本語の新聞を読みます。', romaji: 'Nihongo no shinbun wo yomimasu.', khSound: 'នីហុងហ្គោ ណូ ស៊ីនប៊ុន អូ យ៉ូមីម៉ាសឹ', khMeaning: 'ខ្ញុំអានកាសែតភាសាជប៉ុន។' },
+      { id: 'n5_39', cat: 'n5_lesson', lvl: 'N5', jp: 'ノートに漢字を書きます。', romaji: 'Nooto ni kanji wo kakimasu.', khSound: 'ណូតូ នី កាន់ជី អូ កាគីម៉ាសឹ', khMeaning: 'ខ្ញុំសរសេរអក្សរ Kanji ក្នុងសៀវភៅសរសេរ។' },
+      { id: 'n5_40', cat: 'n5_lesson', lvl: 'N5', jp: 'お箸でご飯を食べます。', romaji: 'Ohashi de gohan wo tabemasu.', khSound: 'អូហាឈី ដេ ហ្គោហាន់ អូ តាបេម៉ាសឹ', khMeaning: 'ខ្ញុំញ៉ាំបាយដោយប្រើចង្កឹះ។' },
+      { id: 'n5_41', cat: 'n5_lesson', lvl: 'N5', jp: '日本語で手紙を書きました。', romaji: 'Nihongo de tegami wo kakimashita.', khSound: 'នីហុងហ្គោ ដេ តេហ្កាមី អូ កាគីម៉ាឈីតា', khMeaning: 'ខ្ញុំបានសរសេរសំបុត្រជាភាសាជប៉ុន។' },
+      { id: 'n5_42', cat: 'n5_lesson', lvl: 'N5', jp: '母に電話をかけました。', romaji: 'Haha ni denwa wo kakemashita.', khSound: 'ហាហា នី ដេនវ៉ា អូ កាកេម៉ាឈីតា', khMeaning: 'ខ្ញុំបានតេទូរស័ព្ទទៅម្តាយ។' },
+      { id: 'n5_43', cat: 'n5_lesson', lvl: 'N5', jp: '友達にプレゼントをあげました。', romaji: 'Tomodachi ni purezento wo agemashita.', khSound: 'តូម៉ូដាឈី នី ប៉ុរ៉េហ្សេនតូ អូ អាហ្គេម៉ាឈីតា', khMeaning: 'ខ្ញុំបានជូនកាដូដល់មិត្តភក្តិ។' },
+      { id: 'n5_44', cat: 'n5_lesson', lvl: 'N5', jp: '姉から誕生日プレゼントをもらいました。', romaji: 'Ane kara tanjoubi purezento wo moraimashita.', khSound: 'អាណេ ការ៉ា តាន់ជូប៊ី ប៉ុរ៉េហ្សេនតូ អូ ម៉ូរ៉ៃម៉ាឈីតា', khMeaning: 'ខ្ញុំបានទទួលកាដូថ្ងៃកំណើតពីបងស្រី។' },
+      { id: 'n5_45', cat: 'n5_lesson', lvl: 'N5', jp: '先生に日本語を習いました。', romaji: 'Sensei ni nihongo wo naraimashita.', khSound: 'សេនសេ នី នីហុងហ្គោ អូ ណារ៉ៃម៉ាឈីតា', khMeaning: 'ខ្ញុំបានរៀនភាសាជប៉ុនពីលោកគ្រូ/អ្នកគ្រូ។' },
+      { id: 'n5_46', cat: 'n5_lesson', lvl: 'N5', jp: 'この部屋は広くて明るいです。', romaji: 'Kono heya wa hirokute akarui desu.', khSound: 'កូណូ ហេយ៉ា វ៉ា ហ៊ីរ៉ូគុតេ អាការឹអ៊ី ដេសឹ', khMeaning: 'បន្ទប់នេះធំទូលាយហើយភ្លឺស្អាត។' },
+      { id: 'n5_47', cat: 'n5_lesson', lvl: 'N5', jp: '日本の冬は寒いです。', romaji: 'Nihon no fuyu wa samui desu.', khSound: 'នីហុង ណូ ហ៊្វុយុ វ៉ា សាមុអ៊ី ដេសឹ', khMeaning: 'រដូវរងានៅជប៉ុនត្រជាក់ណាស់។' },
+      { id: 'n5_48', cat: 'n5_lesson', lvl: 'N5', jp: '今日は風が強くて寒いです。', romaji: 'Kyou wa kaze ga tsuyokute samui desu.', khSound: 'ឃ្យូ វ៉ា កាហ្សេ ហ្កា ត្ស៊ឹយ៉ូគុតេ សាមុអ៊ី ដេសឹ', khMeaning: 'ថ្ងៃនេះខ្យល់បក់ខ្លាំងហើយត្រជាក់ណាស់។' },
+      { id: 'n5_49', cat: 'n5_lesson', lvl: 'N5', jp: 'この料理はおいしくないです。', romaji: 'Kono ryouri wa oishikunai desu.', khSound: 'កូណូ រ្យូរី វ៉ា អូអ៊ីឈីគុណៃ ដេសឹ', khMeaning: 'ម្ហូបនេះមិនឆ្ងាញ់ទេ។' },
+      { id: 'n5_50', cat: 'n5_lesson', lvl: 'N5', jp: '昨日のテストは難しかったです。', romaji: 'Kinou no tesuto wa muzukashikatta desu.', khSound: 'គីណូ ណូ តេស៊ុតូ វ៉ា មុហ្ស៊ុគាឈីកាត់តា ដេសឹ', khMeaning: 'ការប្រឡងម្សិលមិញពិបាកណាស់។' },
+      { id: 'n5_51', cat: 'n5_lesson', lvl: 'N5', jp: 'ここは静かで、きれいな公園です。', romaji: 'Koko wa shizuka de, kirei na kouen desu.', khSound: 'កូកូ វ៉ា ឈីហ្ស៊ុគា ដេ គីរ៉េ ណា កូអេន ដេសឹ', khMeaning: 'ទីនេះជាសួនច្បារស្ងប់ស្ងាត់ហើយស្អាត។' },
+      { id: 'n5_52', cat: 'n5_lesson', lvl: 'N5', jp: '京都は有名なお寺が多いです。', romaji: 'Kyouto wa yuumei na otera ga ooi desu.', khSound: 'ឃ្យូតូ វ៉ា យូមេ ណា អូតេរ៉ា ហ្កា អូអ៊ី ដេសឹ', khMeaning: 'ទីក្រុងក្យូតូមានវត្តអារាមល្បីៗច្រើនណាស់។' },
+      { id: 'n5_53', cat: 'n5_lesson', lvl: 'N5', jp: '私は辛い料理が好きです。', romaji: 'Watashi wa karai ryouri ga suki desu.', khSound: 'វ៉ាតាឈី វ៉ា ការ៉ៃ រ្យូរី ហ្កា ស៊ុគី ដេសឹ', khMeaning: 'ខ្ញុំចូលចិត្តម្ហូបហឹរ។' },
+      { id: 'n5_54', cat: 'n5_lesson', lvl: 'N5', jp: '高い所はあまり好きではありません。', romaji: 'Takai tokoro wa amari suki dewa arimasen.', khSound: 'តាកៃ តូកូរ៉ូ វ៉ា អាម៉ារី ស៊ុគី ដេវ៉ា អារីម៉ាសេន', khMeaning: 'ខ្ញុំមិនសូវចូលចិត្តកន្លែងខ្ពស់ទេ។' },
+      { id: 'n5_55', cat: 'n5_lesson', lvl: 'N5', jp: 'サッカーがとても上手ですね。', romaji: 'Sakkaa ga totemo jouzu desu ne.', khSound: 'សាកកា ហ្កា តូតេម៉ូ ចូហ្ស៊ុ ដេសឹ ណេ', khMeaning: 'អ្នកលេងបាល់ទាត់ពូកែណាស់ណ៎!' },
+      { id: 'n5_56', cat: 'n5_lesson', lvl: 'N5', jp: '私は絵を描くのが下手です。', romaji: 'Watashi wa e wo kaku no ga heta desu.', khSound: 'វ៉ាតាឈី វ៉ា អេ អូ កាគុ ណូ ហ្កា ហេតា ដេសឹ', khMeaning: 'ខ្ញុំគូររូបមិនពូកែទេ។' },
+      { id: 'n5_57', cat: 'n5_lesson', lvl: 'N5', jp: 'どんな食べ物が好きですか？', romaji: 'Donna tabemono ga suki desu ka?', khSound: 'ដូនណា តាបេម៉ូណូ ហ្កា ស៊ុគី ដេសឹ កា?', khMeaning: 'តើអ្នកចូលចិត្តអាហារបែបណា?' },
+      { id: 'n5_58', cat: 'n5_lesson', lvl: 'N5', jp: '日本の生活はどうですか？', romaji: 'Nihon no seikatsu wa dou desu ka?', khSound: 'នីហុង ណូ សេកាត្ស៊ឹ វ៉ា ដូ ដេសឹ កា?', khMeaning: 'តើជីវិតរស់នៅជប៉ុនយ៉ាងម៉េចដែរ?' },
+      { id: 'n5_59', cat: 'n5_lesson', lvl: 'N5', jp: 'とても楽しくて便利です。', romaji: 'Totemo tanoshikute benri desu.', khSound: 'តូតេម៉ូ តាណូឈីគុតេ បេនរី ដេសឹ', khMeaning: 'សប្បាយហើយងាយស្រួលណាស់។' },
+      { id: 'n5_60', cat: 'n5_lesson', lvl: 'N5', jp: '時間がありますから、一緒に話しましょう。', romaji: 'Jikan ga arimasu kara, issho ni hanashimashou.', khSound: 'ជីកាន់ ហ្កា អារីម៉ាសឹ ការ៉ា អ៊ីសស្យូ នី ហាណាឈីម៉ាស្យូ', khMeaning: 'ដោយសារមានពេលទំនេរ តោះនិយាយគ្នាលេង។' },
+      { id: 'n5_61', cat: 'n5_lesson', lvl: 'N5', jp: 'みかんを五つください。', romaji: 'Mikan wo itsutsu kudasai.', khSound: 'មីកាន់ អូ អ៊ីត្ស៊ឹត្ស៊ឹ គុដាសៃ', khMeaning: 'សូមក្រូចឃ្វិច ៥ ផ្លែ។' },
+      { id: 'n5_62', cat: 'n5_lesson', lvl: 'N5', jp: 'りんごとバナナを二つずつ買いました。', romaji: 'Ringo to banana wo futatsu zutsu kaimashita.', khSound: 'រីនហ្គោ តូ បាណាណា អូ ហ៊្វុតាត្ស៊ឹ ហ្ស៊ុត្ស៊ឹ កៃម៉ាឈីតា', khMeaning: 'ខ្ញុំបានទិញផ្លែប៉ោម និងចេក ២ ផ្លែដូចគ្នា។' },
+      { id: 'n5_63', cat: 'n5_lesson', lvl: 'N5', jp: '兄が一人と妹が二人います。', romaji: 'Ani ga hitori to imouto ga futari imasu.', khSound: 'អានី ហ្កា ហ៊ីតូរី តូ អ៊ីម៉ូតូ ហ្កា ហ៊្វុតារី អ៊ីម៉ាសឹ', khMeaning: 'ខ្ញុំមានបងប្រុស ១ នាក់ និងប្អូនស្រី ២ នាក់។' },
+      { id: 'n5_64', cat: 'n5_lesson', lvl: 'N5', jp: '一週間に二回、スーパーへ行きます。', romaji: 'Isshuukan ni nikai, suupaa e ikimasu.', khSound: 'អ៊ីសស្យ៊ូកាន់ នី នីកៃ ស៊ូប៉ា អេ អ៊ីគីម៉ាសឹ', khMeaning: 'ក្នុង ១ សប្តាហ៍ ខ្ញុំទៅផ្សារទំនើប ២ ដង។' },
+      { id: 'n5_65', cat: 'n5_lesson', lvl: 'N5', jp: 'カンボジアから日本まで飛行機で何時間かかりますか？', romaji: 'Kanbojia kara Nihon made hikouki de nanjikan kakarimasu ka?', khSound: 'កាំបូជីអា ការ៉ា នីហុង ម៉ាដេ ហ៊ីកូគី ដេ ណាន់ជីកាន់ កាការីម៉ាសឹ កា?', khMeaning: 'ពីកម្ពុជាទៅជប៉ុនជិះយន្តហោះចំណាយពេលប៉ុន្មានម៉ោង?' },
+      { id: 'n5_66', cat: 'n5_lesson', lvl: 'N5', jp: '毎日八時間くらい働きます。', romaji: 'Mainichi hachijikan kurai hatarakimasu.', khSound: 'ម៉ៃនីឈី ហាឈីជីកាន់ គុរ៉ៃ ហាតារ៉ាគីម៉ាសឹ', khMeaning: 'រាល់ថ្ងៃខ្ញុំធ្វើការប្រហែល ៨ ម៉ោង។' },
+      { id: 'n5_67', cat: 'n5_lesson', lvl: 'N5', jp: 'ちょっと待ってください。', romaji: 'Chotto matte kudasai.', khSound: 'ឈុតតូ ម៉ាត់តេ គុដាសៃ', khMeaning: 'សូមរង់ចាំបន្តិច។' },
+      { id: 'n5_68', cat: 'n5_lesson', lvl: 'N5', jp: 'ドアを開けてください。', romaji: 'Doa wo akete kudasai.', khSound: 'ដូអា អូ អាកេតេ គុដាសៃ', khMeaning: 'សូមបើកទ្វារ។' },
+      { id: 'n5_69', cat: 'n5_lesson', lvl: 'N5', jp: '電気を消してください。', romaji: 'Denki wo keshite kudasai.', khSound: 'ដេនគី អូ កេឈីតេ គុដាសៃ', khMeaning: 'សូមបិទភ្លើង។' },
+      { id: 'n5_70', cat: 'n5_lesson', lvl: 'N5', jp: 'すみませんが、窓を閉めてもいいですか？', romaji: 'Sumimasen ga, mado wo shimete mo ii desu ka?', khSound: 'ស៊ុមីម៉ាសេន ហ្កា ម៉ាដូ អូ ឈីមេតេ ម៉ូ អ៊ី ដេសឹ កា?', khMeaning: 'សុំទោស តើខ្ញុំបិទបង្អួចបានទេ?' },
+      { id: 'n5_71', cat: 'n5_lesson', lvl: 'N5', jp: 'ここに座ってもいいですか？', romaji: 'Koko ni suwatte mo ii desu ka?', khSound: 'កូកូ នី ស៊ុវ៉ាត់តេ ម៉ូ អ៊ី ដេសឹ កា?', khMeaning: 'តើខ្ញុំអង្គុយនៅទីនេះបានទេ?' },
+      { id: 'n5_72', cat: 'n5_lesson', lvl: 'N5', jp: 'はい、どうぞ。座ってください。', romaji: 'Hai, douzo. Suwatte kudasai.', khSound: 'ហៃ ដូហ្ស៊ូ។ ស៊ុវ៉ាត់តេ គុដាសៃ', khMeaning: 'បាទ/ចាស អញ្ជើញអង្គុយចុះ។' },
+      { id: 'n5_73', cat: 'n5_lesson', lvl: 'N5', jp: 'ここでタバコを吸ってはいけません。', romaji: 'Koko de tabako wo sutte wa ikemasen.', khSound: 'កូកូ ដេ តាបាកូ អូ ស៊ុតតេ វ៉ា អ៊ីកេម៉ាសេន', khMeaning: 'ហាមជក់បារីនៅទីនេះ។' },
+      { id: 'n5_74', cat: 'n5_lesson', lvl: 'N5', jp: '今、雨が降っています。', romaji: 'Ima, ame ga futte imasu.', khSound: 'អ៊ីម៉ា អាម៉េ ហ្កា ហ៊្វុតតេ អ៊ីម៉ាសឹ', khMeaning: 'ឥឡូវភ្លៀងកំពុងធ្លាក់។' },
+      { id: 'n5_75', cat: 'n5_lesson', lvl: 'N5', jp: '山田さんは今、電話をかけています。', romaji: 'Yamada-san wa ima, denwa wo kakete imasu.', khSound: 'យ៉ាម៉ាដា-សាន់ វ៉ា អ៊ីម៉ា ដេនវ៉ា អូ កាកេតេ អ៊ីម៉ាសឹ', khMeaning: 'លោកយ៉ាម៉ាដាកំពុងនិយាយទូរស័ព្ទ។' },
+      { id: 'n5_76', cat: 'n5_lesson', lvl: 'N5', jp: '私は大阪に住んでいます。', romaji: 'Watashi wa Oosaka ni sunde imasu.', khSound: 'វ៉ាតាឈី វ៉ា អូសាកា នី ស៊ុនដេ អ៊ីម៉ាសឹ', khMeaning: 'ខ្ញុំកំពុងរស់នៅទីក្រុងអូសាកា។' },
+      { id: 'n5_77', cat: 'n5_lesson', lvl: 'N5', jp: '兄は結婚しています。', romaji: 'Ani wa kekkon shite imasu.', khSound: 'អានី វ៉ា កេគកូន ឈីតេ អ៊ីម៉ាសឹ', khMeaning: 'បងប្រុសរបស់ខ្ញុំរៀបការរួចហើយ។' },
+      { id: 'n5_78', cat: 'n5_lesson', lvl: 'N5', jp: 'この電話番号を知っていますか？', romaji: 'Kono denwa bangou wo shitte imasu ka?', khSound: 'កូណូ ដេនវ៉ា បានហ្គោ អូ ឈីតតេ អ៊ីម៉ាសឹ កា?', khMeaning: 'តើអ្នកស្គាល់លេខទូរស័ព្ទនេះទេ?' },
+      { id: 'n5_79', cat: 'n5_lesson', lvl: 'N5', jp: 'いいえ、知りません。', romaji: 'Iie, shirimasen.', khSound: 'អ៊ីអ៊ិ ឈីរីម៉ាសេន', khMeaning: 'ទេ ខ្ញុំមិនស្គាល់ទេ។' },
+      { id: 'n5_80', cat: 'n5_lesson', lvl: 'N5', jp: '朝ごはんを食べてから、会社へ行きます。', romaji: 'Asagohan wo tabete kara, kaisha e ikimasu.', khSound: 'អាសាហ្គោហាន់ អូ តាបេតេ ការ៉ា កៃស្យា អេ អ៊ីគីម៉ាសឹ', khMeaning: 'បន្ទាប់ពីញ៉ាំអាហារពេលព្រឹករួច ខ្ញុំទៅក្រុមហ៊ុន។' },
+      { id: 'n5_81', cat: 'n5_lesson', lvl: 'N5', jp: '仕事が終わってから、シャワーを浴びます。', romaji: 'Shigoto ga owatte kara, shawaa wo abimasu.', khSound: 'ឈីហ្គោតូ ហ្កា អូវ៉ាត់តេ ការ៉ា ស្យាវ៉ា អូ អាប៊ីម៉ាសឹ', khMeaning: 'បន្ទាប់ពីចប់ការងារ ខ្ញុំងូតទឹកផ្កាឈូក។' },
+      { id: 'n5_82', cat: 'n5_lesson', lvl: 'N5', jp: '夜、テレビを見て、本を読んで、寝ます。', romaji: 'Yoru, terebi wo mite, hon wo yonde, nemasu.', khSound: 'យ៉ូរឹ តេរ៉េប៊ី អូ មីតេ ហូន អូ យ៉ូនដេ ណេម៉ាសឹ', khMeaning: 'ពេលយប់ មើលទូរទស្សន៍ អានសៀវភៅ រួចចូលគេង។' },
+      { id: 'n5_83', cat: 'n5_lesson', lvl: 'N5', jp: 'お名前を忘れてしまいました。', romaji: 'Onamae wo wasurete shimaimashita.', khSound: 'អូណាម៉ាអេ អូ វ៉ាស៊ុរ៉េតេ ឈីម៉ៃម៉ាឈីតា', khMeaning: 'ខ្ញុំភ្លេចឈ្មោះបាត់ហើយ។' },
+      { id: 'n5_84', cat: 'n5_lesson', lvl: 'N5', jp: 'パスポートをなくさないでください。', romaji: 'Pasupooto wo nakusanaide kudasai.', khSound: 'ប៉ាស៊ុប៉ូតូ អូ ណាគុសាណៃដេ គុដាសៃ', khMeaning: 'សូមកុំធ្វើឲ្យបាត់លិខិតឆ្លងដែន។' },
+      { id: 'n5_85', cat: 'n5_lesson', lvl: 'N5', jp: '今日は忙しくないから、大丈夫です。', romaji: 'Kyou wa isogashikunai kara, daijoubu desu.', khSound: 'ឃ្យូ វ៉ា អ៊ីសូហ្កាឈីគុណៃ ការ៉ា ដៃជូប៊ុ ដេសឹ', khMeaning: 'ថ្ងៃនេះមិនរវល់ទេ ដូច្នេះមិនអីទេ។' },
+      { id: 'n5_86', cat: 'n5_lesson', lvl: 'N5', jp: '私の趣味は音楽を聞くことです。', romaji: 'Watashi no shumi wa ongaku wo kiku koto desu.', khSound: 'វ៉ាតាឈី ណូ ស្យ៊ុមី វ៉ា អូនហ្កាគុ អូ គីគុ កូតូ ដេសឹ', khMeaning: 'ចំណង់ចំណូលចិត្តរបស់ខ្ញុំគឺការស្តាប់ភ្លេង។' },
+      { id: 'n5_87', cat: 'n5_lesson', lvl: 'N5', jp: 'ひらがなを書くことができます。', romaji: 'Hiragana wo kaku koto ga dekimasu.', khSound: 'ហ៊ីរ៉ាហ្កាណា អូ កាគុ កូតូ ហ្កា ដេគីម៉ាសឹ', khMeaning: 'ខ្ញុំអាចសរសេរអក្សរ Hiragana បាន។' },
+      { id: 'n5_88', cat: 'n5_lesson', lvl: 'N5', jp: '車の運転ができますか？', romaji: 'Kuruma no unten ga dekimasu ka?', khSound: 'គុរឹម៉ា ណូ អ៊ុនតេន ហ្កា ដេគីម៉ាសឹ កា?', khMeaning: 'តើអ្នកចេះបើកបរឡានទេ?' },
+      { id: 'n5_89', cat: 'n5_lesson', lvl: 'N5', jp: '日本料理を作ったことがありますか？', romaji: 'Nihon ryouri wo tsukutta koto ga arimasu ka?', khSound: 'នីហុង រ្យូរី អូ ត្ស៊ឹគុតតា កូតូ ហ្កា អារីម៉ាសឹ កា?', khMeaning: 'តើអ្នកធ្លាប់ធ្វើម្ហូបជប៉ុនដែរឬទេ?' },
+      { id: 'n5_90', cat: 'n5_lesson', lvl: 'N5', jp: 'はい、一度だけあります。', romaji: 'Hai, ichido dake arimasu.', khSound: 'ហៃ អ៊ីឈិដូ ដាកេ អារីម៉ាសឹ', khMeaning: 'បាទ/ចាស ធ្លាប់តែម្តងគត់។' },
+      { id: 'n5_91', cat: 'n5_lesson', lvl: 'N5', jp: '休みの日は掃除をしたり、洗濯をしたりします。', romaji: 'Yasumi no hi wa souji wo shitari, sentaku wo shitari shimasu.', khSound: 'យ៉ាស៊ុមី ណូ ហ៊ី វ៉ា សូជី អូ ឈីតារី សេនតាគុ អូ ឈីតារី ឈីម៉ាសឹ', khMeaning: 'នៅថ្ងៃឈប់សម្រាក ខ្ញុំសម្អាតបន្ទប់ខ្លះ បោកខោអាវខ្លះ។' },
+      { id: 'n5_92', cat: 'n5_lesson', lvl: 'N5', jp: 'だんだん暖かくなりましたね。', romaji: 'Dandan atatakaku narimashita ne.', khSound: 'ដាន់ដាន់ អាតាតាកាគុ ណារីម៉ាឈីតា ណេ', khMeaning: 'អាកាសធាតុកាន់តែកក់ក្តៅបន្តិចម្តងៗហើយណ៎!' },
+      { id: 'n5_93', cat: 'n5_lesson', lvl: 'N5', jp: '来年、N4の試験を受けたいです。', romaji: 'Rainen, N4 no shiken wo uketai desu.', khSound: 'រ៉ៃណេន អេនយ៉ុង ណូ ឈីកេន អូ អ៊ុគេតៃ ដេសឹ', khMeaning: 'ឆ្នាំក្រោយខ្ញុំចង់ប្រឡង JLPT N4។' },
+      { id: 'n5_94', cat: 'n5_lesson', lvl: 'N5', jp: 'お正月に国へ帰りたいです。', romaji: 'Oshougatsu ni kuni e kaeritai desu.', khSound: 'អូស្យូហ្កាត្ស៊ឹ នី គុនី អេ កាអេរីតៃ ដេសឹ', khMeaning: 'ថ្ងៃចូលឆ្នាំខ្ញុំចង់ត្រឡប់ទៅស្រុកកំណើត។' },
+      { id: 'n5_95', cat: 'n5_lesson', lvl: 'N5', jp: '大阪へお城を見に行きます。', romaji: 'Oosaka e oshiro wo mi ni ikimasu.', khSound: 'អូសាកា អេ អូឈីរ៉ូ អូ មី នី អ៊ីគីម៉ាសឹ', khMeaning: 'ខ្ញុំទៅអូសាកាដើម្បីមើលប្រាសាទ។' },
+      { id: 'n5_96', cat: 'n5_lesson', lvl: 'N5', jp: '喉が渇きましたから、何か飲みたいです。', romaji: 'Nodo ga kawakimashita kara, nanika nomitai desu.', khSound: 'ណូដូ ហ្កា កាវ៉ាគីម៉ាឈីតា ការ៉ា ណានីកា ណូមីតៃ ដេសឹ', khMeaning: 'ដោយសារស្រេកទឹក ខ្ញុំចង់ផឹកអ្វីមួយ។' },
+      { id: 'n5_97', cat: 'n5_lesson', lvl: 'N5', jp: 'このボタンを押すと、お釣りが来ます。', romaji: 'Kono botan wo osu to, otsuri ga kimasu.', khSound: 'កូណូ ប៊ូតាន់ អូ អូស៊ុ តូ អូត្ស៊ឹរី ហ្កា គីម៉ាសឹ', khMeaning: 'ពេលចុចប៊ូតុងនេះ លុយអាប់នឹងចេញមក។' },
+      { id: 'n5_98', cat: 'n5_lesson', lvl: 'N5', jp: 'この漢字の読み方がわかりません。', romaji: 'Kono kanji no yomikata ga wakarimasen.', khSound: 'កូណូ កាន់ជី ណូ យ៉ូមីកាតា ហ្កា វ៉ាការីម៉ាសេន', khMeaning: 'ខ្ញុំមិនដឹងរបៀបអានអក្សរ Kanji នេះទេ។' },
+      { id: 'n5_99', cat: 'n5_lesson', lvl: 'N5', jp: 'まっすぐ行くと、左に駅があります。', romaji: 'Massugu iku to, hidari ni eki ga arimasu.', khSound: 'ម៉ាសស៊ុហ្គុ អ៊ីគុ តូ ហ៊ីដារី នី អេគី ហ្កា អារីម៉ាសឹ', khMeaning: 'បើដើរត្រង់ទៅ នឹងឃើញស្ថានីយ៍រថភ្លើងនៅខាងឆ្វេង។' },
+      { id: 'n5_100', cat: 'n5_lesson', lvl: 'N5', jp: '日本はとても安全で、住みやすい国です。', romaji: 'Nihon wa totemo anzen de, sumiyasui kuni desu.', khSound: 'នីហុង វ៉ា តូតេម៉ូ អាន់ហ្សេន ដេ ស៊ុមីយ៉ាស៊ុអ៊ី គុនី ដេសឹ', khMeaning: 'ប្រទេសជប៉ុនជាប្រទេសមានសុវត្ថិភាពខ្ពស់ និងស្រួលរស់នៅណាស់។' },
+      { id: 'n5_101', cat: 'n5_lesson', lvl: 'N5', jp: '毎日、日本語の単語を十個覚えます。', romaji: 'Mainichi, nihongo no tango wo jukko oboemasu.', khSound: 'ម៉ៃនីឈី នីហុងហ្គោ ណូ តាន់ហ្គោ អូ ជុគកូ អូបូអេម៉ាសឹ', khMeaning: 'រាល់ថ្ងៃខ្ញុំចាំពាក្យជប៉ុន ១០ ពាក្យ។' },
+      { id: 'n5_102', cat: 'n5_lesson', lvl: 'N5', jp: 'あしたは雨が降るかもしれません。', romaji: 'Ashita wa ame ga furu kamoshiremasen.', khSound: 'អាឈីតា វ៉ា អាម៉េ ហ្កា ហ៊្វុរឹ កាម៉ូឈីរ៉េម៉ាសេន', khMeaning: 'ថ្ងៃស្អែកប្រហែលជាភ្លៀងធ្លាក់។' },
+      { id: 'n5_103', cat: 'n5_lesson', lvl: 'N5', jp: '春になると、桜がきれいに咲きます。', romaji: 'Haru ni naru to, sakura ga kirei ni sakimasu.', khSound: 'ហារឹ នី ណារឹ តូ សាគុរ៉ា ហ្កា គីរ៉េ នី សាគីម៉ាសឹ', khMeaning: 'ពេលដល់រដូវផ្ការីក ផ្កាសាគូរ៉ារីកស្អាតណាស់។' },
+      { id: 'n5_104', cat: 'n5_lesson', lvl: 'N5', jp: '夏は海へ泳ぎに行きます。', romaji: 'Natsu wa umi e oyogi ni ikimasu.', khSound: 'ណាត្ស៊ឹ វ៉ា អ៊ុមី អេ អូយ៉ូហ្គី នី អ៊ីគីម៉ាសឹ', khMeaning: 'រដូវក្តៅខ្ញុំទៅហែលទឹកនៅសមុទ្រ។' },
+      { id: 'n5_105', cat: 'n5_lesson', lvl: 'N5', jp: '秋は山が赤や黄色になります。', romaji: 'Aki wa yama ga aka ya kiiro ni narimasu.', khSound: 'អាគី វ៉ា យ៉ាម៉ា ហ្កា អាកា យ៉ា គីអ៊ីរ៉ូ នី ណារីម៉ាសឹ', khMeaning: 'រដូវស្លឹកឈើជ្រុះ ភ្នំប្រែជាពណ៌ក្រហម និងលឿង។' },
+      { id: 'n5_106', cat: 'n5_lesson', lvl: 'N5', jp: '冬に北海道で雪を見ました。', romaji: 'Fuyu ni Hokkaidou de yuki wo mimashita.', khSound: 'ហ៊្វុយុ នី ហុកកៃដូ ដេ យុគី អូ មីម៉ាឈីតា', khMeaning: 'រដូវរងាខ្ញុំបានឃើញព្រិលនៅហុកកៃដូ។' },
+      { id: 'n5_107', cat: 'n5_lesson', lvl: 'N5', jp: '今日は昨日より涼しいです。', romaji: 'Kyou wa kinou yori suzushii desu.', khSound: 'ឃ្យូ វ៉ា គីណូ យ៉ូរី ស៊ុហ្ស៊ុឈី ដេសឹ', khMeaning: 'ថ្ងៃនេះត្រជាក់ស្រួលជាងម្សិលមិញ។' },
+      { id: 'n5_108', cat: 'n5_lesson', lvl: 'N5', jp: 'バスと電車とどちらが速いですか？', romaji: 'Basu to densha to dochira ga hayai desu ka?', khSound: 'បាស៊ុ តូ ដេនស្យា តូ ដូឈីរ៉ា ហ្កា ហាយ៉ៃ ដេសឹ កា?', khMeaning: 'រវាងឡានក្រុង និងរថភ្លើង តើមួយណាលឿនជាង?' },
+      { id: 'n5_109', cat: 'n5_lesson', lvl: 'N5', jp: '電車のほうがずっと速いです。', romaji: 'Densha no hou ga zutto hayai desu.', khSound: 'ដេនស្យា ណូ ហូ ហ្កា ហ្ស៊ុតតូ ហាយ៉ៃ ដេសឹ', khMeaning: 'រថភ្លើងលឿនជាងឆ្ងាយណាស់។' },
+      { id: 'n5_110', cat: 'n5_lesson', lvl: 'N5', jp: '果物の中で、マンゴーが一番好きです。', romaji: 'Kudamono no naka de, mangoo ga ichiban suki desu.', khSound: 'គុដាម៉ូណូ ណូ ណាកា ដេ ម៉ាន់ហ្គោ ហ្កា អ៊ីឈិបាន ស៊ុគី ដេសឹ', khMeaning: 'ក្នុងចំណោមផ្លែឈើ ខ្ញុំចូលចិត្តផ្លែស្វាយជាងគេ។' },
+      { id: 'n5_111', cat: 'n5_lesson', lvl: 'N5', jp: '一年で二月が一番寒いです。', romaji: 'Ichinen de nigatsu ga ichiban samui desu.', khSound: 'អ៊ីឈិណេន ដេ នីហ្កាត្ស៊ឹ ហ្កា អ៊ីឈិបាន សាមុអ៊ី ដេសឹ', khMeaning: 'ក្នុងមួយឆ្នាំ ខែកុម្ភៈត្រជាក់ជាងគេ។' },
+      { id: 'n5_112', cat: 'n5_lesson', lvl: 'N5', jp: 'このセーターは暖かくて軽いです。', romaji: 'Kono seetaa wa atatakakute karui desu.', khSound: 'កូណូ សេតា វ៉ា អាតាតាកាគុតេ ការឹអ៊ី ដេសឹ', khMeaning: 'អាវរងានេះកក់ក្តៅហើយស្រាល។' },
+      { id: 'n5_113', cat: 'n5_lesson', lvl: 'N5', jp: '黒い靴を履いています。', romaji: 'Kuroi kutsu wo haite imasu.', khSound: 'គុរ៉ូអ៊ី គុត្ស៊ឹ អូ ហៃតេ អ៊ីម៉ាសឹ', khMeaning: 'ខ្ញុំកំពុងពាក់ស្បែកជើងពណ៌ខ្មៅ។' },
+      { id: 'n5_114', cat: 'n5_lesson', lvl: 'N5', jp: '白いシャツを脱ぎます。', romaji: 'Shiroi shatsu wo nugimasu.', khSound: 'ឈីរ៉ូអ៊ី ស្យាត្ស៊ឹ អូ នុហ្គីម៉ាសឹ', khMeaning: 'ខ្ញុំដោះអាវសឺមីពណ៌សចេញ។' },
+      { id: 'n5_115', cat: 'n5_lesson', lvl: 'N5', jp: '帽子をかぶってください。', romaji: 'Boushi wo kabutte kudasai.', khSound: 'បូឈី អូ កាប៊ុតតេ គុដាសៃ', khMeaning: 'សូមពាក់មួក។' },
+      { id: 'n5_116', cat: 'n5_lesson', lvl: 'N5', jp: '眼鏡をかけて本を読みます。', romaji: 'Megane wo kakete hon wo yomimasu.', khSound: 'មេហ្កាណេ អូ កាកេតេ ហូន អូ យ៉ូមីម៉ាសឹ', khMeaning: 'ខ្ញុំពាក់វ៉ែនតាដើម្បីអានសៀវភៅ។' },
+      { id: 'n5_117', cat: 'n5_lesson', lvl: 'N5', jp: '今日は青いコートを着ています。', romaji: 'Kyou wa aoi kooto wo kite imasu.', khSound: 'ឃ្យូ វ៉ា អាអូអ៊ី កូតូ អូ គីតេ អ៊ីម៉ាសឹ', khMeaning: 'ថ្ងៃនេះខ្ញុំពាក់អាវធំពណ៌ខៀវ។' },
+      { id: 'n5_118', cat: 'n5_lesson', lvl: 'N5', jp: '背が高い人は鈴木さんです。', romaji: 'Se ga takai hito wa Suzuki-san desu.', khSound: 'សេ ហ្កា តាកៃ ហ៊ីតូ វ៉ា ស៊ុហ្ស៊ុគី-សាន់ ដេសឹ', khMeaning: 'មនុស្សដែលមានកម្ពស់ខ្ពស់គឺលោកស៊ុហ្ស៊ុគី។' },
+      { id: 'n5_119', cat: 'n5_lesson', lvl: 'N5', jp: 'あの人は目が大きくて優しいです。', romaji: 'Ano hito wa me ga ookikute yasashii desu.', khSound: 'អាណូ ហ៊ីតូ វ៉ា ម៉េ ហ្កា អូគីគុតេ យ៉ាសាឈី ដេសឹ', khMeaning: 'មនុស្សម្នាក់នោះមានភ្នែកធំ ហើយចិត្តល្អ។' },
+      { id: 'n5_120', cat: 'n5_lesson', lvl: 'N5', jp: '私の父は元気で、よく働きます。', romaji: 'Watashi no chichi wa genki de, yoku hatarakimasu.', khSound: 'វ៉ាតាឈី ណូ ឈីឈី វ៉ា ហ្គេនគី ដេ យ៉ូគុ ហាតារ៉ាគីម៉ាសឹ', khMeaning: 'ឪពុករបស់ខ្ញុំសុខភាពល្អ ហើយឧស្សាហ៍ធ្វើការ។' },
+      { id: 'n5_121', cat: 'n5_lesson', lvl: 'N5', jp: '姉は銀行で働いています。', romaji: 'Ane wa ginkou de hataraite imasu.', khSound: 'អាណេ វ៉ា ហ្គីនកូ ដេ ហាតារ៉ៃតេ អ៊ីម៉ាសឹ', khMeaning: 'បងស្រីរបស់ខ្ញុំកំពុងធ្វើការនៅធនាគារ។' },
+      { id: 'n5_122', cat: 'n5_lesson', lvl: 'N5', jp: '弟はまだ大学生です。', romaji: 'Otouto wa mada daigakusei desu.', khSound: 'អូតូតូ វ៉ា ម៉ាដា ដៃហ្កាគុសេ ដេសឹ', khMeaning: 'ប្អូនប្រុសរបស់ខ្ញុំនៅជានិស្សិតសាកលវិទ្យាល័យនៅឡើយ។' },
+      { id: 'n5_123', cat: 'n5_lesson', lvl: 'N5', jp: '妹は高校一年生です。', romaji: 'Imouto wa koukou ichinensei desu.', khSound: 'អ៊ីម៉ូតូ វ៉ា កូកូ អ៊ីឈិណេនសេ ដេសឹ', khMeaning: 'ប្អូនស្រីរបស់ខ្ញុំរៀនថ្នាក់ទី ១០ (វិទ្យាល័យឆ្នាំទី ១)។' },
+      { id: 'n5_124', cat: 'n5_lesson', lvl: 'N5', jp: '母の料理はとてもおいしいです。', romaji: 'Haha no ryouri wa totemo oishii desu.', khSound: 'ហាហា ណូ រ្យូរី វ៉ា តូតេម៉ូ អូអ៊ីឈី ដេសឹ', khMeaning: 'ម្ហូបដែលម្តាយខ្ញុំធ្វើឆ្ងាញ់ខ្លាំងណាស់។' },
+      { id: 'n5_125', cat: 'n5_lesson', lvl: 'N5', jp: '土曜日の午後、部屋を掃除します。', romaji: 'Doyoubi no gogo, heya wo souji shimasu.', khSound: 'ដូយ៉ូប៊ី ណូ ហ្គោហ្គោ ហេយ៉ា អូ សូជី ឈីម៉ាសឹ', khMeaning: 'រសៀលថ្ងៃសៅរ៍ ខ្ញុំសម្អាតបន្ទប់។' },
+      { id: 'n5_126', cat: 'n5_lesson', lvl: 'N5', jp: '冷蔵庫の中に牛乳と卵があります。', romaji: 'Reizouko no naka ni gyuunyuu to tamago ga arimasu.', khSound: 'រ៉េហ្ស៊ូកូ ណូ ណាកា នី ហ្គ្យូន្យូ តូ តាម៉ាហ្គោ ហ្កា អារីម៉ាសឹ', khMeaning: 'នៅក្នុងទូរទឹកកកមានទឹកដោះគោ និងពងមាន់។' },
+      { id: 'n5_127', cat: 'n5_lesson', lvl: 'N5', jp: '台所で晩ごはんを作っています。', romaji: 'Daidokoro de bangohan wo tsukutte imasu.', khSound: 'ដៃដូកូរ៉ូ ដេ បានហ្គោហាន់ អូ ត្ស៊ឹគុតតេ អ៊ីម៉ាសឹ', khMeaning: 'ខ្ញុំកំពុងធ្វើម្ហូបពេលល្ងាចនៅក្នុងផ្ទះបាយ។' },
+      { id: 'n5_128', cat: 'n5_lesson', lvl: 'N5', jp: 'お皿を洗ってから、テレビを見ます。', romaji: 'Osara wo aratte kara, terebi wo mimasu.', khSound: 'អូសារ៉ា អូ អារ៉ាត់តេ ការ៉ា តេរ៉េប៊ី អូ មីម៉ាសឹ', khMeaning: 'បន្ទាប់ពីលាងចានរួច ខ្ញុំមើលទូរទស្សន៍។' },
+      { id: 'n5_129', cat: 'n5_lesson', lvl: 'N5', jp: 'ゴミ箱はドアの右側にあります。', romaji: 'Gomibako wa doa no migigawa ni arimasu.', khSound: 'ហ្គោមីបាកូ វ៉ា ដូអា ណូ មីហ្គីហ្កាវ៉ា នី អារីម៉ាសឹ', khMeaning: 'ធុងសំរាមស្ថិតនៅខាងស្តាំដៃនៃទ្វារ។' },
+      { id: 'n5_130', cat: 'n5_lesson', lvl: 'N5', jp: '鍵をテーブルの上に置きました。', romaji: 'Kagi wo teeburu no ue ni okimashita.', khSound: 'កាហ្គី អូ តេប៊ុរឹ ណូ អ៊ុអេ នី អូគីម៉ាឈីតា', khMeaning: 'ខ្ញុំបានដាក់កូនសោនៅលើតុ។' },
+      { id: 'n5_131', cat: 'n5_lesson', lvl: 'N5', jp: '傘を忘れずに持って行ってください。', romaji: 'Kasa wo wasurezu ni motte itte kudasai.', khSound: 'កាសា អូ វ៉ាស៊ុរ៉េហ្ស៊ុ នី ម៉ុតតេ អ៊ីតតេ គុដាសៃ', khMeaning: 'សូមកុំភ្លេចយកឆ័ត្រទៅតាមខ្លួន។' },
+      { id: 'n5_132', cat: 'n5_lesson', lvl: 'N5', jp: '今朝は寒かったから、コートを着ました。', romaji: 'Kesa wa samukatta kara, kooto wo kimashita.', khSound: 'កេសា វ៉ា សាមុគាត់តា ការ៉ា កូតូ អូ គីម៉ាឈីតា', khMeaning: 'ព្រឹកមិញត្រជាក់ណាស់ ទើបខ្ញុំពាក់អាវធំ។' },
+      { id: 'n5_133', cat: 'n5_lesson', lvl: 'N5', jp: '夜遅く帰らないでください。', romaji: 'Yoru osoku kaeranaide kudasai.', khSound: 'យ៉ូរឹ អូសូគុ កាអេរ៉ាណៃដេ គុដាសៃ', khMeaning: 'សូមកុំត្រឡប់មកផ្ទះយប់ជ្រៅពេក។' },
+      { id: 'n5_134', cat: 'n5_lesson', lvl: 'N5', jp: 'お風呂に入って、すぐ寝ました。', romaji: 'Ofuro ni haitte, sugu nemashita.', khSound: 'អូហ៊្វុរ៉ូ នី ហៃតតេ ស៊ុហ្គុ ណេម៉ាឈីតា', khMeaning: 'ងូតទឹករួច ខ្ញុំក៏គេងលក់ភ្លាម។' },
+      { id: 'n5_135', cat: 'n5_lesson', lvl: 'N5', jp: '手を石鹸できれいに洗います。', romaji: 'Te wo sekken de kirei ni araimasu.', khSound: 'តេ អូ សេកកេន ដេ គីរ៉េ នី អារ៉ៃម៉ាសឹ', khMeaning: 'លាងដៃឲ្យស្អាតជាមួយសាប៊ូ។' },
+      { id: 'n5_136', cat: 'n5_lesson', lvl: 'N5', jp: '毎朝、歯を磨いて顔を洗います。', romaji: 'Maiasa, ha wo migaite kao wo araimasu.', khSound: 'ម៉ៃអាសា ហា អូ មីហ្កៃតេ កាអូ អូ អារ៉ៃម៉ាសឹ', khMeaning: 'រាល់ព្រឹក ខ្ញុំដុសធ្មេញ និងលុបមុខ។' },
+      { id: 'n5_137', cat: 'n5_lesson', lvl: 'N5', jp: '風邪をひきましたから、早く帰ります。', romaji: 'Kaze wo hikimashita kara, hayaku kaerimasu.', khSound: 'កាហ្សេ អូ ហ៊ីគីម៉ាឈីតា ការ៉ា ហាយ៉ាគុ កាអេរីម៉ាសឹ', khMeaning: 'ដោយសារផ្តាសាយ ខ្ញុំនឹងត្រឡប់ទៅផ្ទះលឿនបន្តិច។' },
+      { id: 'n5_138', cat: 'n5_lesson', lvl: 'N5', jp: '病院で薬をもらいました。', romaji: 'Byouin de kusuri wo moraimashita.', khSound: 'ប្យូអ៊ីន ដេ គុស៊ុរី អូ ម៉ូរ៉ៃម៉ាឈីតា', khMeaning: 'ខ្ញុំបានទទួលថ្នាំពីមន្ទីរពេទ្យ។' },
+      { id: 'n5_139', cat: 'n5_lesson', lvl: 'N5', jp: 'お大事にしてください。', romaji: 'Odaiji ni shite kudasai.', khSound: 'អូដៃជី នី ឈីតេ គុដាសៃ', khMeaning: 'សូមថែរក្សាសុខភាពផង។' },
+      { id: 'n5_140', cat: 'n5_lesson', lvl: 'N5', jp: '駅の前にバス停があります。', romaji: 'Eki no mae ni basutei ga arimasu.', khSound: 'អេគី ណូ ម៉ាអេ នី បាស៊ុតេ ហ្កា អារីម៉ាសឹ', khMeaning: 'នៅខាងមុខស្ថានីយ៍រថភ្លើងមានចំណតឡានក្រុង។' },
+      { id: 'n5_141', cat: 'n5_lesson', lvl: 'N5', jp: '次の駅で降ります。', romaji: 'Tsugi no eki de orimasu.', khSound: 'ត្ស៊ឹហ្គី ណូ អេគី ដេ អូរីម៉ាសឹ', khMeaning: 'ខ្ញុំនឹងចុះនៅស្ថានីយ៍បន្ទាប់។' },
+      { id: 'n5_142', cat: 'n5_lesson', lvl: 'N5', jp: '渋谷駅で山手線に乗ります。', romaji: 'Shibuya-eki de Yamanotesen ni norimasu.', khSound: 'ឈីប៊ុយ៉ា-អេគី ដេ យ៉ាម៉ាណូតេសេន នី ណូរីម៉ាសឹ', khMeaning: 'ខ្ញុំឡើងរថភ្លើងខ្សែ Yamanote នៅស្ថានីយ៍ Shibuya។' },
+      { id: 'n5_143', cat: 'n5_lesson', lvl: 'N5', jp: 'この道はとても賑やかですね。', romaji: 'Kono michi wa totemo nigiyaka desu ne.', khSound: 'កូណូ មីឈី វ៉ា តូតេម៉ូ នីហ្គីយ៉ាកា ដេសឹ ណេ', khMeaning: 'ផ្លូវនេះអ៊ូអរខ្លាំងណាស់ណ៎!' },
+      { id: 'n5_144', cat: 'n5_lesson', lvl: 'N5', jp: '信号が青になったら、渡りましょう。', romaji: 'Shingou ga ao ni nattara, watarimashou.', khSound: 'ស៊ីនហ្គោ ហ្កា អាអូ នី ណាត់តារ៉ា វ៉ាតារីម៉ាស្យូ', khMeaning: 'ពេលភ្លើងស្តុបប្រែជាពណ៌បៃតង ចាំយើងឆ្លងថ្នល់។' },
+      { id: 'n5_145', cat: 'n5_lesson', lvl: 'N5', jp: '左に曲がると、郵便局が見えます。', romaji: 'Hidari ni magaru to, yuubinkyoku ga miemasu.', khSound: 'ហ៊ីដារី នី ម៉ាហ្ការឹ តូ យូប៊ីនឃ្យូគុ ហ្កា មីអេម៉ាសឹ', khMeaning: 'បើបត់ឆ្វេង អ្នកនឹងឃើញការិយាល័យប្រៃសណីយ៍។' },
+      { id: 'n5_146', cat: 'n5_lesson', lvl: 'N5', jp: '自転車で十分くらいかかります。', romaji: 'Jitensha de juppun kurai kakarimasu.', khSound: 'ជីតេនស្យា ដេ ជុបពុន គុរ៉ៃ កាការីម៉ាសឹ', khMeaning: 'ជិះកង់ចំណាយពេលប្រហែល ១០ នាទី។' },
+      { id: 'n5_147', cat: 'n5_lesson', lvl: 'N5', jp: '銀行でお金を下ろします。', romaji: 'Ginkou de okane wo oroshimasu.', khSound: 'ហ្គីនកូ ដេ អូកាណេ អូ អូរ៉ូឈីម៉ាសឹ', khMeaning: 'ខ្ញុំដកលុយនៅធនាគារ។' },
+      { id: 'n5_148', cat: 'n5_lesson', lvl: 'N5', jp: '郵便局で切手を買いました。', romaji: 'Yuubinkyoku de kitte wo kaimashita.', khSound: 'យូប៊ីនឃ្យូគុ ដេ គីតតេ អូ កៃម៉ាឈីតា', khMeaning: 'ខ្ញុំបានទិញតែមប្រិ៍នៅប្រៃសណីយ៍។' },
+      { id: 'n5_149', cat: 'n5_lesson', lvl: 'N5', jp: '荷物が多いですから、タクシーで行きましょう。', romaji: 'Nimotsu ga ooi desu kara, takushii de ikimashou.', khSound: 'នីម៉ូត្ស៊ឹ ហ្កា អូអ៊ី ដេសឹ ការ៉ា តាគុឈី ដេ អ៊ីគីម៉ាស្យូ', khMeaning: 'ដោយសារអីវ៉ាន់ច្រើន តោះជិះតាក់ស៊ីទៅ។' },
+      { id: 'n5_150', cat: 'n5_lesson', lvl: 'N5', jp: '空港まで一時間くらいかかります。', romaji: 'Kuukou made ichijikan kurai kakarimasu.', khSound: 'គូកូ ម៉ាដេ អ៊ីឈិជីកាន់ គុរ៉ៃ កាការីម៉ាសឹ', khMeaning: 'ទៅព្រលានយន្តហោះចំណាយពេលប្រហែល ១ ម៉ោង។' },
+      { id: 'n5_151', cat: 'n5_lesson', lvl: 'N5', jp: 'すみません、写真を一枚撮ってください。', romaji: 'Sumimasen, shashin wo ichimai totte kudasai.', khSound: 'ស៊ុមីម៉ាសេន ស្យាស៊ីន អូ អ៊ីឈិម៉ៃ តុតតេ គុដាសៃ', khMeaning: 'សុំទោស សូមជួយថតរូបឲ្យខ្ញុំ ១ សន្លឹក។' },
+      { id: 'n5_152', cat: 'n5_lesson', lvl: 'N5', jp: 'このお店は安くておいしいです。', romaji: 'Kono omise wa yasukute oishii desu.', khSound: 'កូណូ អូមីសេ វ៉ា យ៉ាស៊ុគុតេ អូអ៊ីឈី ដេសឹ', khMeaning: 'ហាងនេះថោកហើយឆ្ងាញ់ទៀតផង។' },
+      { id: 'n5_153', cat: 'n5_lesson', lvl: 'N5', jp: 'コーヒーを二つとケーキを一つお願いします。', romaji: 'Koohii wo futatsu to keeki wo hitotsu onegaishimasu.', khSound: 'កូហ៊ី អូ ហ៊្វុតាត្ស៊ឹ តូ កេគី អូ ហ៊ីតូត្ស៊ឹ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'សូមកាហ្វេ ២ កែវ និងនំខេក ១ ដុំ។' },
+      { id: 'n5_154', cat: 'n5_lesson', lvl: 'N5', jp: '冷たいお水を一杯ください。', romaji: 'Tsumetai omizu wo ippai kudasai.', khSound: 'ត្ស៊ឹមេតៃ អូមីហ្ស៊ុ អូ អ៊ីបប៉ៃ គុដាសៃ', khMeaning: 'សូមទឹកត្រជាក់ ១ កែវ។' },
+      { id: 'n5_155', cat: 'n5_lesson', lvl: 'N5', jp: '温かいお茶を飲みませんか？', romaji: 'Atatakai ocha wo nomimasen ka?', khSound: 'អាតាតាកៃ អូឆា អូ ណូមីម៉ាសេន កា?', khMeaning: 'តើញ៉ាំតែក្តៅៗបន្តិចទេ?' },
+      { id: 'n5_156', cat: 'n5_lesson', lvl: 'N5', jp: 'もうお腹がいっぱいです。', romaji: 'Mou onaka ga ippai desu.', khSound: 'ម៉ូ អូណាកា ហ្កា អ៊ីបប៉ៃ ដេសឹ', khMeaning: 'ខ្ញុំឆ្អែតពេញពោះហើយ។' },
+      { id: 'n5_157', cat: 'n5_lesson', lvl: 'N5', jp: 'まだ食べていません。', romaji: 'Mada tabete imasen.', khSound: 'ម៉ាដា តាបេតេ អ៊ីម៉ាសេន', khMeaning: 'ខ្ញុំមិនទាន់បានញ៉ាំនៅឡើយទេ។' },
+      { id: 'n5_158', cat: 'n5_lesson', lvl: 'N5', jp: 'もう昼ごはんを食べましたか？', romaji: 'Mou hirugohan wo tabemashita ka?', khSound: 'ម៉ូ ហ៊ីរឹហ្គោហាន់ អូ តាបេម៉ាឈីតា កា?', khMeaning: 'តើអ្នកញ៉ាំបាយថ្ងៃត្រង់ហើយឬនៅ?' },
+      { id: 'n5_159', cat: 'n5_lesson', lvl: 'N5', jp: 'はい、もう食べました。', romaji: 'Hai, mou tabemashita.', khSound: 'ហៃ ម៉ូ តាបេម៉ាឈីតា', khMeaning: 'បាទ/ចាស ញ៉ាំរួចហើយ។' },
+      { id: 'n5_160', cat: 'n5_lesson', lvl: 'N5', jp: 'お箸の使い方が上手ですね。', romaji: 'Ohashi no tsukaikata ga jouzu desu ne.', khSound: 'អូហាឈី ណូ ត្ស៊ឹគាអ៊ីកាតា ហ្កា ចូហ្ស៊ុ ដេសឹ ណេ', khMeaning: 'អ្នកប្រើចង្កឹះពូកែណាស់ណ៎!' },
+      { id: 'n5_161', cat: 'n5_lesson', lvl: 'N5', jp: '昨日、デパートで新しい服を買いました。', romaji: 'Kinou, depaato de atarashii fuku wo kaimashita.', khSound: 'គីណូ ដេប៉ាតូ ដេ អាតារ៉ាឈី ហ៊្វុគុ អូ កៃម៉ាឈីតា', khMeaning: 'ម្សិលមិញខ្ញុំបានទិញខោអាវថ្មីនៅផ្សារទំនើប។' },
+      { id: 'n5_162', cat: 'n5_lesson', lvl: 'N5', jp: '別の色を見せてもらえますか？', romaji: 'Betsu no iro wo misete moraemasu ka?', khSound: 'បេត្ស៊ឹ ណូ អ៊ីរ៉ូ អូ មីសេតេ ម៉ូរ៉ាអេម៉ាសឹ កា?', khMeaning: 'តើអាចបង្ហាញពណ៌ផ្សេងឲ្យខ្ញុំមើលបានទេ?' },
+      { id: 'n5_163', cat: 'n5_lesson', lvl: 'N5', jp: 'これはちょっと大きすぎます。', romaji: 'Kore wa chotto ookisugimasu.', khSound: 'កូរ៉េ វ៉ា ឈុតតូ អូគីស៊ុហ្គីម៉ាសឹ', khMeaning: 'អានេះធំជ្រុលពេកហើយ។' },
+      { id: 'n5_164', cat: 'n5_lesson', lvl: 'N5', jp: 'Mサイズを見せてください。', speakText: 'エムサイズを見せてください。', romaji: 'Emu saizu wo misete kudasai.', khSound: 'អេមុ សៃហ្ស៊ុ អូ មីសេតេ គុដាសៃ', khMeaning: 'សូមបង្ហាញទំហំ M ឲ្យខ្ញុំមើល។' },
+      { id: 'n5_165', cat: 'n5_lesson', lvl: 'N5', jp: 'カードで払うことができますか？', romaji: 'Kaado de harau koto ga dekimasu ka?', khSound: 'កាដូ ដេ ហារ៉ាអ៊ុ កូតូ ហ្កា ដេគីម៉ាសឹ កា?', khMeaning: 'តើអាចបង់ប្រាក់ដោយកាតបានទេ?' },
+      { id: 'n5_166', cat: 'n5_lesson', lvl: 'N5', jp: '領収書をいただけますか？', romaji: 'Ryoushuusho wo itadakemasu ka?', khSound: 'រ្យូស្យ៊ូស្យូ អូ អ៊ីតាដាកេម៉ាសឹ កា?', khMeaning: 'តើខ្ញុំអាចសុំវិក្កយបត្រផ្លូវការ (Ryoushuusho) បានទេ?' },
+      { id: 'n5_167', cat: 'n5_lesson', lvl: 'N5', jp: '袋はいりません。バッグを持っています。', romaji: 'Fukuro wa irimasen. Baggu wo motte imasu.', khSound: 'ហ៊្វុគុរ៉ូ វ៉ា អ៊ីរីម៉ាសេន។ បាហ្គគុ អូ ម៉ុតតេ អ៊ីម៉ាសឹ', khMeaning: 'មិនបាច់ថង់ទេ។ ខ្ញុំមានកាបូបយួរផ្ទាល់ខ្លួនហើយ។' },
+      { id: 'n5_168', cat: 'n5_lesson', lvl: 'N5', jp: 'この動物は何という名前ですか？', romaji: 'Kono doubutsu wa nan to iu namae desu ka?', khSound: 'កូណូ ដូប៊ុត្ស៊ឹ វ៉ា ណាន់ តូ អ៊ីអ៊ុ ណាម៉ាអេ ដេសឹ កា?', khMeaning: 'តើសត្វនេះមានឈ្មោះថាអ្វី?' },
+      { id: 'n5_169', cat: 'n5_lesson', lvl: 'N5', jp: '私のうちには可愛い犬が一匹います。', romaji: 'Watashi no uchi niwa kawaii inu ga ippiki imasu.', khSound: 'វ៉ាតាឈី ណូ អ៊ុឈី នីវ៉ា កាវ៉ាអ៊ី អ៊ីនុ ហ្កា អ៊ីបពីគី អ៊ីម៉ាសឹ', khMeaning: 'នៅផ្ទះរបស់ខ្ញុំមានឆ្កែគួរឲ្យស្រឡាញ់ ១ ក្បាល។' },
+      { id: 'n5_170', cat: 'n5_lesson', lvl: 'N5', jp: '空が青くて、鳥が飛んでいます。', romaji: 'Sora ga aokute, tori ga tonde imasu.', khSound: 'សូរ៉ា ហ្កា អាអូគុតេ តូរី ហ្កា តូនដេ អ៊ីម៉ាសឹ', khMeaning: 'មេឃពណ៌ខៀវស្រងាត់ ហើយសត្វស្លាបកំពុងហើរ។' },
+      { id: 'n5_171', cat: 'n5_lesson', lvl: 'N5', jp: '池の中に赤い魚が泳いでいます。', romaji: 'Ike no naka ni akai sakana ga oyoide imasu.', khSound: 'អ៊ីកេ ណូ ណាកា នី អាកៃ សាកាណា ហ្កា អូយ៉ូអ៊ីដេ អ៊ីម៉ាសឹ', khMeaning: 'នៅក្នុងស្រះមានត្រីក្រហមកំពុងហែលទឹក។' },
+      { id: 'n5_172', cat: 'n5_lesson', lvl: 'N5', jp: '花に水をやりましょう。', romaji: 'Hana ni mizu wo yarimashou.', khSound: 'ហាណា នី មីហ្ស៊ុ អូ យ៉ារីម៉ាស្យូ', khMeaning: 'តោះស្រោចទឹកផ្កា!' },
+      { id: 'n5_173', cat: 'n5_lesson', lvl: 'N5', jp: '机の上に花が飾ってあります。', romaji: 'Tsukue no ue ni hana ga kazatte arimasu.', khSound: 'ត្ស៊ឹគុអេ ណូ អ៊ុអេ នី ហាណា ហ្កា កាហ្សាត់តេ អារីម៉ាសឹ', khMeaning: 'នៅលើតុមានតាំងផ្កាស្អាត។' },
+      { id: 'n5_174', cat: 'n5_lesson', lvl: 'N5', jp: '黒板に書いてある字を読んでください。', romaji: 'Kokuban ni kaite aru ji wo yonde kudasai.', khSound: 'កូគុបាន នី កៃតេ អារឹ ជិ អូ យ៉ូនដេ គុដាសៃ', khMeaning: 'សូមអានអក្សរដែលបានសរសេរលើក្តារខៀន។' },
+      { id: 'n5_175', cat: 'n5_lesson', lvl: 'N5', jp: '宿題はもう全部終わりました。', romaji: 'Shukudai wa mou zenbu owarimashita.', khSound: 'ស្យ៊ុគុដៃ វ៉ា ម៉ូ ហ្សេនប៊ុ អូវ៉ារីម៉ាឈីតា', khMeaning: 'កិច្ចការផ្ទះធ្វើចប់អស់រលីងហើយ។' },
+      { id: 'n5_176', cat: 'n5_lesson', lvl: 'N5', jp: '分からない言葉は辞書で調べます。', romaji: 'Wakaranai kotoba wa jisho de shirabemasu.', khSound: 'វ៉ាការ៉ាណៃ កូតូបា វ៉ា ជីស្យូ ដេ ឈីរ៉ាបេម៉ាសឹ', khMeaning: 'ពាក្យដែលមិនយល់ ខ្ញុំស្វែងរកក្នុងវចនានុក្រម។' },
+      { id: 'n5_177', cat: 'n5_lesson', lvl: 'N5', jp: '図書館から本を三冊借りました。', romaji: 'Toshokan kara hon wo sansatsu karimashita.', khSound: 'តូស្យូកាន់ ការ៉ា ហូន អូ សាន់សាត្ស៊ឹ ការីម៉ាឈីតា', khMeaning: 'ខ្ញុំបានខ្ចីសៀវភៅ ៣ ក្បាលពីបណ្ណាល័យ។' },
+      { id: 'n5_178', cat: 'n5_lesson', lvl: 'N5', jp: '来週の木曜日までに本を返します。', romaji: 'Raishuu no mokuyoubi made ni hon wo kaeshimasu.', khSound: 'រ៉ៃស្យ៊ូ ណូ ម៉ូគុយ៉ូប៊ី ម៉ាដេ នី ហូន អូ កាអេឈីម៉ាសឹ', khMeaning: 'ខ្ញុំនឹងសងសៀវភៅវិញឲ្យមុនថ្ងៃព្រហស្បតិ៍សប្តាហ៍ក្រោយ។' },
+      { id: 'n5_179', cat: 'n5_lesson', lvl: 'N5', jp: '午後五時までにここへ来てください。', romaji: 'Gogo goji made ni koko e kite kudasai.', khSound: 'ហ្គោហ្គោ ហ្គោជិ ម៉ាដេ នី កូកូ អេ គីតេ គុដាសៃ', khMeaning: 'សូមមកទីនេះឲ្យមុនម៉ោង ៥ ល្ងាច។' },
+      { id: 'n5_180', cat: 'n5_lesson', lvl: 'N5', jp: '雨が降っていますから、傘を貸しましょうか？', romaji: 'Ame ga futte imasu kara, kasa wo kashimashou ka?', khSound: 'អាម៉េ ហ្កា ហ៊្វុតតេ អ៊ីម៉ាសឹ ការ៉ា កាសា អូ កាឈីម៉ាស្យូ កា?', khMeaning: 'ភ្លៀងកំពុងធ្លាក់ តើឲ្យខ្ញុំឲ្យអ្នកខ្ចីឆ័ត្រទេ?' },
+      { id: 'n5_181', cat: 'n5_lesson', lvl: 'N5', jp: 'ええ、ありがとうございます。助かります。', romaji: 'Ee, arigatou gozaimasu. Tasukarimasu.', khSound: 'អេ អារីហ្កាតូ ហ្គោហ្សៃម៉ាសឹ។ តាស៊ុការីម៉ាសឹ', khMeaning: 'បាទ/ចាស អរគុណច្រើន! ជួយបានច្រើនណាស់។' },
+      { id: 'n5_182', cat: 'n5_lesson', lvl: 'N5', jp: '一緒に荷物を持ってあげましょうか？', romaji: 'Issho ni nimotsu wo motte agemashou ka?', khSound: 'អ៊ីសស្យូ នី នីម៉ូត្ស៊ឹ អូ ម៉ុតតេ អាហ្គេម៉ាស្យូ កា?', khMeaning: 'តើឲ្យខ្ញុំជួយកាន់អីវ៉ាន់ជាមួយគ្នាទេ?' },
+      { id: 'n5_183', cat: 'n5_lesson', lvl: 'N5', jp: 'すみません、もうすぐ終わります。', romaji: 'Sumimasen, mou sugu owarimasu.', khSound: 'ស៊ុមីម៉ាសេន ម៉ូ ស៊ុហ្គុ អូវ៉ារីម៉ាសឹ', khMeaning: 'សុំទោស ជិតចប់ឥឡូវហើយ។' },
+      { id: 'n5_184', cat: 'n5_lesson', lvl: 'N5', jp: 'この辺に静かなカフェがありますか？', romaji: 'Kono hen ni shizuka na kafe ga arimasu ka?', khSound: 'កូណូ ហេន នី ឈីហ្ស៊ុគា ណា កាហ្វេ ហ្កា អារីម៉ាសឹ កា?', khMeaning: 'តើនៅម្តុំនេះមានហាងកាហ្វេស្ងប់ស្ងាត់ទេ?' },
+      { id: 'n5_185', cat: 'n5_lesson', lvl: 'N5', jp: 'はい、郵便局の後ろにありますよ。', romaji: 'Hai, yuubinkyoku no ushiro ni arimasu yo.', khSound: 'ហៃ យូប៊ីនឃ្យូគុ ណូ អ៊ុឈីរ៉ូ នី អារីម៉ាសឹ យ៉ូ', khMeaning: 'បាទ/ចាស មាននៅខាងក្រោយប្រៃសណីយ៍នោះ។' },
+      { id: 'n5_186', cat: 'n5_lesson', lvl: 'N5', jp: '明日、友達と公園を散歩します。', romaji: 'Ashita, tomodachi to kouen wo sanpo shimasu.', khSound: 'អាឈីតា តូម៉ូដាឈី តូ កូអេន អូ សាន់ប៉ូ ឈីម៉ាសឹ', khMeaning: 'ថ្ងៃស្អែកខ្ញុំដើរលេងក្នុងសួនច្បារជាមួយមិត្តភក្តិ។' },
+      { id: 'n5_187', cat: 'n5_lesson', lvl: 'N5', jp: '橋を渡って、右へ行ってください。', romaji: 'Hashi wo watatte, migi e itte kudasai.', khSound: 'ហាឈី អូ វ៉ាតាត់តេ មីហ្គី អេ អ៊ីតតេ គុដាសៃ', khMeaning: 'ឆ្លងស្ពានរួច សូមទៅខាងស្តាំ។' },
+      { id: 'n5_188', cat: 'n5_lesson', lvl: 'N5', jp: '危ないですから、ここで走らないでください。', romaji: 'Abunai desu kara, koko de hashiranaide kudasai.', khSound: 'អាប៊ុណៃ ដេសឹ ការ៉ា កូកូ ដេ ហាឈីរ៉ាណៃដេ គុដាសៃ', khMeaning: 'ដោយសារគ្រោះថ្នាក់ សូមកុំរត់នៅទីនេះ។' },
+      { id: 'n5_189', cat: 'n5_lesson', lvl: 'N5', jp: '部屋が暗いですね。電気をつけましょうか？', romaji: 'Heya ga kurai desu ne. Denki wo tsukemashou ka?', khSound: 'ហេយ៉ា ហ្កា គុរ៉ៃ ដេសឹ ណេ។ ដេនគី អូ ត្ស៊ឹគេម៉ាស្យូ កា?', khMeaning: 'បន្ទប់ងងឹតណាស់ណ៎។ តើបើកភ្លើងទេ?' },
+      { id: 'n5_190', cat: 'n5_lesson', lvl: 'N5', jp: '暑いので、エアコンをつけてもよろしいですか？', romaji: 'Atsui node, eakon wo tsukete mo yoroshii desu ka?', khSound: 'អាត្ស៊ឹអ៊ី ណូដេ អេអាកូន អូ ត្ស៊ឹគេតេ ម៉ូ យ៉ូរ៉ូឈី ដេសឹ កា?', khMeaning: 'ដោយសារក្តៅ តើខ្ញុំបើកម៉ាស៊ីនត្រជាក់បានទេ?' },
+      { id: 'n5_191', cat: 'n5_lesson', lvl: 'N5', jp: '毎日同じ時間に起きます。', romaji: 'Mainichi onaji jikan ni okimasu.', khSound: 'ម៉ៃនីឈី អូណាជិ ជីកាន់ នី អូគីម៉ាសឹ', khMeaning: 'រាល់ថ្ងៃខ្ញុំក្រោកពីគេងនៅម៉ោងដដែល។' },
+      { id: 'n5_192', cat: 'n5_lesson', lvl: 'N5', jp: '先週の日曜日はどこへも行きませんでした。', romaji: 'Senshuu no nichiyoubi wa doko e mo ikimasen deshita.', khSound: 'សេនស្យ៊ូ ណូ នីឈីយ៉ូប៊ី វ៉ា ដូកូ អេ ម៉ូ អ៊ីគីម៉ាសេន ដេឈីតា', khMeaning: 'ថ្ងៃអាទិត្យសប្តាហ៍មុន ខ្ញុំមិនបានទៅណាទេ។' },
+      { id: 'n5_193', cat: 'n5_lesson', lvl: 'N5', jp: '冷蔵庫に冷たい飲み物は何もありません。', romaji: 'Reizouko ni tsumetai nomimono wa nanimo arimasen.', khSound: 'រ៉េហ្ស៊ូកូ នី ត្ស៊ឹមេតៃ ណូមីម៉ូណូ វ៉ា ណានីម៉ូ អារីម៉ាសេន', khMeaning: 'នៅក្នុងទូរទឹកកកគ្មានភេសជ្ជៈត្រជាក់អ្វីសោះ។' },
+      { id: 'n5_194', cat: 'n5_lesson', lvl: 'N5', jp: '昨日、誰に会いましたか？ / 誰にも会いませんでした。', speakText: '昨日、誰に会いましたか？誰にも会いませんでした。', romaji: 'Kinou, dare ni aimashita ka? / Dare ni mo aimasen deshita.', khSound: 'គីណូ ដារ៉េ នី អៃម៉ាឈីតា កា? / ដារ៉េ នី ម៉ូ អៃម៉ាសេន ដេឈីតា', khMeaning: 'ម្សិលមិញអ្នកបានជួបអ្នកណា? / ខ្ញុំមិនបានជួបអ្នកណាទេ។' },
+      { id: 'n5_195', cat: 'n5_lesson', lvl: 'N5', jp: 'いつカンボジアから日本へ来ましたか？', romaji: 'Itsu Kanbojia kara Nihon e kimashita ka?', khSound: 'អ៊ីត្ស៊ឹ កាំបូជីអា ការ៉ា នីហុង អេ គីម៉ាឈីតា កា?', khMeaning: 'តើអ្នកមកប្រទេសជប៉ុនពីកម្ពុជាតាំងពីពេលណា?' },
+      { id: 'n5_196', cat: 'n5_lesson', lvl: 'N5', jp: 'どうして昨日休みませんでしたか？', romaji: 'Doushite kinou yasumimasen deshita ka?', khSound: 'ដូឈីតេ គីណូ យ៉ាស៊ុមីម៉ាសេន ដេឈីតា កា?', khMeaning: 'ហេតុអ្វីបានជាម្សិលមិញអ្នកមិនឈប់សម្រាក?' },
+      { id: 'n5_197', cat: 'n5_lesson', lvl: 'N5', jp: '会社で楽しい思い出がたくさんできました。', romaji: 'Kaisha de tanoshii omoide ga takusan dekimashita.', khSound: 'កៃស្យា ដេ តាណូឈី អូម៉ូអ៊ីដេ ហ្កា តាគុសាន់ ដេគីម៉ាឈីតា', khMeaning: 'នៅក្រុមហ៊ុន ខ្ញុំទទួលបានអនុស្សាវរីយ៍សប្បាយៗជាច្រើន។' },
+      { id: 'n5_198', cat: 'n5_lesson', lvl: 'N5', jp: '日本語の勉強はとても面白いです。', romaji: 'Nihongo no benkyou wa totemo omoshiroi desu.', khSound: 'នីហុងហ្គោ ណូ បេនឃ្យូ វ៉ា តូតេម៉ូ អូម៉ូឈីរ៉ូអ៊ី ដេសឹ', khMeaning: 'ការរៀនភាសាជប៉ុនគួរឲ្យចាប់អារម្មណ៍ណាស់។' },
+      { id: 'n5_199', cat: 'n5_lesson', lvl: 'N5', jp: 'これからも毎日少しずつ練習しましょう。', romaji: 'Kore kara mo mainichi sukoshi zutsu renshuu shimashou.', khSound: 'កូរ៉េ ការ៉ា ម៉ូ ម៉ៃនីឈី ស៊ុកូឈី ហ្ស៊ុត្ស៊ឹ រ៉េនស្យ៊ូ ឈីម៉ាស្យូ', khMeaning: 'ចាប់ពីពេលនេះទៅ ចូរហ្វឹកហាត់រាល់ថ្ងៃបន្តិចម្តងៗជាមួយគ្នា!' },
+      { id: 'n5_200', cat: 'n5_lesson', lvl: 'N5', jp: 'N5の合格を目指して、一緒に頑張りましょう！', speakText: 'エヌゴの合格を目指して、一緒に頑張りましょう！', romaji: 'Enu go no goukaku wo mezashite, issho ni ganbarimashou!', khSound: 'អេនហ្គោ ណូ ហ្គោកាគុ អូ មេហ្សាឈីតេ អ៊ីសស្យូ នី ហ្កានបារីម៉ាស្យូ', khMeaning: 'តោះប្រឹងប្រែងទាំងអស់គ្នាដើម្បីប្រឡងជាប់ N5!' }
     ];
 
     // =========================================================================
@@ -1703,7 +1905,331 @@
       { id: 'g1_2', lvl: 'N1', pattern: '〜といえども (ទោះបីជា...ក៏ដោយ)', jp: 'たとえベテランといえども、油断は禁物だ。', romaji: 'Tatoe beteran to iedomo, yudan wa kinmotsu da.', khSound: 'តាតូអេ បេតេរ៉ាន់ តូ អ៊ីអេដូម៉ូ យុដាន់ វ៉ា គីនម៉ូត្ស៊ឹ ដា', khMeaning: 'ទោះបីជាអ្នកមានបទពិសោធន៍យូរឆ្នាំក៏ដោយ ក៏ហាមធ្វេសប្រហែសដែរ។', note: 'សង្កត់ធ្ងន់លើលក្ខខណ្ឌកម្រិតខ្ពស់' },
       { id: 'g1_3', lvl: 'N1', pattern: '〜いかんにかかわらず (មិនថា...បែបណាក៏ដោយ)', jp: '理由のいかんにかかわらず、無断欠勤は認められない。', romaji: 'Riyuu no ikan ni kakawarazu, mudan kekkin wa mitomerarenai.', khSound: 'រីយូ ណូ អ៊ីកាន់ នី កាកាវ៉ារ៉ាហ្ស៊ុ មុដាន់ កេគគីន វ៉ា មីតូមេរ៉ារ៉េណៃ', khMeaning: 'មិនថាមូលហេតុបែបណាក៏ដោយ ការអវត្តមានដោយគ្មានការអនុញ្ញាតមិនត្រូវបានទទួលយកទេ។', note: 'ប្រើក្នុងបទប្បញ្ញត្តិក្រុមហ៊ុន' },
       { id: 'g1_4', lvl: 'N1', pattern: '〜てやまない (ប្រាថ្នា/គោរពឥតឈប់ឈរ)', jp: '皆様のご健康とご活躍を願ってやみません。', romaji: 'Minasama no gokenkou to gokatsuyaku wo negatte yamimasen.', khSound: 'មីណាសាម៉ា ណូ ហ្គោគេនកូ តូ ហ្គោគាត្ស៊ឹយ៉ាគុ អូ ណេហ្កាត់តេ យ៉ាមីម៉ាសេន', khMeaning: 'សូមជូនពរអ្នកទាំងអស់គ្នាឲ្យមានសុខភាពល្អ និងជោគជ័យជានិច្ចនិរន្តរ៍។', note: 'ប្រើក្នុងសុន្ទរកថា និងលិខិតផ្លូវការ' },
-      { id: 'g1_5', lvl: 'N1', pattern: '〜あっての (មាន...ទើបមាន...)', jp: '社員の協力あっての会社の成功です。', romaji: 'Shain no kyouryoku atte no kaisha no seikou desu.', khSound: 'ស្យាអ៊ីន ណូ ឃ្យូរ្យូគុ អាត់តេ ណូ កៃស្យា ណូ សេកូ ដេសឹ', khMeaning: 'ភាពជោគជ័យរបស់ក្រុមហ៊ុនគឺកើតឡើងដោយសារកិច្ចសហការរបស់បុគ្គលិក។', note: 'បញ្ជាក់ពីមូលដ្ឋានគ្រឹះដែលមិនអាចខ្វះបាន' }
+      { id: 'g1_5', lvl: 'N1', pattern: '〜あっての (មាន...ទើបមាន...)', jp: '社員の協力あっての会社の成功です。', romaji: 'Shain no kyouryoku atte no kaisha no seikou desu.', khSound: 'ស្យាអ៊ីន ណូ ឃ្យូរ្យូគុ អាត់តេ ណូ កៃស្យា ណូ សេកូ ដេសឹ', khMeaning: 'ភាពជោគជ័យរបស់ក្រុមហ៊ុនគឺកើតឡើងដោយសារកិច្ចសហការរបស់បុគ្គលិក។', note: 'បញ្ជាក់ពីមូលដ្ឋានគ្រឹះដែលមិនអាចខ្វះបាន' },
+      { id: 'g5_6', lvl: 'N5', pattern: '〜は〜です (គឺជា...)', jp: '私はカンボジア人です。', romaji: 'Watashi wa Kanbojiajin desu.', khSound: 'វ៉ាតាឈី វ៉ា កាំបូជីអាជីន ដេសឹ', khMeaning: 'ខ្ញុំគឺជាជនជាតិកម្ពុជា។', note: 'នាម ១ + は + នាម ២ + です (ប្រើសម្រាប់បញ្ជាក់អត្តសញ្ញាណ)' },
+      { id: 'g5_7', lvl: 'N5', pattern: '〜ではありません / じゃありません (មិនមែនជា...)', jp: '鈴木さんは医者ではありません。', romaji: 'Suzuki-san wa isha dewa arimasen.', khSound: 'ស៊ុហ្ស៊ុគី-សាន់ វ៉ា អ៊ីស្យា ដេវ៉ា អារីម៉ាសេន', khMeaning: 'លោកស៊ុហ្ស៊ុគីមិនមែនជាគ្រូពេទ្យទេ។', note: 'ទម្រង់បដិសេធរបស់ です (ពាក្យនិយាយប្រើ じゃありません)' },
+      { id: 'g5_8', lvl: 'N5', pattern: '〜ですか (តើ...មែនទេ?)', jp: 'あの方は社長ですか？', romaji: 'Ano kata wa shachou desu ka?', khSound: 'អាណូ កាតា វ៉ា ស្យាឈូ ដេសឹ កា?', khMeaning: 'តើលោកម្នាក់នោះជានាយកក្រុមហ៊ុនមែនទេ?', note: 'បន្ថែម か នៅចុងប្រយោគដើម្បីបង្កើតជាសំណួរ' },
+      { id: 'g5_9', lvl: 'N5', pattern: '〜も (ក៏...ដែរ)', jp: '田中さんもエンジニアです。', romaji: 'Tanaka-san mo enjinia desu.', khSound: 'តាណាកា-សាន់ ម៉ូ អេនជីនីអា ដេសឹ', khMeaning: 'លោកតាណាកាក៏ជាវិស្វករដែរ។', note: 'ជំនួស は ដោយ も ពេលមានលក្ខណៈដូចគ្នា' },
+      { id: 'g5_10', lvl: 'N5', pattern: '〜の〜 (របស់ / នៃ...)', jp: 'これは会社のマニュアルです。', romaji: 'Kore wa kaisha no manyuaru desu.', khSound: 'កូរ៉េ វ៉ា កៃស្យា ណូ ម៉ាញុអារឹ ដេសឹ', khMeaning: 'នេះគឺជាសៀវភៅណែនាំរបស់ក្រុមហ៊ុន។', note: 'ប្រើ の ភ្ជាប់នាម ២ ដើម្បីបង្ហាញកម្មសិទ្ធិ ឬប្រភេទ' },
+      { id: 'g5_11', lvl: 'N5', pattern: 'これ / それ / あれ (នេះ / នោះ / នុះ)', jp: 'それは私のかさです。', romaji: 'Sore wa watashi no kasa desu.', khSound: 'សូរ៉េ វ៉ា វ៉ាតាឈី ណូ កាសា ដេសឹ', khMeaning: 'នោះគឺជាឆ័ត្ររបស់ខ្ញុំ។', note: 'ឈរតែឯងជំនួសនាម (これ ជិតខ្លួន, それ ជិតអ្នកស្តាប់, あれ ឆ្ងាយ)' },
+      { id: 'g5_12', lvl: 'N5', pattern: 'この / その / あの + នាម (...នេះ / ...នោះ)', jp: 'この辞書はとても便利です。', romaji: 'Kono jisho wa totemo benri desu.', khSound: 'កូណូ ជីស្យូ វ៉ា តូតេម៉ូ បេនរី ដេសឹ', khMeaning: 'វចនានុក្រមនេះងាយស្រួលប្រើណាស់។', note: 'ត្រូវមាននាមតាមពីក្រោយជានិច្ច' },
+      { id: 'g5_13', lvl: 'N5', pattern: 'ここ / そこ / あそこ (ទីនេះ / ទីនោះ / ទីនុះ)', jp: '食堂はあそこです。', romaji: 'Shokudou wa asoko desu.', khSound: 'ស្យូគុដូ វ៉ា អាសូកូ ដេសឹ', khMeaning: 'អាហារដ្ឋានគឺនៅទីនុះ។', note: 'សព្វនាមបង្ហាញទីតាំង (គួរសមជាងប្រើ こちら / そちら / あちら)' },
+      { id: 'g5_14', lvl: 'N5', pattern: '〜でした (ធ្លាប់ជា / គឺជាអតីតកាល)', jp: '昨日は雨でした。', romaji: 'Kinou wa ame deshita.', khSound: 'គីណូ វ៉ា អាម៉េ ដេឈីតា', khMeaning: 'ម្សិលមិញភ្លៀងធ្លាក់។', note: 'អតីតកាលរបស់ です សម្រាប់នាម និងគុណនាម な' },
+      { id: 'g5_15', lvl: 'N5', pattern: '〜ではありませんでした (មិនមែនជា...ពីមុន)', jp: 'おとといは休みではありませんでした。', romaji: 'Ototoi wa yasumi dewa arimasen deshita.', khSound: 'អូតូតូអ៊ី វ៉ា យ៉ាស៊ុមី ដេវ៉ា អារីម៉ាសេន ដេឈីតា', khMeaning: 'ម្សិលម្ង៉ៃមិនមែនជាថ្ងៃឈប់សម្រាកទេ។', note: 'អតីតកាលបដិសេធរបស់ です' },
+      { id: 'g5_16', lvl: 'N5', pattern: '〜ます / 〜ません (បច្ចុប្បន្ន / អនាគត)', jp: '毎日七時に起きます。', romaji: 'Mainichi shichiji ni okimasu.', khSound: 'ម៉ៃនីឈី ឈីឈិជិ នី អូគីម៉ាសឹ', khMeaning: 'រាល់ថ្ងៃខ្ញុំក្រោកពីគេងម៉ោង ៧។', note: 'ទម្រង់គួរសមបច្ចុប្បន្ន និងទម្លាប់ប្រចាំថ្ងៃ' },
+      { id: 'g5_17', lvl: 'N5', pattern: '〜ました / 〜ませんでした (អតីតកាលកិរិយាសព្ទ)', jp: '今朝はコーヒーを飲みませんでした。', romaji: 'Kesa wa koohii wo nomimasen deshita.', khSound: 'កេសា វ៉ា កូហ៊ី អូ ណូមីម៉ាសេន ដេឈីតា', khMeaning: 'ព្រឹកមិញខ្ញុំមិនបានផឹកកាហ្វេទេ។', note: 'សកម្មភាពដែលបានធ្វើ ឬមិនបានធ្វើកាលពីអតីតកាល' },
+      { id: 'g5_18', lvl: 'N5', pattern: 'ម៉ោង/ថ្ងៃ + に (នៅពេល...)', jp: '土曜日に友達と買い物に行きます。', romaji: 'Doyoubi ni tomodachi to kaimono ni ikimasu.', khSound: 'ដូយ៉ូប៊ី នី តូម៉ូដាឈី តូ កៃម៉ូណូ នី អ៊ីគីម៉ាសឹ', khMeaning: 'ថ្ងៃសៅរ៍ខ្ញុំទៅទិញអីវ៉ាន់ជាមួយមិត្តភក្តិ។', note: 'ប្រើ に ជាមួយម៉ោង ឬថ្ងៃជាក់លាក់ (មិនប្រើជាមួយ 今日/明日/毎日 ទេ)' },
+      { id: 'g5_19', lvl: 'N5', pattern: '〜から〜まで (ចាប់ពី...រហូតដល់...)', jp: '昼休みは十二時から一時までです。', romaji: 'Hiruyasumi wa juuniji kara ichiji made desu.', khSound: 'ហ៊ីរឹយ៉ាស៊ុមី វ៉ា ជូនីជិ ការ៉ា អ៊ីឈិជិ ម៉ាដេ ដេសឹ', khMeaning: 'ម៉ោងសម្រាកថ្ងៃត្រង់គឺចាប់ពីម៉ោង ១២ ដល់ម៉ោង ១។', note: 'បង្ហាញចំណុចចាប់ផ្តើម និងចំណុចបញ្ចប់នៃពេលវេលា ឬទីកន្លែង' },
+      { id: 'g5_20', lvl: 'N5', pattern: 'ទីកន្លែង + へ + 行く/来る/帰る (ទៅកាន់...)', jp: '来月、京都へ旅行に行きます。', romaji: 'Raigetsu, Kyouto e ryokou ni ikimasu.', khSound: 'រ៉ៃហ្គេត្ស៊ឹ ឃ្យូតូ អេ រ្យូកូ នី អ៊ីគីម៉ាសឹ', khMeaning: 'ខែក្រោយខ្ញុំនឹងទៅដើរលេងនៅទីក្រុងក្យូតូ។', note: 'へ (អានថា e) បង្ហាញទិសដៅនៃចលនា' },
+      { id: 'g5_21', lvl: 'N5', pattern: 'យានជំនិះ/ឧបករណ៍ + で (ដោយប្រើ...)', jp: '自転車で駅まで行きます。', romaji: 'Jitensha de eki made ikimasu.', khSound: 'ជីតេនស្យា ដេ អេគី ម៉ាដេ អ៊ីគីម៉ាសឹ', khMeaning: 'ខ្ញុំទៅស្ថានីយ៍រថភ្លើងដោយជិះកង់។', note: 'បញ្ជាក់មធ្យោបាយ ឬឧបករណ៍ដែលប្រើសម្រាប់ធ្វើសកម្មភាព' },
+      { id: 'g5_22', lvl: 'N5', pattern: 'មនុស្ស + と (ជាមួយនឹង...)', jp: '同僚と寮で晩ごはんを食べます。', romaji: 'Douryou to ryou de bangohan wo tabemasu.', khSound: 'ដូរ្យូ តូ រ្យូ ដេ បានហ្គោហាន់ អូ តាបេម៉ាសឹ', khMeaning: 'ខ្ញុំញ៉ាំបាយល្ងាចនៅអន្តេវាសិកដ្ឋានជាមួយមិត្តរួមការងារ។', note: 'បញ្ជាក់ដៃគូដែលធ្វើសកម្មភាពជាមួយគ្នា' },
+      { id: 'g5_23', lvl: 'N5', pattern: 'នាម + を + កិរិយាសព្ទ (កម្មបទផ្ទាល់)', jp: '毎晩、日本語のニュースを聞きます。', romaji: 'Maiban, nihongo no nyuusu wo kikimasu.', khSound: 'ម៉ៃបាន នីហុងហ្គោ ណូ ន្យូស៊ុ អូ គីគីម៉ាសឹ', khMeaning: 'រាល់យប់ខ្ញុំស្តាប់ព័ត៌មានជាភាសាជប៉ុន។', note: 'を (អានថា o) ដាក់ក្រោយកម្មបទផ្ទាល់' },
+      { id: 'g5_24', lvl: 'N5', pattern: 'ទីកន្លែង + で + សកម្មភាព (នៅទីកន្លែង...)', jp: '工場の食堂で昼ごはんを食べます。', romaji: 'Koujou no shokudou de hirugohan wo tabemasu.', khSound: 'កូចូ ណូ ស្យូគុដូ ដេ ហ៊ីរឹហ្គោហាន់ អូ តាបេម៉ាសឹ', khMeaning: 'ខ្ញុំញ៉ាំបាយថ្ងៃត្រង់នៅអាហារដ្ឋានរោងចក្រ។', note: 'で បង្ហាញទីកន្លែងដែលសកម្មភាពកើតឡើង' },
+      { id: 'g5_25', lvl: 'N5', pattern: '〜ませんか (តើចង់ធ្វើ...ជាមួយគ្នាទេ?)', jp: '週末、一緒に桜を見ませんか？', romaji: 'Shuumatsu, issho ni sakura wo mimasen ka?', khSound: 'ស្យ៊ូម៉ាត្ស៊ឹ អ៊ីសស្យូ នី សាគុរ៉ា អូ មីម៉ាសេន កា?', khMeaning: 'ចុងសប្តាហ៍នេះ តើទៅមើលផ្កាសាគូរ៉ាជាមួយគ្នាទេ?', note: 'ប្រើសម្រាប់បបួលអ្នកដទៃយ៉ាងគួរសម' },
+      { id: 'g5_26', lvl: 'N5', pattern: '〜ましょう (តោះធ្វើ...!)', jp: '少し休憩しましょう。', romaji: 'Sukoshi kyuukei shimashou.', khSound: 'ស៊ុកូឈី ឃ្យូកេ ឈីម៉ាស្យូ', khMeaning: 'តោះសម្រាកបន្តិចសិន!', note: 'បង្ហាញការណែនាំ ឬយល់ព្រមធ្វើជាមួយគ្នា' },
+      { id: 'g5_27', lvl: 'N5', pattern: '〜ましょうか (តើឲ្យខ្ញុំជួយធ្វើ...ទេ?)', jp: '重い荷物ですね。持ちましょうか？', romaji: 'Omoi nimotsu desu ne. Mochimashou ka?', khSound: 'អូម៉ូអ៊ី នីម៉ូត្ស៊ឹ ដេសឹ ណេ។ ម៉ូឈីម៉ាស្យូ កា?', khMeaning: 'អីវ៉ាន់ធ្ងន់ណាស់ណ៎។ តើឲ្យខ្ញុំជួយកាន់ទេ?', note: 'ស្នើសុំជួយអ្នកដទៃដោយស្ម័គ្រចិត្ត' },
+      { id: 'g5_28', lvl: 'N5', pattern: 'មនុស្ស + に あげる (ជូន/ឲ្យទៅ...)', jp: '友達にカンボジアのお土産をあげました。', romaji: 'Tomodachi ni Kanbojia no omiyage wo agemashita.', khSound: 'តូម៉ូដាឈី នី កាំបូជីអា ណូ អូមីយ៉ាហ្គេ អូ អាហ្គេម៉ាឈីតា', khMeaning: 'ខ្ញុំបានជូនវត្ថុអនុស្សាវរីយ៍ពីកម្ពុជាទៅមិត្តភក្តិ។', note: 'に បង្ហាញអ្នកទទួល' },
+      { id: 'g5_29', lvl: 'N5', pattern: 'មនុស្ស + に / から もらう (ទទួលពី...)', jp: '先輩に日本語の教科書をもらいました。', romaji: 'Senpai ni nihongo no kyoukasho wo moraimashita.', khSound: 'សេនប៉ៃ នី នីហុងហ្គោ ណូ ឃ្យូកាស្យូ អូ ម៉ូរ៉ៃម៉ាឈីតា', khMeaning: 'ខ្ញុំបានទទួលសៀវភៅពុម្ពភាសាជប៉ុនពីសិស្សច្បង។', note: 'に ឬ から បង្ហាញអ្នកឲ្យ' },
+      { id: 'g5_30', lvl: 'N5', pattern: 'もう 〜ました (បានធ្វើ...រួចហើយ)', jp: 'もうレポートを出しましたか？ / はい、もう出しました。', speakText: 'もうレポートを出しましたか？はい、もう出しました。', romaji: 'Mou repooto wo dashimashita ka? / Hai, mou dashimashita.', khSound: 'ម៉ូ រ៉េប៉ូតូ អូ ដាឈីម៉ាឈីតា កា? / ហៃ ម៉ូ ដាឈីម៉ាឈីតា', khMeaning: 'តើបានដាក់របាយការណ៍រួចហើយឬនៅ? / បាទ/ចាស ដាក់រួចហើយ។', note: 'បញ្ជាក់ថាសកម្មភាពបានបញ្ចប់រួចរាល់' },
+      { id: 'g5_31', lvl: 'N5', pattern: 'គុណនាម い + です / くないです (មិន...)', jp: 'この部屋はあまり広くないです。', romaji: 'Kono heya wa amari hirokunai desu.', khSound: 'កូណូ ហេយ៉ា វ៉ា អាម៉ារី ហ៊ីរ៉ូគុណៃ ដេសឹ', khMeaning: 'បន្ទប់នេះមិនសូវធំទូលាយទេ។', note: 'គុណនាម い ប្តូរ い ជា くない ដើម្បីបដិសេធ' },
+      { id: 'g5_32', lvl: 'N5', pattern: 'គុណនាម い អតីតកាល 〜かったです (ធ្លាប់...)', jp: '昨日の試験はとても難しかったです。', romaji: 'Kinou no shiken wa totemo muzukashikatta desu.', khSound: 'គីណូ ណូ ឈីកេន វ៉ា តូតេម៉ូ មុហ្ស៊ុគាឈីកាត់តា ដេសឹ', khMeaning: 'ការប្រឡងម្សិលមិញពិបាកណាស់។', note: 'ប្តូរ い ជា かった + です' },
+      { id: 'g5_33', lvl: 'N5', pattern: 'គុណនាម い អតីតកាលបដិសេធ 〜くなかったです', jp: '先月の仕事はそんなに忙しくなかったです。', romaji: 'Sengetsu no shigoto wa sonna ni isogashikunakatta desu.', khSound: 'សេនហ្គេត្ស៊ឹ ណូ ឈីហ្គោតូ វ៉ា សូនណា នី អ៊ីសូហ្កាឈីគុណាកាត់តា ដេសឹ', khMeaning: 'ការងារខែមុនមិនសូវរវល់ប៉ុន្មានទេ។', note: 'ប្តូរ い ជា くなかった + です' },
+      { id: 'g5_34', lvl: 'N5', pattern: 'គុណនាម な + な + នាម (...ដែលមានលក្ខណៈ...)', jp: '奈良はとても静かな町です。', romaji: 'Nara wa totemo shizuka na machi desu.', khSound: 'ណារ៉ា វ៉ា តូតេម៉ូ ឈីហ្ស៊ុគា ណា ម៉ាឈី ដេសឹ', khMeaning: 'ណារ៉ាគឺជាទីក្រុងស្ងប់ស្ងាត់ណាស់។', note: 'គុណនាម な ត្រូវបន្ថែម な ពេលភ្ជាប់មុខនាម' },
+      { id: 'g5_35', lvl: 'N5', pattern: 'នាម/គុណនាម + が + あります/わかります (មាន / យល់)', jp: '私は時間とお金があまりありません。', romaji: 'Watashi wa jikan to okane ga amari arimasen.', khSound: 'វ៉ាតាឈី វ៉ា ជីកាន់ តូ អូកាណេ ហ្កា អាម៉ារី អារីម៉ាសេន', khMeaning: 'ខ្ញុំមិនសូវមានពេលវេលា និងលុយទេ។', note: 'ប្រើនិបាត が ជាមួយ あります, わかります, 好き, 上手' },
+      { id: 'g5_36', lvl: 'N5', pattern: '〜が 好きです / 嫌いです (ចូលចិត្ត / មិនចូលចិត្ត)', jp: '私は日本の味噌汁が大好きです。', romaji: 'Watashi wa nihon no misoshiru ga daisuki desu.', khSound: 'វ៉ាតាឈី វ៉ា នីហុង ណូ មីសូឈីរឹ ហ្កា ដៃស៊ុគី ដេសឹ', khMeaning: 'ខ្ញុំចូលចិត្តស៊ុបមីសូជប៉ុនខ្លាំងណាស់។', note: 'ដាក់និបាត が ក្រោយវត្ថុដែលចូលចិត្ត' },
+      { id: 'g5_37', lvl: 'N5', pattern: '〜が 上手です / 下手です (ពូកែ / មិនពូកែ)', jp: 'リンさんは料理がとても上手です。', romaji: 'Rin-san wa ryouri ga totemo jouzu desu.', khSound: 'រីន-សាន់ វ៉ា រ្យូរី ហ្កា តូតេម៉ូ ចូហ្ស៊ុ ដេសឹ', khMeaning: 'អ្នកនាងរីនធ្វើម្ហូបពូកែណាស់។', note: 'បញ្ជាក់ជំនាញ ឬសមត្ថភាព' },
+      { id: 'g5_38', lvl: 'N5', pattern: 'ទីកន្លែង + に + មនុស្ស/សត្វ + が います (មានមនុស្ស/សត្វនៅ...)', jp: '会議室に課長がいます。', romaji: 'Kaigishitsu ni kachou ga imasu.', khSound: 'កៃហ្គីឈីត្ស៊ឹ នី កាឈូ ហ្កា អ៊ីម៉ាសឹ', khMeaning: 'នៅក្នុងបន្ទប់ប្រជុំមានប្រធានផ្នែក។', note: 'います ប្រើសម្រាប់ភាវៈមានជីវិត (មនុស្ស សត្វ)' },
+      { id: 'g5_39', lvl: 'N5', pattern: 'ទីកន្លែង + に + វត្ថុ + が あります (មានវត្ថុនៅ...)', jp: 'ロッカーの中に安全靴があります。', romaji: 'Rokkaa no naka ni anzengutsu ga arimasu.', khSound: 'រ៉ុកកា ណូ ណាកា នី អាន់ហ្សេនហ្គុត្ស៊ឹ ហ្កា អារីម៉ាសឹ', khMeaning: 'នៅក្នុងទូសោមានស្បែកជើងសុវត្ថិភាព។', note: 'あります ប្រើសម្រាប់វត្ថុគ្មានជីវិត និងទីតាំង' },
+      { id: 'g5_40', lvl: 'N5', pattern: '〜や〜など (ដូចជា... និង... ជាដើម)', jp: 'スーパーで野菜や果物などを買いました。', romaji: 'Suupaa de yasai ya kudamono nado wo kaimashita.', khSound: 'ស៊ូប៉ា ដេ យ៉ាសៃ យ៉ា គុដាម៉ូណូ ណាដូ អូ កៃម៉ាឈីតា', khMeaning: 'នៅផ្សារទំនើបខ្ញុំបានទិញបន្លែ ផ្លែឈើ ជាដើម។', note: 'や ភ្ជាប់ឧទាហរណ៍មិនអស់, など = ជាដើម' },
+      { id: 'g5_41', lvl: 'N5', pattern: '〜が 欲しいです (ចង់បាន...)', jp: '新しい自転車が欲しいです。', romaji: 'Atarashii jitensha ga hoshii desu.', khSound: 'អាតារ៉ាឈី ជីតេនស្យា ហ្កា ហូឈី ដេសឹ', khMeaning: 'ខ្ញុំចង់បានកង់ថ្មីមួយ។', note: 'នាម + が 欲しいです (ប្រើសម្រាប់វត្ថុដែលចង់បាន)' },
+      { id: 'g5_42', lvl: 'N5', pattern: 'កិរិយាសព្ទ + に行きます / 来ます (ទៅ/មក ដើម្បីធ្វើ...)', jp: '郵便局へ荷物を送りに行きます。', romaji: 'Yuubinkyoku e nimotsu wo okuri ni ikimasu.', khSound: 'យូប៊ីនឃ្យូគុ អេ នីម៉ូត្ស៊ឹ អូ អូគុរី នី អ៊ីគីម៉ាសឹ', khMeaning: 'ខ្ញុំទៅប្រៃសណីយ៍ដើម្បីផ្ញើឥវ៉ាន់។', note: 'កិរិយាសព្ទទម្រង់ ます លុប ます + に行きます' },
+      { id: 'g5_43', lvl: 'N5', pattern: 'កិរិយាសព្ទទម្រង់ て います (កំពុងធ្វើ...)', jp: '今、先輩に仕事のやり方を習っています。', romaji: 'Ima, senpai ni shigoto no yarikata wo naratte imasu.', khSound: 'អ៊ីម៉ា សេនប៉ៃ នី ឈីហ្គោតូ ណូ យ៉ារីកាតា អូ ណារ៉ាត់តេ អ៊ីម៉ាសឹ', khMeaning: 'ឥឡូវខ្ញុំកំពុងរៀនរបៀបធ្វើការពីសិស្សច្បង។', note: 'បង្ហាញសកម្មភាពកំពុងបន្ត ឬស្ថានភាពបច្ចុប្បន្ន' },
+      { id: 'g5_44', lvl: 'N5', pattern: 'កិរិយាសព្ទទម្រង់ て + កិរិយាសព្ទ (ធ្វើ... រួច...)', jp: '駅で降りて、バスに乗ります。', romaji: 'Eki de orite, basu ni norimasu.', khSound: 'អេគី ដេ អូរីតេ បាស៊ុ នី ណូរីម៉ាសឹ', khMeaning: 'ចុះនៅស្ថានីយ៍រួច ឡើងជិះឡានក្រុង។', note: 'តភ្ជាប់សកម្មភាពតាមលំដាប់លំដោយ' },
+      { id: 'g5_45', lvl: 'N5', pattern: 'កិរិយាសព្ទទម្រង់ て + から (បន្ទាប់ពីធ្វើ...រួច)', jp: '手を洗ってから、食事をしてください。', romaji: 'Te wo aratte kara, shokuji wo shite kudasai.', khSound: 'តេ អូ អារ៉ាត់តេ ការ៉ា ស្យូគុជិ អូ ឈីតេ គុដាសៃ', khMeaning: 'បន្ទាប់ពីលាងដៃរួច សូមពិសាអាហារ។', note: 'សង្កត់ធ្ងន់លើលំដាប់មុនក្រោយ' },
+      { id: 'g5_46', lvl: 'N5', pattern: 'គុណនាម い (くて) / គុណនាម な (で) (តភ្ជាប់គុណនាម)', jp: '日本の電車は速くて正確です。', romaji: 'Nihon no densha wa hayakute seikaku desu.', khSound: 'នីហុង ណូ ដេនស្យា វ៉ា ហាយ៉ាគុតេ សេកាគុ ដេសឹ', khMeaning: 'រថភ្លើងជប៉ុនលឿន ហើយទៀងពេល។', note: 'い ប្តូរជា くて / な ឬនាម បន្ថែម で' },
+      { id: 'g5_47', lvl: 'N5', pattern: '〜ないでください (សូមកុំធ្វើ...)', jp: 'ここに車を止めないでください。', romaji: 'Koko ni kuruma wo tomenaide kudasai.', khSound: 'កូកូ នី គុរឹម៉ា អូ តូមេណៃដេ គុដាសៃ', khMeaning: 'សូមកុំចតឡាននៅទីនេះ។', note: 'កិរិយាសព្ទទម្រង់ ない + でください' },
+      { id: 'g5_48', lvl: 'N5', pattern: '〜なければなりません (ត្រូវតែធ្វើ...)', jp: '薬を飲まなければなりません。', romaji: 'Kusuri wo nomanakereba narimasen.', khSound: 'គុស៊ុរី អូ ណូម៉ាណាកេរ៉េបា ណារីម៉ាសេន', khMeaning: 'ត្រូវតែលេបថ្នាំ។', note: 'ទម្រង់ ない លុប い + ければなりません' },
+      { id: 'g5_49', lvl: 'N5', pattern: '〜なくてもいいです (មិនបាច់ធ្វើ...ក៏បាន)', jp: '明日は日曜日ですから、早く起きなくてもいいです。', romaji: 'Ashita wa nichiyoubi desu kara, hayaku okinakutemo ii desu.', khSound: 'អាឈីតា វ៉ា នីឈីយ៉ូប៊ី ដេសឹ ការ៉ា ហាយ៉ាគុ អូគីណាគុតេម៉ូ អ៊ី ដេសឹ', khMeaning: 'ថ្ងៃស្អែកជាថ្ងៃអាទិត្យ មិនបាច់ក្រោកពីព្រលឹមក៏បាន។', note: 'ទម្រង់ ない លុប い + くてもいいです' },
+      { id: 'g5_50', lvl: 'N5', pattern: '〜ことができます (អាចធ្វើ...បាន)', jp: '私は日本語を少し話すことができます。', romaji: 'Watashi wa nihongo wo sukoshi hanasu koto ga dekimasu.', khSound: 'វ៉ាតាឈី វ៉ា នីហុងហ្គោ អូ ស៊ុកូឈី ហាណាស៊ុ កូតូ ហ្កា ដេគីម៉ាសឹ', khMeaning: 'ខ្ញុំអាចនិយាយភាសាជប៉ុនបានបន្តិចបន្តួច។', note: 'កិរិយាសព្ទទម្រង់វចនានុក្រម + ことができます' },
+      { id: 'g5_51', lvl: 'N5', pattern: '〜ことです (ចំណូលចិត្ត / ការងារគឺ...)', jp: '私の夢は日本で店を開くことです。', romaji: 'Watashi no yume wa Nihon de mise wo hiraku koto desu.', khSound: 'វ៉ាតាឈី ណូ យុមេ វ៉ា នីហុង ដេ មីសេ អូ ហ៊ីរ៉ាគុ កូតូ ដេសឹ', khMeaning: 'ក្តីសុបិនរបស់ខ្ញុំគឺបើកហាងនៅប្រទេសជប៉ុន។', note: 'បំប្លែងកិរិយាសព្ទទៅជានាមដោយប្រើ こと' },
+      { id: 'g5_52', lvl: 'N5', pattern: '〜前に (មុនពេលធ្វើ...)', jp: '寝る前に、歯を磨きます。', romaji: 'Neru mae ni, ha wo migakimasu.', khSound: 'ណេរឹ ម៉ាអេ នី ហា អូ មីហ្កាគីម៉ាសឹ', khMeaning: 'មុនពេលចូលគេង ខ្ញុំដុសធ្មេញ។', note: 'កិរិយាសព្ទវចនានុក្រម / នាម + の + 前に' },
+      { id: 'g5_53', lvl: 'N5', pattern: '〜たことがあります (ធ្លាប់ធ្វើ...)', jp: '富士山に登ったことがありますか？', romaji: 'Fujisan ni nobotta koto ga arimasu ka?', khSound: 'ហ៊្វុជីសាន់ នី ណូបុតតា កូតូ ហ្កា អារីម៉ាសឹ កា?', khMeaning: 'តើអ្នកធ្លាប់ឡើងភ្នំហ៊្វុជីដែរឬទេ?', note: 'កិរិយាសព្ទទម្រង់ た + ことがあります (បទពិសោធន៍)' },
+      { id: 'g5_54', lvl: 'N5', pattern: '〜たり〜たりします (ធ្វើនេះខ្លះ ធ្វើនោះខ្លះ)', jp: '休みの日は買い物をしたり、料理を作ったりします。', romaji: 'Yasumi no hi wa kaimono wo shitari, ryouri wo tsukuttari shimasu.', khSound: 'យ៉ាស៊ុមី ណូ ហ៊ី វ៉ា កៃម៉ូណូ អូ ឈីតារី រ្យូរី អូ ត្ស៊ឹគុតតារី ឈីម៉ាសឹ', khMeaning: 'ថ្ងៃឈប់សម្រាក ខ្ញុំដើរទិញអីវ៉ាន់ខ្លះ ធ្វើម្ហូបខ្លះ។', note: 'កិរិយាសព្ទទម្រង់ た + り ដើម្បីរៀបរាប់សកម្មភាព' },
+      { id: 'g5_55', lvl: 'N5', pattern: '〜くなります / になります (ក្លាយជា...)', jp: '来月から給料が高くなります。', romaji: 'Raigetsu kara kyuuryou ga takaku narimasu.', khSound: 'រ៉ៃហ្គេត្ស៊ឹ ការ៉ា ឃ្យូរ្យូ ហ្កា តាកាគុ ណារីម៉ាសឹ', khMeaning: 'ចាប់ពីខែក្រោយ ប្រាក់ខែនឹងកើនឡើងខ្ពស់។', note: 'គុណនាម い ប្រើ く + なります / な និងនាមប្រើ に + なります' },
+      { id: 'g5_56', lvl: 'N5', pattern: '〜と思います (ខ្ញុំគិតថា...)', jp: '明日は晴れると思います。', romaji: 'Ashita wa hareru to omoimasu.', khSound: 'អាឈីតា វ៉ា ហារ៉េរឹ តូ អូម៉ូអ៊ីម៉ាសឹ', khMeaning: 'ខ្ញុំគិតថាថ្ងៃស្អែកមេឃស្រឡះល្អ។', note: 'ទម្រង់ធម្មតា (Plain form) + と思います' },
+      { id: 'g5_57', lvl: 'N5', pattern: '〜と言いました (បាននិយាយថា...)', jp: '店長は「明日九時に来てください」と言いました。', romaji: 'Tenchou wa ashita kuji ni kite kudasai to iimashita.', khSound: 'តេនឈូ វ៉ា អាឈីតា គុជិ នី គីតេ គុដាសៃ តូ អ៊ីអ៊ីម៉ាឈីតា', khMeaning: 'ប្រធានហាងបាននិយាយថា «ថ្ងៃស្អែកសូមមកម៉ោង ៩»។', note: 'ដកស្រង់សម្តីផ្ទាល់ ឬប្រយោលដោយប្រើ と' },
+      { id: 'g5_58', lvl: 'N5', pattern: '〜でしょう / でしょうか (ប្រហែលជា...មែនទេ?)', jp: '来週はもっと涼しくなるでしょう。', romaji: 'Raishuu wa motto suzushiku naru deshou.', khSound: 'រ៉ៃស្យ៊ូ វ៉ា ម៉ុតតូ ស៊ុហ្ស៊ុឈីគុ ណារឹ ដេស្យូ', khMeaning: 'សប្តាហ៍ក្រោយប្រហែលជានឹងត្រជាក់ជាងនេះ។', note: 'បង្ហាញការស្មាន ឬសុំការឯកភាព' },
+      { id: 'g5_59', lvl: 'N5', pattern: 'ទម្រង់បញ្ជាក់នាម (នាមដែល...)', jp: '昨日、私が作った料理を食べてみてください。', romaji: 'Kinou, watashi ga tsukutta ryouri wo tabete mite kudasai.', khSound: 'គីណូ វ៉ាតាឈី ហ្កា ត្ស៊ឹគុតតា រ្យូរី អូ តាបេតេ មីតេ គុដាសៃ', khMeaning: 'សូមសាកញ៉ាំម្ហូបដែលខ្ញុំបានធ្វើម្សិលមិញ។', note: 'ប្រធានក្នុងឃ្លាបញ្ជាក់នាមប្រើ が (មិនប្រើ は ទេ)' },
+      { id: 'g5_60', lvl: 'N5', pattern: '〜とき (នៅពេលដែល...)', jp: '日本へ来るとき、飛行機の中で寝ました。', romaji: 'Nihon e kuru toki, hikouki no naka de nemashita.', khSound: 'នីហុង អេ គុរឹ តូគី ហ៊ីកូគី ណូ ណាកា ដេ ណេម៉ាឈីតា', khMeaning: 'ពេលធ្វើដំណើរមកជប៉ុន ខ្ញុំបានគេងលើយន្តហោះ។', note: 'ប្រើ とき ជាមួយកិរិយាសព្ទ គុណនាម ឬ នាម + の' },
+      { id: 'g5_61', lvl: 'N5', pattern: '〜と (...ពេល/បើធ្វើ នឹង...)', jp: 'この道をまっすぐ行くと、病院があります。', romaji: 'Kono michi wo massugu iku to, byouin ga arimasu.', khSound: 'កូណូ មីឈី អូ ម៉ាសស៊ុហ្គុ អ៊ីគុ តូ ប្យូអ៊ីន ហ្កា អារីម៉ាសឹ', khMeaning: 'បើដើរត្រង់តាមផ្លូវនេះ នឹងឃើញមន្ទីរពេទ្យ។', note: 'បង្ហាញលទ្ធផលធម្មជាតិ ឬផ្លូវទៅដល់' },
+      { id: 'g5_62', lvl: 'N5', pattern: 'នាម + のために (ដើម្បី / សម្រាប់...)', jp: '家族のために一生懸命働きます。', romaji: 'Kazoku no tame ni isshoukenmei hatarakimasu.', khSound: 'កាហ្ស៊ូគុ ណូ តាម៉េ នី អ៊ីសស្យូកេនមេ ហាតារ៉ាគីម៉ាសឹ', khMeaning: 'ខ្ញុំខិតខំធ្វើការអស់ពីកម្លាំងកាយចិត្តដើម្បីគ្រួសារ។', note: 'បង្ហាញគោលបំណង' },
+      { id: 'g5_63', lvl: 'N5', pattern: 'នាម ១ + より + នាម ២ (ជាង...)', jp: '東京はプノンペンより冬が寒いです。', romaji: 'Toukyou wa Punonpen yori fuyu ga samui desu.', khSound: 'តូក្យូ វ៉ា ប៊ុណូនប៉េន យ៉ូរី ហ៊្វុយុ ហ្កា សាមុអ៊ី ដេសឹ', khMeaning: 'ទីក្រុងតូក្យូមានរដូវរងាត្រជាក់ជាងភ្នំពេញ។', note: 'ប្រៀបធៀបវត្ថុ ឬទីកន្លែងពីរ' },
+      { id: 'g5_64', lvl: 'N5', pattern: 'A と B とどちらが (រវាង A និង B មួយណា...ជាង?)', jp: 'りんごとバナナとどちらが好きですか？', romaji: 'Ringo to banana to dochira ga suki desu ka?', khSound: 'រីនហ្គោ តូ បាណាណា តូ ដូឈីរ៉ា ហ្កា ស៊ុគី ដេសឹ កា?', khMeaning: 'រវាងផ្លែប៉ោម និងចេក តើអ្នកចូលចិត្តមួយណាជាង?', note: 'ឆ្លើយវិញដោយប្រើ 〜のほうが' },
+      { id: 'g5_65', lvl: 'N5', pattern: '〜の中で〜が一番 (ក្នុងចំណោម... គឺ...ជាងគេ)', jp: '季節の中で秋が一番好きです。', romaji: 'Kisetsu no naka de aki ga ichiban suki desu.', khSound: 'គីសេត្ស៊ឹ ណូ ណាកា ដេ អាគី ហ្កា អ៊ីឈិបាន ស៊ុគី ដេសឹ', khMeaning: 'ក្នុងចំណោមរដូវទាំងអស់ ខ្ញុំចូលចិត្តរដូវស្លឹកឈើជ្រុះជាងគេ។', note: 'ប្រៀបធៀបកម្រិតខ្ពស់បំផុត' },
+      { id: 'g5_66', lvl: 'N5', pattern: '〜のほう (ខាង... / អាណា...ជាង)', jp: 'こちらのほうが安くて丈夫です。', romaji: 'Kochira no hou ga yasukute joubu desu.', khSound: 'កូឈីរ៉ា ណូ ហូ ហ្កា យ៉ាស៊ុគុតេ ចូប៊ុ ដេសឹ', khMeaning: 'ខាងនេះថោកជាងហើយធន់មាំទៀត។', note: 'ប្រើបញ្ជាក់ជម្រើសដែលឈ្នះក្នុងការប្រៀបធៀប' },
+      { id: 'g5_67', lvl: 'N5', pattern: '〜だけ (ត្រឹមតែ / ប៉ុណ្ណោះ)', jp: '休みは日曜日だけです。', romaji: 'Yasumi wa nichiyoubi dake desu.', khSound: 'យ៉ាស៊ុមី វ៉ា នីឈីយ៉ូប៊ី ដាកេ ដេសឹ', khMeaning: 'ថ្ងៃឈប់សម្រាកគឺមានតែថ្ងៃអាទិត្យប៉ុណ្ណោះ។', note: 'កំណត់ចំនួន ឬដែនកំណត់' },
+      { id: 'g5_68', lvl: 'N5', pattern: '〜しか + បដិសេធ (មានតែ...ប៉ុណ្ណោះ)', jp: '財布の中に千円しかありません。', romaji: 'Saifu no naka ni sen-en shika arimasen.', khSound: 'សៃហ៊្វុ ណូ ណាកា នី សេនអេន ឈីកា អារីម៉ាសេន', khMeaning: 'នៅក្នុងកាបូបលុយមានតែ ១,០០០ យ៉េនប៉ុណ្ណោះ។', note: 'ត្រូវប្រើជាមួយកិរិយាសព្ទបដិសេធជានិច្ច' },
+      { id: 'g5_69', lvl: 'N5', pattern: '〜ながら (ធ្វើបណ្តើរ...បណ្តើរ)', jp: '歩きながらスマホを見てはいけません。', romaji: 'Arukinagara sumaho wo mite wa ikemasen.', khSound: 'អារឹគីណាហ្ការ៉ា ស៊ុម៉ាហូ អូ មីតេ វ៉ា អ៊ីកេម៉ាសេន', khMeaning: 'ហាមដើរបណ្តើរ មើលទូរស័ព្ទបណ្តើរ។', note: 'កិរិយាសព្ទទម្រង់ ます លុប ます + ながら' },
+      { id: 'g5_70', lvl: 'N5', pattern: '〜すぎます (...ជ្រុលពេក)', jp: 'このズボンは長すぎます。', romaji: 'Kono zubon wa nagasugimasu.', khSound: 'កូណូ ហ្ស៊ុប៊ុន វ៉ា ណាហ្កាស៊ុហ្គីម៉ាសឹ', khMeaning: 'ខោនេះវែងជ្រុលពេកហើយ។', note: 'កិរិយាសព្ទ ます ឬគុណនាមលុប い/な + すぎます' },
+      { id: 'g5_71', lvl: 'N5', pattern: '〜やすい / 〜にくい (ស្រួល... / ពិបាក...)', jp: 'このペンはとても書きやすいです。', romaji: 'Kono pen wa totemo kakiyasui desu.', khSound: 'កូណូ ប៉េន វ៉ា តូតេម៉ូ កាគីយ៉ាស៊ុអ៊ី ដេសឹ', khMeaning: 'ប៊ិចនេះស្រួលសរសេរណាស់។', note: 'កិរិយាសព្ទ ます លុប ます + やすい/にくい' },
+      { id: 'g5_72', lvl: 'N5', pattern: '〜てみる (សាកល្បងធ្វើ...)', jp: 'わからないので、先生に聞いてみます。', romaji: 'Wakaranai node, sensei ni kiite mimasu.', khSound: 'វ៉ាការ៉ាណៃ ណូដេ សេនសេ នី គីអ៊ីតេ មីម៉ាសឹ', khMeaning: 'ដោយសារមិនយល់ ខ្ញុំនឹងសាកសួរលោកគ្រូមើល។', note: 'ទម្រង់ て + みます' },
+      { id: 'g5_73', lvl: 'N5', pattern: '〜ても (...ក៏ដោយ)', jp: '雨が降っても、仕事へ行きます。', romaji: 'Ame ga futtemo, shigoto e ikimasu.', khSound: 'អាម៉េ ហ្កា ហ៊្វុតតេម៉ូ ឈីហ្គោតូ អេ អ៊ីគីម៉ាសឹ', khMeaning: 'ទោះបីជាភ្លៀងធ្លាក់ក៏ដោយ ក៏ខ្ញុំទៅធ្វើការដែរ។', note: 'ទម្រង់ て + も (លក្ខខណ្ឌផ្ទុយ)' },
+      { id: 'g5_74', lvl: 'N5', pattern: '〜たら (ប្រសិនបើ / ពេលដែល...)', jp: '駅に着いたら、電話してください。', romaji: 'Eki ni tsuitara, denwa shite kudasai.', khSound: 'អេគី នី ត្ស៊ឹអ៊ីតារ៉ា ដេនវ៉ា ឈីតេ គុដាសៃ', khMeaning: 'ពេលទៅដល់ស្ថានីយ៍រថភ្លើងហើយ សូមតេទូរស័ព្ទមកផង។', note: 'ទម្រង់ た + ら' },
+      { id: 'g5_75', lvl: 'N5', pattern: '〜てはいけません (ហាមធ្វើ...)', jp: 'ここでゴミを捨ててはいけません。', romaji: 'Koko de gomi wo sutete wa ikemasen.', khSound: 'កូកូ ដេ ហ្គោមី អូ ស៊ុតេតេ វ៉ា អ៊ីកេម៉ាសេន', khMeaning: 'ហាមបោះចោលសំរាមនៅទីនេះ។', note: 'បទបញ្ជាហាមឃាត់' },
+      { id: 'g5_76', lvl: 'N5', pattern: '〜てもいいですか (តើធ្វើ...បានទេ?)', jp: 'ここで少し休んでもいいですか？', romaji: 'Koko de sukoshi yasundemo ii desu ka?', khSound: 'កូកូ ដេ ស៊ុកូឈី យ៉ាស៊ុនដេម៉ូ អ៊ី ដេសឹ កា?', khMeaning: 'តើខ្ញុំសម្រាកនៅទីនេះបន្តិចបានទេ?', note: 'សុំការអនុញ្ញាត' },
+      { id: 'g5_77', lvl: 'N5', pattern: '〜から (ពីព្រោះ... / ដោយសារ...)', jp: '電車が遅れましたから、遅刻しました。', romaji: 'Densha ga okuremashita kara, chikoku shimashita.', khSound: 'ដេនស្យា ហ្កា អូគុរ៉េម៉ាឈីតា ការ៉ា ឈីកូគុ ឈីម៉ាឈីតា', khMeaning: 'ដោយសាររថភ្លើងយឺត ទើបខ្ញុំមកធ្វើការយឺត។', note: 'បញ្ជាក់មូលហេតុ' },
+      { id: 'g5_78', lvl: 'N5', pattern: '〜ので (ដោយសារ... - គួរសម)', jp: '用事がありますので、お先に失礼します。', romaji: 'Youji ga arimasu node, osaki ni shitsurei shimasu.', khSound: 'យ៉ូជិ ហ្កា អារីម៉ាសឹ ណូដេ អូសាគី នី ឈីត្ស៊ឹរេ ឈីម៉ាសឹ', khMeaning: 'ដោយសារមានធុរៈ សូមអនុញ្ញាតត្រឡប់ទៅមុនហើយ។', note: 'ទន់ភ្លន់ និងគួរសមជាង から' },
+      { id: 'g5_79', lvl: 'N5', pattern: '〜てから (បន្ទាប់ពី...)', jp: '日本へ来てから、三か月になりました。', romaji: 'Nihon e kite kara, sankagetsu ni narimashita.', khSound: 'នីហុង អេ គីតេ ការ៉ា សាន់កាហ្គេត្ស៊ឹ នី ណារីម៉ាឈីតា', khMeaning: 'ចាប់តាំងពីមកដល់ជប៉ុនមក គ្រប់ ៣ ខែហើយ។', note: 'រាប់រយៈពេលតាំងពីព្រឹត្តិការណ៍មួយ' },
+      { id: 'g5_80', lvl: 'N5', pattern: '〜し〜し (ទាំង... ទាំង... ថែមទាំង...)', jp: 'このお店は安いし、おいしいし、店員も親切です。', romaji: 'Kono omise wa yasui shi, oishii shi, tenin mo shinsetsu desu.', khSound: 'កូណូ អូមីសេ វ៉ា យ៉ាស៊ុអ៊ី ឈី អូអ៊ីឈី ឈី តេនអ៊ីន ម៉ូ ស៊ីនសេត្ស៊ឹ ដេសឹ', khMeaning: 'ហាងនេះទាំងថោក ទាំងឆ្ងាញ់ ហើយបុគ្គលិកក៏រួសរាយទៀត។', note: 'ទម្រង់ធម្មតា + し ដើម្បីរៀបរាប់ហេតុផលច្រើន' },
+      { id: 'g5_81', lvl: 'N5', pattern: '〜んです / 〜のです (ពន្យល់មូលហេតុ / សួរបញ្ជាក់)', jp: 'どうしたんですか？ / ちょっと頭が痛いんです。', speakText: 'どうしたんですか？ちょっと頭が痛いんです。', romaji: 'Doushita n desu ka? / Chotto atama ga itai n desu.', khSound: 'ដូឈីតាន់ ដេសឹ កា? / ឈុតតូ អាតាម៉ា ហ្កា អ៊ីតៃអ៊ិន ដេសឹ', khMeaning: 'តើមានរឿងអ្វីមែនទេ? / គឺខ្ញុំឈឺក្បាលបន្តិច។', note: 'បន្ថែមអារម្មណ៍ចង់ដឹង ឬការបកស្រាយ' },
+      { id: 'g5_82', lvl: 'N5', pattern: '〜んですが、... (ខ្ញុំមានរឿង... ចង់សួរ/ស្នើ)', jp: 'すみませんが、道を教えていただきたいんですが。', romaji: 'Sumimasen ga, michi wo oshiete itadakitai n desu ga.', khSound: 'ស៊ុមីម៉ាសេន ហ្កា មីឈី អូ អូឈីអេតេ អ៊ីតាដាគីតៃអ៊ិន ដេសឹ ហ្កា', khMeaning: 'សុំទោស តើអាចជួយប្រាប់ផ្លូវខ្ញុំបន្តិចបានទេ?', note: 'ប្រើបើកប្រយោគមុនពេលសុំជំនួយ' },
+      { id: 'g5_83', lvl: 'N5', pattern: '〜たほうがいいです (គួរតែធ្វើ...)', jp: '熱がありますから、今日は休んだほうがいいです。', romaji: 'Netsu ga arimasu kara, kyou wa yasunda hou ga ii desu.', khSound: 'ណេត្ស៊ឹ ហ្កា អារីម៉ាសឹ ការ៉ា ឃ្យូ វ៉ា យ៉ាស៊ុនដា ហូ ហ្កា អ៊ី ដេសឹ', khMeaning: 'ដោយសារក្តៅខ្លួន ថ្ងៃនេះអ្នកគួរតែឈប់សម្រាក។', note: 'ប្រើសម្រាប់ផ្តល់ដំបូន្មាន' },
+      { id: 'g5_84', lvl: 'N5', pattern: '〜ないほうがいいです (មិនគួរធ្វើ...ទេ)', jp: '夜遅くコーヒーを飲まないほうがいいです。', romaji: 'Yoru osoku koohii wo nomanai hou ga ii desu.', khSound: 'យ៉ូរឹ អូសូគុ កូហ៊ី អូ ណូម៉ាណៃ ហូ ហ្កា អ៊ី ដេសឹ', khMeaning: 'ពេលយប់ជ្រៅ អ្នកមិនគួរផឹកកាហ្វេទេ។', note: 'ដំបូន្មានហាមប្រាម (ទម្រង់ ない + ほうがいい)' },
+      { id: 'g5_85', lvl: 'N5', pattern: '〜かもしれません (ប្រហែលជា...)', jp: '明日は雪が降るかもしれません。', romaji: 'Ashita wa yuki ga furu kamoshiremasen.', khSound: 'អាឈីតា វ៉ា យុគី ហ្កា ហ៊្វុរឹ កាម៉ូឈីរ៉េម៉ាសេន', khMeaning: 'ថ្ងៃស្អែកប្រហែលជាធ្លាក់ព្រិល។', note: 'ភាពមិនប្រាកដប្រជា (ប្រហែល ៥០%)' },
+      { id: 'g4_6', lvl: 'N4', pattern: '〜ことができます / ទម្រង់អាចធ្វើ (Potential)', jp: '漢字を百個くらい読めます。', romaji: 'Kanji wo hyakko kurai yomemasu.', khSound: 'កាន់ជី អូ ហ្យាគកូ គុរ៉ៃ យ៉ូមេម៉ាសឹ', khMeaning: 'ខ្ញុំអាចអានអក្សរ Kanji បានប្រហែល ១០០ តួ។', note: 'ក្រុម ១ ប្តូរជួរ い ជា えられる/える ឧ. よみます → よめます' },
+      { id: 'g4_7', lvl: 'N4', pattern: '〜ように (ដើម្បីឲ្យអាច...)', jp: 'よく聞こえるように、大きい声で話してください。', romaji: 'Yoku kikoeru you ni, ookii koe de hanashite kudasai.', khSound: 'យ៉ូគុ គីកូអេរឹ យ៉ូ នី អូគី កូអេ ដេ ហាណាឈីតេ គុដាសៃ', khMeaning: 'សូមនិយាយសំឡេងឮៗ ដើម្បីឲ្យអាចស្តាប់ឮច្បាស់។', note: 'ប្រើជាមួយកិរិយាសព្ទសមត្ថភាព ឬបដិសេធ' },
+      { id: 'g4_8', lvl: 'N4', pattern: '〜ようになります (បានក្លាយជាអាច...)', jp: '毎日練習したので、日本語が話せるようになりました。', romaji: 'Mainichi renshuu shita node, nihongo ga hanaseru you ni narimashita.', khSound: 'ម៉ៃនីឈី រ៉េនស្យ៊ូ ឈីតា ណូដេ នីហុងហ្គោ ហ្កា ហាណាសេរឹ យ៉ូ នី ណារីម៉ាឈីតា', khMeaning: 'ដោយសារហ្វឹកហាត់រាល់ថ្ងៃ ឥឡូវខ្ញុំអាចនិយាយភាសាជប៉ុនបានហើយ។', note: 'បង្ហាញការផ្លាស់ប្តូរសមត្ថភាព ឬទម្លាប់' },
+      { id: 'g4_9', lvl: 'N4', pattern: '〜ておく (ធ្វើទុកជាមុន)', jp: '会議の前に、資料をコピーしておきます。', romaji: 'Kaigi no mae ni, shiryou wo kopii shite okimasu.', khSound: 'កៃហ្គី ណូ ម៉ាអេ នី ឈីរ្យូ អូ កូពី ឈីតេ អូគីម៉ាសឹ', khMeaning: 'មុនពេលប្រជុំ ខ្ញុំថតចម្លងឯកសារទុកជាមុន។', note: 'រៀបចំ ឬទុកចោលសិនសម្រាប់ពេលក្រោយ' },
+      { id: 'g4_10', lvl: 'N4', pattern: '〜てある (ត្រូវបានរៀបចំទុករួចជាស្រេច)', jp: 'カレンダーに予定が書いてあります。', romaji: 'Karendaa ni yotei ga kaite arimasu.', khSound: 'ការ៉េនដា នី យ៉ូតេ ហ្កា កៃតេ អារីម៉ាសឹ', khMeaning: 'កាលវិភាគត្រូវបានសរសេរទុកនៅលើប្រតិទិនរួចហើយ។', note: 'សកម្មភាពដែលអ្នកណាម្នាក់បានធ្វើទុកជាលទ្ធផល' },
+      { id: 'g4_11', lvl: 'N4', pattern: '〜ていく (ធ្វើបន្តទៅមុខ / កាន់តែ...)', jp: 'これから気温がどんどん下がっていくでしょう。', romaji: 'Kore kara kion ga dondon sagatte iku deshou.', khSound: 'កូរ៉េ ការ៉ា គីអូន ហ្កា ដូនដូន សាហ្កាត់តេ អ៊ីគុ ដេស្យូ', khMeaning: 'ចាប់ពីពេលនេះទៅ សីតុណ្ហភាពនឹងកាន់តែចុះត្រជាក់ជាលំដាប់។', note: 'បង្ហាញការប្រែប្រួលបន្តទៅអនាគត' },
+      { id: 'g4_12', lvl: 'N4', pattern: '〜てくる (បានកើតឡើងរហូតមកដល់ឥឡូវ)', jp: '十年前から日本で働いてきました。', romaji: 'Juunen mae kara Nihon de hataraite kimashita.', khSound: 'ជូណេន ម៉ាអេ ការ៉ា នីហុង ដេ ហាតារ៉ៃតេ គីម៉ាឈីតា', khMeaning: 'ខ្ញុំបានធ្វើការនៅជប៉ុនតាំងពី ១០ ឆ្នាំមុនរហូតមកដល់ពេលនេះ។', note: 'សកម្មភាពបន្តពីអតីតកាលមកបច្ចុប្បន្ន' },
+      { id: 'g4_13', lvl: 'N4', pattern: '〜つもりです (មានគម្រោងនឹង...)', jp: '来年、日本の専門試験を受けるつもりです。', romaji: 'Rainen, nihon no senmon shiken wo ukeru tsumori desu.', khSound: 'រ៉ៃណេន នីហុង ណូ សេនម៉ូន ឈីកេន អូ អ៊ុគេរឹ ត្ស៊ឹម៉ូរី ដេសឹ', khMeaning: 'ឆ្នាំក្រោយខ្ញុំមានគម្រោងប្រឡងជំនាញនៅជប៉ុន។', note: 'កិរិយាសព្ទវចនានុក្រម / ない + つもりです' },
+      { id: 'g4_14', lvl: 'N4', pattern: '〜予定です (តាមកាលវិភាគនឹង...)', jp: '来週、工場の見学をする予定です。', romaji: 'Raishuu, koujou no kengaku wo suru yotei desu.', khSound: 'រ៉ៃស្យ៊ូ កូចូ ណូ កេនហ្កាគុ អូ ស៊ុរឹ យ៉ូតេ ដេសឹ', khMeaning: 'សប្តាហ៍ក្រោយតាមគម្រោងនឹងទៅទស្សនកិច្ចរោងចក្រ។', note: 'កាលវិភាគផ្លូវការ' },
+      { id: 'g4_15', lvl: 'N4', pattern: '〜そうだ (មើលទៅហាក់ដូចជា... - តាមរយៈភ្នែក)', jp: '今にも雨が降りそうです。', romaji: 'Ima ni mo ame ga furisou desu.', khSound: 'អ៊ីម៉ា នី ម៉ូ អាម៉េ ហ្កា ហ៊្វុរីសូ ដេសឹ', khMeaning: 'មើលទៅមេឃហាក់ដូចជាជិតភ្លៀងហើយ។', note: 'កិរិយាសព្ទ ます ឬគុណនាមលុប い/な + そうだ' },
+      { id: 'g4_16', lvl: 'N4', pattern: '〜そうだ (ឮគេនិយាយថា... - Hearsay)', jp: '天気予報によると、明日は台風が来るそうです。', romaji: 'Tenki yohou ni yoru to, ashita wa taifuu ga kuru sou desu.', khSound: 'តេនគី យ៉ូហូ នី យ៉ូរឹ តូ អាឈីតា វ៉ា តៃហ៊្វូ ហ្កា គុរឹ សូ ដេសឹ', khMeaning: 'តាមការព្យាករណ៍អាកាសធាតុ ឮថាថ្ងៃស្អែកនឹងមានព្យុះទីហ្វុងមក។', note: 'ទម្រង់ធម្មតា + そうです (ព័ត៌មានទទួលបានពីប្រភពដទៃ)' },
+      { id: 'g4_17', lvl: 'N4', pattern: '〜ようだ (ហាក់ដូចជា / សន្និដ្ឋាន)', jp: '外で誰か呼んでいるようです。', romaji: 'Soto de dareka yonde iru you desu.', khSound: 'សូតូ ដេ ដារ៉េកា យ៉ូនដេ អ៊ីរឹ យ៉ូ ដេសឹ', khMeaning: 'នៅខាងក្រៅហាក់ដូចជាមានអ្នកណាម្នាក់កំពុងហៅ។', note: 'ការសន្និដ្ឋានផ្អែកលើភស្តុតាងជាក់ស្តែង' },
+      { id: 'g4_18', lvl: 'N4', pattern: '〜らしい (ប្រហែលជា / ឮថា...)', jp: '田中さんは来月、大阪へ転勤するらしいです。', romaji: 'Tanaka-san wa raigetsu, Oosaka e tenkin suru rashii desu.', khSound: 'តាណាកា-សាន់ វ៉ា រ៉ៃហ្គេត្ស៊ឹ អូសាកា អេ តេនគីន ស៊ុរឹ រ៉ាឈី ដេសឹ', khMeaning: 'ឮថាខែក្រោយលោកតាណាកានឹងផ្លាស់ការងារទៅអូសាកា។', note: 'ព័ត៌មានដែលឮគេនិយាយតៗគ្នា' },
+      { id: 'g4_19', lvl: 'N4', pattern: '〜てあげる / 〜てくれる / 〜てもらう (ជួយធ្វើ / ទទួលការជួយ)', jp: '先輩が日本語を直してくれました。', romaji: 'Senpai ga nihongo wo naoshite kuremashita.', khSound: 'សេនប៉ៃ ហ្កា នីហុងហ្គោ អូ ណាអូឈីតេ គុរ៉េម៉ាឈីតា', khMeaning: 'សិស្សច្បងបានជួយកែភាសាជប៉ុនឲ្យខ្ញុំ។', note: 'អ្នកដទៃធ្វើអ្វីមួយឲ្យខ្លួនឯងប្រើ くれる' },
+      { id: 'g4_20', lvl: 'N4', pattern: '〜ていただけますか (តើអាចជួយធ្វើ...បានទេ? - គួរសម)', jp: 'もう少し大きい字で書いていただけますか？', romaji: 'Mou sukoshi ookii ji de kaite itadakemasu ka?', khSound: 'ម៉ូ ស៊ុកូឈី អូគី ជិ ដេ កៃតេ អ៊ីតាដាកេម៉ាសឹ កា?', khMeaning: 'តើអ្នកអាចជួយសរសេរអក្សរធំជាងនេះបន្តិចបានទេ?', note: 'ស្នើសុំអ្នកដទៃដោយគោរពខ្ពស់' },
+      { id: 'g4_21', lvl: 'N4', pattern: '〜なら (បើនិយាយពី...វិញ / ប្រសិនបើ...)', jp: '日本の家電なら、秋葉原で買うといいですよ。', romaji: 'Nihon no kaden nara, Akihabara de kau to ii desu yo.', khSound: 'នីហុង ណូ កាដេន ណារ៉ា អាគីហាបារ៉ា ដេ កាអ៊ុ តូ អ៊ី ដេសឹ យ៉ូ', khMeaning: 'បើនិយាយពីគ្រឿងអេឡិចត្រូនិកជប៉ុន ទៅទិញនៅ Akihabara ល្អណាស់។', note: 'ផ្តល់យោបល់លើប្រធានបទដែលអ្នកស្តាប់លើកឡើង' },
+      { id: 'g4_22', lvl: 'N4', pattern: '〜ば (ប្រសិនបើ... - លក្ខខណ្ឌ)', jp: '説明書をよく読めば、使い方がわかります。', romaji: 'Setsumeisho wo yoku yomeba, tsukaikata ga wakarimasu.', khSound: 'សេត្ស៊ឹមេស្យូ អូ យ៉ូគុ យ៉ូមេបា ត្ស៊ឹគាអ៊ីកាតា ហ្កា វ៉ាការីម៉ាសឹ', khMeaning: 'ប្រសិនបើអានសៀវភៅណែនាំឲ្យបានល្អ នឹងយល់របៀបប្រើប្រាស់។', note: 'ប្រើបញ្ជាក់លក្ខខណ្ឌទូទៅ' },
+      { id: 'g4_23', lvl: 'N4', pattern: '〜のに (ទាំងដែល... តែបែរជា...)', jp: '約束したのに、彼は来ませんでした。', romaji: 'Yakusoku shita noni, kare wa kimasen deshita.', khSound: 'យ៉ាគុសូគុ ឈីតា ណូនី ការ៉េ វ៉ា គីម៉ាសេន ដេឈីតា', khMeaning: 'ទាំងដែលបានសន្យាគ្នារួចហើយ តែគាត់បែរជាមិនមកវិញ។', note: 'បង្ហាញអារម្មណ៍ភ្ញាក់ផ្អើល ឬមិនពេញចិត្ត' },
+      { id: 'g4_24', lvl: 'N4', pattern: '〜ばかり (ទើបតែ... / មានតែ...)', jp: 'この機械は先週修理したばかりです。', romaji: 'Kono kikai wa senshuu shuuri shita bakari desu.', khSound: 'កូណូ គីកៃ វ៉ា សេនស្យ៊ូ ស្យ៊ូរី ឈីតា បាការី ដេសឹ', khMeaning: 'ម៉ាស៊ីននេះទើបតែជួសជុលកាលពីសប្តាហ៍មុននេះឯង។', note: 'កិរិយាសព្ទទម្រង់ た + ばかり' },
+      { id: 'g4_25', lvl: 'N4', pattern: '〜はずです (ប្រាកដជា... / គួរតែ...)', jp: '荷物はもう届いているはずです。', romaji: 'Nimotsu wa mou todoite iru hazu desu.', khSound: 'នីម៉ូត្ស៊ឹ វ៉ា ម៉ូ តូដូអ៊ីតេ អ៊ីរឹ ហាហ្ស៊ុ ដេសឹ', khMeaning: 'ឥវ៉ាន់ប្រាកដជាបានដឹកទៅដល់ហើយ។', note: 'ការជឿជាក់ផ្អែកលើហេតុផលច្បាស់លាស់' },
+      { id: 'g4_26', lvl: 'N4', pattern: 'ទម្រង់អកម្ម Passive (〜られる / 〜れる)', jp: '部長に仕事をほめられました。', romaji: 'Buchou ni shigoto wo homeraremashita.', khSound: 'ប៊ុឈូ នី ឈីហ្គោតូ អូ ហូមេរ៉ារ៉េម៉ាឈីតា', khMeaning: 'ខ្ញុំត្រូវបានប្រធាននាយកដ្ឋានសរសើរអំពីការងារ។', note: 'ទម្រង់ Passive បង្ហាញថាប្រធានជាអ្នកទទួលសកម្មភាព' },
+      { id: 'g4_27', lvl: 'N4', pattern: 'ទម្រង់បង្គាប់ Causative (〜させる / 〜せる)', jp: '先生は学生に漢字を書かせました。', romaji: 'Sensei wa gakusei ni kanji wo kakasemashita.', khSound: 'សេនសេ វ៉ា ហ្កាគុសេ នី កាន់ជី អូ កាកាសេម៉ាឈីតា', khMeaning: 'លោកគ្រូបានឲ្យសិស្សសរសេរអក្សរ Kanji។', note: 'បញ្ជា ឬអនុញ្ញាតឲ្យអ្នកណាម្នាក់ធ្វើអ្វីមួយ' },
+      { id: 'g4_28', lvl: 'N4', pattern: '〜させてください (សូមអនុញ្ញាតឲ្យខ្ញុំ...)', jp: '少し考えさせてください。', romaji: 'Sukoshi kangaesasete kudasai.', khSound: 'ស៊ុកូឈី កាន់ហ្កាអេសាសេតេ គុដាសៃ', khMeaning: 'សូមអនុញ្ញាតឲ្យខ្ញុំគិតពិចារណាបន្តិចសិន។', note: 'Causative て + ください ប្រើសុំការអនុញ្ញាតធ្វើ' },
+      { id: 'g4_29', lvl: 'N4', pattern: '〜てみる (សាកល្បងធ្វើ...)', jp: '新しいやり方でやってみましょう。', romaji: 'Atarashii yarikata de yatte mimashou.', khSound: 'អាតារ៉ាឈី យ៉ារីកាតា ដេ យ៉ាត់តេ មីម៉ាស្យូ', khMeaning: 'តោះសាកល្បងធ្វើតាមរបៀបថ្មីមើល!', note: 'បង្ហាញពីការសាកល្បងអនុវត្ត' },
+      { id: 'g4_30', lvl: 'N4', pattern: '〜すぎる (...ជ្រុលពេក)', jp: '昨晩は働きすぎて、体が痛いです。', romaji: 'Sakuban wa hatarakisugite, karada ga itai desu.', khSound: 'សាគុបាន វ៉ា ហាតារ៉ាគីស៊ុហ្គីតេ ការ៉ាដា ហ្កា អ៊ីតៃ ដេសឹ', khMeaning: 'យប់មិញធ្វើការហួសកម្លាំងពេក ទើបឈឺពេញខ្លួន។', note: 'ប្រើបញ្ជាក់បរិមាណ ឬសកម្មភាពហួសហេតុ' },
+      { id: 'g4_31', lvl: 'N4', pattern: '〜やすい / 〜にくい (ងាយ / ពិបាក)', jp: 'この安全マニュアルはとても読みやすいです。', romaji: 'Kono anzen manyuaru wa totemo yomiyasui desu.', khSound: 'កូណូ អាន់ហ្សេន ម៉ាញុអារឹ វ៉ា តូតេម៉ូ យ៉ូមីយ៉ាស៊ុអ៊ី ដេសឹ', khMeaning: 'សៀវភៅណែនាំសុវត្ថិភាពនេះស្រួលអានណាស់។', note: 'やすい = ស្រួល, にくい = ពិបាក' },
+      { id: 'g4_32', lvl: 'N4', pattern: '〜ばよかった (បើ...កាលពីមុន ល្អណាស់ - សោកស្តាយ)', jp: 'もっと早く駅に行けばよかったです。', romaji: 'Motto hayaku eki ni ikeba yokatta desu.', khSound: 'ម៉ុតតូ ហាយ៉ាគុ អេគី នី អ៊ីកេបា យ៉ូកាត់តា ដេសឹ', khMeaning: 'កាលពីមុនបើខ្ញុំទៅស្ថានីយ៍លឿនជាងនេះ ក៏ល្អដែរ។', note: 'បង្ហាញភាពសោកស្តាយចំពោះរឿងកន្លងផុត' },
+      { id: 'g4_33', lvl: 'N4', pattern: '〜てすみませんでした (សុំទោសដែលបាន...)', jp: '連絡が遅れてすみませんでした。', romaji: 'Renraku ga okurete sumimasen deshita.', khSound: 'រ៉េនរ៉ាគុ ហ្កា អូគុរ៉េតេ ស៊ុមីម៉ាសេន ដេឈីតា', khMeaning: 'សុំទោសដែលបានទាក់ទងមកយឺត។', note: 'សុំទោសដោយបញ្ជាក់មូលហេតុជាទម្រង់ て' },
+      { id: 'g4_34', lvl: 'N4', pattern: '〜かどうか (តើ...ឬអត់)', jp: '明日、残業があるかどうか分かりません。', romaji: 'Ashita, zangyou ga aru ka dou ka wakarimasen.', khSound: 'អាឈីតា ហ្សាន់ហ្គ្យូ ហ្កា អារឹ កា ដូ កា វ៉ាការីម៉ាសេន', khMeaning: 'ខ្ញុំមិនដឹងថាថ្ងៃស្អែកមានធ្វើការថែមម៉ោងឬអត់ទេ។', note: 'ទម្រង់ធម្មតា + かどうか' },
+      { id: 'g4_35', lvl: 'N4', pattern: '〜てみる / 〜てみるといい (គួរសាក...)', jp: '分からなかったら、メモを見るといいですよ。', romaji: 'Wakaranakattara, memo wo miru to ii desu yo.', khSound: 'វ៉ាការ៉ាណាកាត់តារ៉ា មេម៉ូ អូ មីរឹ តូ អ៊ី ដេសឹ យ៉ូ', khMeaning: 'បើមិនច្បាស់ គួរសាកមើលកំណត់ត្រា។', note: 'ផ្តល់យោបល់ដោយទម្រង់ と いいです' },
+      { id: 'g4_36', lvl: 'N4', pattern: '〜ところだ (ទើបតែ / កំពុង / ជិត...)', jp: '今、昼ごはんを食べ終わったところです。', romaji: 'Ima, hirugohan wo tabeowatta tokoro desu.', khSound: 'អ៊ីម៉ា ហ៊ីរឹហ្គោហាន់ អូ តាបេអូវ៉ាត់តា តូកូរ៉ូ ដេសឹ', khMeaning: 'ឥឡូវនេះខ្ញុំទើបតែញ៉ាំបាយថ្ងៃត្រង់រួច។', note: 'する ところ = ជិត, している = កំពុង, した = ទើបតែចប់' },
+      { id: 'g4_37', lvl: 'N4', pattern: '〜ばかりだ (ទើបតែ... - អារម្មណ៍ថ្មីៗ)', jp: 'さっき起きたばかりなのに、まだ眠いです。', romaji: 'Sakki okita bakari nanoni, mada nemui desu.', khSound: 'សាកគី អូគីតា បាការី ណាណូនី ម៉ាដា ណេមុអ៊ី ដេសឹ', khMeaning: 'ទោះបីទើបតែក្រោកពីគេងអម្បាញ់មិញក៏ដោយ ក៏នៅងងុយគេងទៀត។', note: 'សម្គាល់ពេលវេលាដែលអ្នកនិយាយគិតថានៅថ្មីៗ' },
+      { id: 'g4_38', lvl: 'N4', pattern: '〜まま (ទុកនៅសភាពដដែល...)', jp: 'エアコンをつけたまま寝てしまいました。', romaji: 'Eakon wo tsuketa mama nete shimaimashita.', khSound: 'អេអាកូន អូ ត្ស៊ឹគេតា ម៉ាម៉ា ណេតេ ឈីម៉ៃម៉ាឈីតា', khMeaning: 'ខ្ញុំបានគេងលក់ទាំងបើកម៉ាស៊ីនត្រជាក់ចោល។', note: 'កិរិយាសព្ទ た / ない / នាម + の + まま' },
+      { id: 'g4_39', lvl: 'N4', pattern: '〜ずに (ដោយមិនបានធ្វើ...)', jp: '朝ごはんを食べずに会社へ来ました。', romaji: 'Asagohan wo tabezu ni kaisha e kimashita.', khSound: 'អាសាហ្គោហាន់ អូ តាបេហ្ស៊ុ នី កៃស្យា អេ គីម៉ាឈីតា', khMeaning: 'ខ្ញុំបានមកក្រុមហ៊ុនដោយមិនបានញ៉ាំបាយព្រឹក។', note: 'ទម្រង់ ない លុប ない + ずに (する → せずに)' },
+      { id: 'g4_40', lvl: 'N4', pattern: '〜し (ដោយសារ...ផង...)', jp: '家賃も安いし、駅からも近いので、この部屋にしました。', romaji: 'Yachin mo yasui shi, eki kara mo chikai node, kono heya ni shimashita.', khSound: 'យ៉ាឈីន ម៉ូ យ៉ាស៊ុអ៊ី ឈី អេគី ការ៉ា ម៉ូ ឈីកៃ ណូដេ កូណូ ហេយ៉ា នី ឈីម៉ាឈីតា', khMeaning: 'ដោយសារថ្លៃឈ្នួលផ្ទះក៏ថោក ហើយជិតស្ថានីយ៍ទៀត ទើបខ្ញុំរើសយកបន្ទប់នេះ។', note: 'រៀបរាប់ហេតុផលច្រើនចំណុច' },
+      { id: 'g4_41', lvl: 'N4', pattern: '〜てみる / 〜ようになる (ប្រែប្រួលទម្លាប់)', jp: '最近、辛いものが食べられるようになりました。', romaji: 'Saikin, karai mono ga taberareru you ni narimashita.', khSound: 'សៃគីន ការ៉ៃ ម៉ូណូ ហ្កា តាបេរ៉ារ៉េរឹ យ៉ូ នី ណារីម៉ាឈីតា', khMeaning: 'ថ្មីៗនេះ ខ្ញុំអាចញ៉ាំអាហារហឹរបានហើយ។', note: 'បង្ហាញការប្រែប្រួលសមត្ថភាពតាមពេលវេលា' },
+      { id: 'g4_42', lvl: 'N4', pattern: '〜ようにしています (ព្យាយាមធ្វើជាទម្លាប់)', jp: '健康のために、毎日水を二リットル飲むようにしています。', romaji: 'Kenkou no tame ni, mainichi mizu wo ni rittoru nomu you ni shite imasu.', khSound: 'កេនកូ ណូ តាម៉េ នី ម៉ៃនីឈី មីហ្ស៊ុ អូ នី រីតតូរឹ ណូមុ យ៉ូ នី ឈីតេ អ៊ីម៉ាសឹ', khMeaning: 'ដើម្បីសុខភាព ខ្ញុំព្យាយាមផឹកទឹក ២ លីត្រជារៀងរាល់ថ្ងៃ។', note: 'ទម្លាប់ល្អដែលព្យាយាមអនុវត្តជាប្រចាំ' },
+      { id: 'g4_43', lvl: 'N4', pattern: '〜ように言われました (ត្រូវបានប្រាប់ឲ្យធ្វើ...)', jp: '医者に無理をしないように言われました。', romaji: 'Isha ni muri wo shinai you ni iwaremashita.', khSound: 'អ៊ីស្យា នី មុរី អូ ឈីណៃ យ៉ូ នី អ៊ីវ៉ារ៉េម៉ាឈីតា', khMeaning: 'គ្រូពេទ្យបានប្រាប់ខ្ញុំកុំឲ្យធ្វើការហួសកម្លាំង។', note: 'រាយការណ៍ការណែនាំ ឬបញ្ជារបស់អ្នកដទៃ' },
+      { id: 'g4_44', lvl: 'N4', pattern: '〜てしまう (ជ្រុលធ្វើ / សោកស្តាយ)', jp: '電車の定期券を落としてしまいました。', romaji: 'Densha no teikiken wo otoshite shimaimashita.', khSound: 'ដេនស្យា ណូ តេគីកេន អូ អូតូឈីតេ ឈីម៉ៃម៉ាឈីតា', khMeaning: 'ខ្ញុំបានជ្រុលធ្វើឲ្យជ្រុះកាតជិះរថភ្លើងប្រចាំខែបាត់ហើយ។', note: 'បង្ហាញការសោកស្តាយ ឬការចប់សព្វគ្រប់' },
+      { id: 'g4_45', lvl: 'N4', pattern: '〜なさい (ចូរធ្វើ... - បញ្ជាទន់ភ្លន់)', jp: '仕事が終わったら、すぐ帰りなさい。', romaji: 'Shigoto ga owattara, sugu kaerinasai.', khSound: 'ឈីហ្គោតូ ហ្កា អូវ៉ាត់តារ៉ា ស៊ុហ្គុ កាអេរីណាសៃ', khMeaning: 'ពេលចប់ការងារហើយ ចូរត្រឡប់ទៅផ្ទះភ្លាម។', note: 'កិរិយាសព្ទ ます លុប ます + なさい (គ្រូ ឬមេបង្គាប់)' },
+      { id: 'g4_46', lvl: 'N4', pattern: '〜かな / 〜かしら (ឆ្ងល់ថា...ទេដឹង?)', jp: '来月の試験、合格できるかな。', romaji: 'Raigetsu no shiken, goukaku dekiru kana.', khSound: 'រ៉ៃហ្គេត្ស៊ឹ ណូ ឈីកេន ហ្គោកាគុ ដេគីរឹ កាណា', khMeaning: 'តើការប្រឡងខែក្រោយ ខ្ញុំអាចជាប់បានទេណ៎?', note: 'និយាយសួរខ្លួនឯងក្នុងចិត្ត' },
+      { id: 'g4_47', lvl: 'N4', pattern: '〜のに (សម្រាប់ប្រើក្នុងការធ្វើ...)', jp: 'このはさみは紙を切るのに使います。', romaji: 'Kono hasami wa kami wo kiru noni tsukaimasu.', khSound: 'កូណូ ហាសាមី វ៉ា កាមី អូ គីរឹ ណូនី ត្ស៊ឹគាអ៊ីម៉ាសឹ', khMeaning: 'កន្ត្រៃនេះប្រើសម្រាប់កាត់ក្រដាស។', note: 'កិរិយាសព្ទវចនានុក្រម + のに + 使います/便利です' },
+      { id: 'g4_48', lvl: 'N4', pattern: '〜ばかり (មានតែ / ពេញទៅដោយ...)', jp: '最近は忙しい日ばかり続いています。', romaji: 'Saikin wa isogashii hi bakari tsuzuite imasu.', khSound: 'សៃគីន វ៉ា អ៊ីសូហ្កាឈី ហ៊ី បាការី ត្ស៊ឹហ្ស៊ុអ៊ីតេ អ៊ីម៉ាសឹ', khMeaning: 'ថ្មីៗនេះមានតែថ្ងៃរវល់ជាប់រហូត។', note: 'នាម + ばかり = សុទ្ធតែ...' },
+      { id: 'g4_49', lvl: 'N4', pattern: '〜てよかった (សំណាងល្អណាស់ដែលបាន...)', jp: '傘を持って来てよかったです。', romaji: 'Kasa wo motte kite yokatta desu.', khSound: 'កាសា អូ ម៉ុតតេ គីតេ យ៉ូកាត់តា ដេសឹ', khMeaning: 'សំណាងល្អណាស់ដែលខ្ញុំបានយកឆ័ត្រមកតាម។', note: 'បង្ហាញការពេញចិត្តចំពោះការសម្រេចចិត្ត' },
+      { id: 'g4_50', lvl: 'N4', pattern: '〜おわる / 〜はじめる (បញ្ចប់ / ចាប់ផ្តើម...)', jp: '先週から日本語の小説を読み始めました。', romaji: 'Senshuu kara nihongo no shousetsu wo yomihajimemashita.', khSound: 'សេនស្យ៊ូ ការ៉ា នីហុងហ្គោ ណូ ស្យូសេត្ស៊ឹ អូ យ៉ូមីហាជីមេម៉ាឈីតា', khMeaning: 'តាំងពីសប្តាហ៍មុន ខ្ញុំបានចាប់ផ្តើមអានរឿងប្រលោមលោកជប៉ុន។', note: 'កិរិយាសព្ទ ます លុប ます + はじめる / おわる' },
+      { id: 'g4_51', lvl: 'N4', pattern: 'Keigo គោរព: お + កិរិយាសព្ទ ます + になる', jp: '社長はもうお帰りになりました。', romaji: 'Shachou wa mou okaeri ni narimashita.', khSound: 'ស្យាឈូ វ៉ា ម៉ូ អូកាអេរី នី ណារីម៉ាឈីតា', khMeaning: 'លោកនាយកបានអញ្ជើញត្រឡប់ទៅវិញហើយ។', note: 'លើកតម្កើងសកម្មភាពរបស់អ្នកធំ / ភ្ញៀវ' },
+      { id: 'g4_52', lvl: 'N4', pattern: 'Keigo បន្ទាបខ្លួន: お + កិរិយាសព្ទ ます + する', jp: 'お荷物を事務所までお持ちします。', romaji: 'Onimotsu wo jimusho made omochi shimasu.', khSound: 'អូនីម៉ូត្ស៊ឹ អូ ជីមុស្យូ ម៉ាដេ អូម៉ូឈី ឈីម៉ាសឹ', khMeaning: 'ខ្ញុំសូមជួយលើកអីវ៉ាន់ទៅការិយាល័យជូនលោក។', note: 'បន្ទាបខ្លួនធ្វើអ្វីមួយជូនភ្ញៀវ/ថ្នាក់លើ' },
+      { id: 'g4_53', lvl: 'N4', pattern: 'Keigo ស្នើសុំ: お + កិរិយាសព្ទ ます + ください', jp: 'こちらのお名前欄にご記入ください。', romaji: 'Kochira no onamaeran ni gokinyuu kudasai.', khSound: 'កូឈីរ៉ា ណូ អូណាម៉ាអេរ៉ាន់ នី ហ្គោគីន្យូ គុដាសៃ', khMeaning: 'សូមមេត្តាបំពេញឈ្មោះនៅប្រអប់ខាងនេះ។', note: 'お + ពាក្យជប៉ុនដើម / ご + ពាក្យ Kanji' },
+      { id: 'g4_54', lvl: 'N4', pattern: '〜という (ដែលមានឈ្មោះថា / ដែលហៅថា...)', jp: 'あれは「富士山」という有名な山です。', romaji: 'Are wa Fujisan to iu yuumei na yama desu.', khSound: 'អារ៉េ វ៉ា ហ៊្វុជីសាន់ តូ អ៊ីអ៊ុ យូមេ ណា យ៉ាម៉ា ដេសឹ', khMeaning: 'នោះគឺជាភ្នំល្បីដែលមានឈ្មោះថា ភ្នំហ៊្វុជី។', note: 'បង្ហាញឈ្មោះ ឬនិយមន័យ' },
+      { id: 'g4_55', lvl: 'N4', pattern: '〜てみる / 〜ずにすむ (ចៀសផុតពី...)', jp: '薬を飲んだので、入院せずにすみました。', romaji: 'Kusuri wo nonda node, nyuuin sezu ni sumimashita.', khSound: 'គុស៊ុរី អូ ណូនដា ណូដេ ញូអ៊ីន សេហ្ស៊ុ នី ស៊ុមីម៉ាឈីតា', khMeaning: 'ដោយសារបានលេបថ្នាំ ទើបមិនចាំបាច់ចូលសម្រាកពេទ្យទេ។', note: 'សំណាងដែលមិនបាច់ធ្វើអ្វីលំបាក' },
+      { id: 'g3_6', lvl: 'N3', pattern: '〜うちに (ខណៈពេលដែល...មិនទាន់ផ្លាស់ប្តូរ)', jp: '忘れないうちに、メモを取っておきます。', romaji: 'Wasurenai uchi ni, memo wo totte okimasu.', khSound: 'វ៉ាស៊ុរ៉េណៃ អ៊ុឈី នី មេម៉ូ អូ តុតតេ អូគីម៉ាសឹ', khMeaning: 'ខណៈពេលដែលមិនទាន់ភ្លេច ខ្ញុំកត់ត្រាទុកសិន។', note: 'ធ្វើអ្វីមួយមុនពេលស្ថានភាពផ្លាស់ប្តូរ' },
+      { id: 'g3_7', lvl: 'N3', pattern: '〜間に (ក្នុងអំឡុងពេល...)', jp: '子どもが寝ている間に、掃除をしました。', romaji: 'Kodomo ga nete iru aida ni, souji wo shimashita.', khSound: 'កូដូម៉ូ ហ្កា ណេតេ អ៊ីរឹ អៃដា នី សូជី អូ ឈីម៉ាឈីតា', khMeaning: 'ក្នុងអំឡុងពេលកូនកំពុងគេង ខ្ញុំបានសម្អាតផ្ទះ។', note: 'ព្រឹត្តិការណ៍ខ្លីកើតឡើងក្នុងរយៈពេលវែងមួយ' },
+      { id: 'g3_8', lvl: 'N3', pattern: '〜ために (ដើម្បី / ដោយសារមូលហេតុ...)', jp: '日本語の資格を取るために、毎日勉強しています。', romaji: 'Nihongo no shikaku wo toru tame ni, mainichi benkyou shite imasu.', khSound: 'នីហុងហ្គោ ណូ ឈីកាគុ អូ តូរឹ តាម៉េ នី ម៉ៃនីឈី បេនឃ្យូ ឈីតេ អ៊ីម៉ាសឹ', khMeaning: 'ដើម្បីទទួលបានសញ្ញាបត្រភាសាជប៉ុន ខ្ញុំកំពុងរៀនជារៀងរាល់ថ្ងៃ។', note: 'គោលបំណងច្បាស់លាស់របស់អ្នកនិយាយ' },
+      { id: 'g3_9', lvl: 'N3', pattern: '〜せいで (ដោយសារតែ... - លទ្ធផលមិនល្អ)', jp: '睡眠不足のせいで、仕事に集中できません。', romaji: 'Suimin busoku no sei de, shigoto ni shuuchuu dekimasen.', khSound: 'ស៊ុយមីន ប៊ុសូគុ ណូ សេ ដេ ឈីហ្គោតូ នី ស្យ៊ូឈូ ដេគីម៉ាសេន', khMeaning: 'ដោយសារតែគេងមិនគ្រប់ ទើបខ្ញុំមិនអាចផ្តោតអារម្មណ៍ធ្វើការបាន។', note: 'បន្ទោសមូលហេតុសម្រាប់លទ្ធផលអាក្រក់' },
+      { id: 'g3_10', lvl: 'N3', pattern: '〜ほど (...រហូតដល់ថ្នាក់...)', jp: '昨日は歩けないほど疲れました。', romaji: 'Kinou wa arukenai hodo tsukaremashita.', khSound: 'គីណូ វ៉ា អារឹគេណៃ ហូដូ ត្ស៊ឹការ៉េម៉ាឈីតា', khMeaning: 'ម្សិលមិញហត់រហូតដល់ថ្នាក់ដើរលែងរួច។', note: 'បង្ហាញកម្រិតខ្លាំងក្លា' },
+      { id: 'g3_11', lvl: 'N3', pattern: '〜ば〜ほど (កាន់តែ... កាន់តែ...)', jp: '日本語は勉強すればするほど面白くなります。', romaji: 'Nihongo wa benkyou sureba suru hodo omoshiroku narimasu.', khSound: 'នីហុងហ្គោ វ៉ា បេនឃ្យូ ស៊ុរ៉េបា ស៊ុរឹ ហូដូ អូម៉ូឈីរ៉ូគុ ណារីម៉ាសឹ', khMeaning: 'ភាសាជប៉ុន កាន់តែរៀន កាន់តែគួរឲ្យចាប់អារម្មណ៍។', note: 'កិរិយាសព្ទ ば + កិរិយាសព្ទវចនានុក្រម + ほど' },
+      { id: 'g3_12', lvl: 'N3', pattern: '〜について (អំពីប្រធានបទ...)', jp: '新しい勤務時間について説明します。', romaji: 'Atarashii kinmu jikan ni tsuite setsumei shimasu.', khSound: 'អាតារ៉ាឈី គីនមុ ជីកាន់ នី ត្ស៊ឹអ៊ីតេ សេត្ស៊ឹមេ ឈីម៉ាសឹ', khMeaning: 'ខ្ញុំនឹងពន្យល់អំពីម៉ោងធ្វើការថ្មី។', note: 'នាម + について' },
+      { id: 'g3_13', lvl: 'N3', pattern: '〜にとって (ចំពោះ / សម្រាប់ទស្សនៈ...)', jp: '外国人にとって、漢字の勉強は大変です。', romaji: 'Gaikokujin ni totte, kanji no benkyou wa taihen desu.', khSound: 'ហ្កៃកូគុជីន នី តុតតេ កាន់ជី ណូ បេនឃ្យូ វ៉ា តៃហេន ដេសឹ', khMeaning: 'ចំពោះជនបរទេស ការរៀនអក្សរ Kanji គឺជារឿងពិបាក។', note: 'បញ្ជាក់ពីទស្សនៈ ឬការវាយតម្លៃរបស់នរណាម្នាក់' },
+      { id: 'g3_14', lvl: 'N3', pattern: '〜として (ក្នុងនាមជា / ក្នុងឋានៈជា...)', jp: '来月からリーダーとしてチームをまとめます。', romaji: 'Raigetsu kara riidaa to shite chiimu wo matomemasu.', khSound: 'រ៉ៃហ្គេត្ស៊ឹ ការ៉ា រីដា តូ ឈីតេ ឈីមុ អូ ម៉ាតូមេម៉ាសឹ', khMeaning: 'ចាប់ពីខែក្រោយ ខ្ញុំនឹងដឹកនាំក្រុមក្នុងនាមជាប្រធានក្រុម។', note: 'បញ្ជាក់តួនាទី ឬឋានៈ' },
+      { id: 'g3_15', lvl: 'N3', pattern: '〜によると (យោងតាមប្រភព...)', jp: 'ニュースによると、今年の夏は特に暑いそうです。', romaji: 'Nyuusu ni yoru to, kotoshi no natsu wa toku ni atsui sou desu.', khSound: 'ន្យូស៊ុ នី យ៉ូរឹ តូ កូតូឈី ណូ ណាត្ស៊ឹ វ៉ា តូគុ នី អាត្ស៊ឹអ៊ី សូ ដេសឹ', khMeaning: 'យោងតាមព័ត៌មាន រដូវក្តៅឆ្នាំនេះក្តៅជាពិសេស។', note: 'ជាញឹកញាប់ភ្ជាប់ជាមួយ そうです នៅចុងប្រយោគ' },
+      { id: 'g3_16', lvl: 'N3', pattern: '〜によって (ដោយសារ / តាមរយៈ / អាស្រ័យលើ...)', jp: '国によって、文化や習慣が違います。', romaji: 'Kuni ni yotte, bunka ya shuukan ga chigaimasu.', khSound: 'គុនី នី យ៉ុតតេ ប៊ុនកា យ៉ា ស្យ៊ូកាន់ ហ្កា ឈីហ្កាអ៊ីម៉ាសឹ', khMeaning: 'អាស្រ័យទៅតាមប្រទេស វប្បធម៌ និងទំនៀមទម្លាប់ខុសគ្នា។', note: 'មានន័យច្រើន៖ អាស្រ័យលើ ដោយសារ ឬបង្កើតដោយ' },
+      { id: 'g3_17', lvl: 'N3', pattern: '〜だけでなく (មិនត្រឹមតែ...ប៉ុណ្ណោះទេ ថែមទាំង...)', jp: '彼は英語だけでなく、日本語も話せます。', romaji: 'Kare wa eigo dake de naku, nihongo mo hanasemasu.', khSound: 'ការ៉េ វ៉ា អេហ្គោ ដាកេ ដេ ណាគុ នីហុងហ្គោ ម៉ូ ហាណាសេម៉ាសឹ', khMeaning: 'គាត់មិនត្រឹមតែចេះភាសាអង់គ្លេសប៉ុណ្ណោះទេ ថែមទាំងនិយាយភាសាជប៉ុនបានទៀត។', note: 'បន្ថែមព័ត៌មានវិជ្ជមានឬអវិជ្ជមានបន្ថែម' },
+      { id: 'g3_18', lvl: 'N3', pattern: '〜代わりに (ជំនួសឲ្យ...)', jp: '今日は課長の代わりに私が会議に出席します。', romaji: 'Kyou wa kachou no kawari ni watashi ga kaigi ni shusseki shimasu.', khSound: 'ឃ្យូ វ៉ា កាឈូ ណូ កាវ៉ារី នី វ៉ាតាឈី ហ្កា កៃហ្គី នី ស្យ៊ុសសេគី ឈីម៉ាសឹ', khMeaning: 'ថ្ងៃនេះខ្ញុំនឹងចូលរួមប្រជុំជំនួសប្រធានផ្នែក។', note: 'នាម + の代わりに ឬ កិរិយាសព្ទ + 代わりに' },
+      { id: 'g3_19', lvl: 'N3', pattern: '〜に比べて (បើប្រៀបធៀបទៅនឹង...)', jp: '去年に比べて、今年は仕事が順調です。', romaji: 'Kyonen ni kurabete, kotoshi wa shigoto ga junchou desu.', khSound: 'ឃ្យូណេន នី គុរ៉ាបេតេ កូតូឈី វ៉ា ឈីហ្គោតូ ហ្កា ជុនឈូ ដេសឹ', khMeaning: 'បើប្រៀបធៀបទៅនឹងឆ្នាំមុន ឆ្នាំនេះការងារដំណើរការទៅដោយរលូន។', note: 'ប្រៀបធៀបភាពខុសគ្នារវាងពីរ' },
+      { id: 'g3_20', lvl: 'N3', pattern: '〜ほど〜ない (មិន...ដល់ថ្នាក់ដូច...ទេ)', jp: '東京の冬は北海道ほど寒くありません。', romaji: 'Toukyou no fuyu wa Hokkaidou hodo samuku arimasen.', khSound: 'តូក្យូ ណូ ហ៊្វុយុ វ៉ា ហុកកៃដូ ហូដូ សាមុគុ អារីម៉ាសេន', khMeaning: 'រដូវរងានៅតូក្យូ មិនត្រជាក់ដល់ថ្នាក់ដូចហុកកៃដូទេ។', note: 'ប្រៀបធៀបកម្រិតទាបជាង' },
+      { id: 'g3_21', lvl: 'N3', pattern: '〜たばかりだ / 〜てばかりいる (គិតតែពីធ្វើ...)', jp: '休み時間なのに、スマホを見てばかりいます。', romaji: 'Yasumi jikan nanoni, sumaho wo mite bakari imasu.', khSound: 'យ៉ាស៊ុមី ជីកាន់ ណាណូនី ស៊ុម៉ាហូ អូ មីតេ បាការី អ៊ីម៉ាសឹ', khMeaning: 'ទាំងដែលជាម៉ោងសម្រាក គាត់គិតតែពីមើលទូរស័ព្ទរហូត។', note: 'てばかりいる ប្រើរិះគន់ទម្លាប់ដដែលៗ' },
+      { id: 'g3_22', lvl: 'N3', pattern: '〜がちだ (ងាយនឹង / ឧស្សាហ៍...)', jp: '冬は風邪をひきがちなので、気をつけてください。', romaji: 'Fuyu wa kaze wo hikigachi na node, ki wo tsukete kudasai.', khSound: 'ហ៊្វុយុ វ៉ា កាហ្សេ អូ ហ៊ីគីហ្កាឈី ណា ណូដេ គី អូ ត្ស៊ឹគិតេ គុដាសៃ', khMeaning: 'រដូវរងាងាយនឹងផ្តាសាយណាស់ ដូច្នេះសូមប្រុងប្រយ័ត្ន។', note: 'និន្នាការអវិជ្ជមានដែលកើតឡើងញឹកញាប់' },
+      { id: 'g3_23', lvl: 'N3', pattern: '〜ぎみ (ហាក់បីដូចជា...បន្តិច)', jp: '最近、残業が多くて疲れ気味です。', romaji: 'Saikin, zangyou ga ookute tsukaregimi desu.', khSound: 'សៃគីន ហ្សាន់ហ្គ្យូ ហ្កា អូគុតេ ត្ស៊ឹការ៉េហ្គីមី ដេសឹ', khMeaning: 'ថ្មីៗនេះថែមម៉ោងច្រើន ទើបមានអារម្មណ៍ថាហត់បន្តិចៗ។', note: 'មានអាការៈ ឬសភាពអ្វីមួយតិចតួច' },
+      { id: 'g3_24', lvl: 'N3', pattern: '〜っぱなし (ទុកចោល...មិនធ្វើអ្វីសោះ)', jp: '窓を開けっぱなしにしないでください。', romaji: 'Mado wo akeppanashi ni shinaide kudasai.', khSound: 'ម៉ាដូ អូ អាកេបប៉ាណាឈី នី ឈីណៃដេ គុដាសៃ', khMeaning: 'សូមកុំបើកបង្អួចទុកចោលដូច្នេះ។', note: 'កិរិយាសព្ទ ます លុប ます + っぱなし' },
+      { id: 'g3_25', lvl: 'N3', pattern: '〜ては〜 / 〜てばかり (ទម្រង់ជៀសមិនផុត)', jp: '練習をさぼっては、上手になりません。', romaji: 'Renshuu wo sabotte wa, jouzu ni narimasen.', khSound: 'រ៉េនស្យ៊ូ អូ សាបុតតេ វ៉ា ចូហ្ស៊ុ នី ណារីម៉ាសេន', khMeaning: 'បើខ្ជិលមិនហ្វឹកហាត់ទេ មិនអាចពូកែបានឡើយ។', note: 'ទម្រង់ て + は បញ្ជាក់លក្ខខណ្ឌមិនល្អ' },
+      { id: 'g3_26', lvl: 'N3', pattern: '〜わけだ (តាមពិតគឺអញ្ចឹងតើ! / មានន័យថា...)', jp: '毎日十時間勉強しているなら、合格するわけだ。', romaji: 'Mainichi juujikan benkyou shite iru nara, goukaku suru wake da.', khSound: 'ម៉ៃនីឈី ជូជីកាន់ បេនឃ្យូ ឈីតេ អ៊ីរឹ ណារ៉ា ហ្គោកាគុ ស៊ុរឹ វ៉ាកេ ដា', khMeaning: 'បើគាត់រៀន ១០ ម៉ោងរាល់ថ្ងៃអញ្ចឹង សមតែប្រឡងជាប់មែន!', note: 'បញ្ជាក់លទ្ធផលសមហេតុផល' },
+      { id: 'g3_27', lvl: 'N3', pattern: '〜わけではない (មិនមែនមានន័យថា...ទាំងស្រុងទេ)', jp: '日本が嫌いなわけではありません。ただ家族に会いたいだけです。', romaji: 'Nihon ga kirai na wake dewa arimasen. Tada kazoku ni aitai dake desu.', khSound: 'នីហុង ហ្កា គីរ៉ៃ ណា វ៉ាកេ ដេវ៉ា អារីម៉ាសេន។ តាដា កាហ្ស៊ូគុ នី អៃតៃ ដាកេ ដេសឹ', khMeaning: 'មិនមែនខ្ញុំស្អប់ប្រទេសជប៉ុនទេ។ គ្រាន់តែនឹកចង់ជួបគ្រួសារប៉ុណ្ណោះ។', note: 'បដិសេធការយល់ច្រឡំ' },
+      { id: 'g3_28', lvl: 'N3', pattern: '〜はずがない (គ្មានផ្លូវដែល...ទេ)', jp: '真面目な彼が嘘をつくはずがありません。', romaji: 'Majime na kare ga uso wo tsuku hazu ga arimasen.', khSound: 'ម៉ាជីមេ ណា ការ៉េ ហ្កា អ៊ុសូ អូ ត្ស៊ឹគុ ហាហ្ស៊ុ ហ្កា អារីម៉ាសេន', khMeaning: 'មនុស្សស្មោះត្រង់ដូចគាត់ គ្មានផ្លូវកុហកទេ។', note: 'បដិសេធដាច់ខាតដោយមានហេតុផល' },
+      { id: 'g3_29', lvl: 'N3', pattern: '〜ことになっている (ត្រូវបានកំណត់ច្បាប់ថា...)', jp: '工場ではヘルメットをかぶることになっています。', romaji: 'Koujou dewa herumetto wo kaburu koto ni natte imasu.', khSound: 'កូចូ ដេវ៉ា ហេរឹមេតតូ អូ កាប៊ុរឹ កូតូ នី ណាត់តេ អ៊ីម៉ាសឹ', khMeaning: 'នៅក្នុងរោងចក្រ មានច្បាប់កំណត់ថាត្រូវពាក់មួកសុវត្ថិភាព។', note: 'បទប្បញ្ញត្តិ ឬកាលវិភាគដែលបានកំណត់រួច' },
+      { id: 'g3_30', lvl: 'N3', pattern: '〜ことにしている (បង្កើតទម្លាប់ផ្ទាល់ខ្លួនថា...)', jp: '毎朝六時に起きることにしています。', romaji: 'Maiasa rokuji ni okiru koto ni shite imasu.', khSound: 'ម៉ៃអាសា រ៉ូគុជិ នី អូគីរឹ កូតូ នី ឈីតេ អ៊ីម៉ាសឹ', khMeaning: 'ខ្ញុំកំណត់ទម្លាប់ខ្លួនឯងថាក្រោកម៉ោង ៦ រាល់ព្រឹក។', note: 'ច្បាប់ ឬទម្លាប់ដែលខ្លួនឯងសម្រេចចិត្តអនុវត្ត' },
+      { id: 'g3_31', lvl: 'N3', pattern: '〜ようにする / 〜ないわけにはいかない', jp: '時間どおりに提出するようにしてください。', romaji: 'Jikan doori ni teishutsu suru you ni shite kudasai.', khSound: 'ជីកាន់ ដូរី នី តេស្យ៊ុត្ស៊ឹ ស៊ុរឹ យ៉ូ នី ឈីតេ គុដាសៃ', khMeaning: 'សូមព្យាយាមដាក់ឯកសារឲ្យទាន់ពេលវេលា។', note: 'ស្នើសុំឲ្យយកចិត្តទុកដាក់អនុវត្ត' },
+      { id: 'g3_32', lvl: 'N3', pattern: '〜ばかりか (...មិនត្រឹមតែ... ថែមទាំង...)', jp: '彼は漢字ばかりか、日本の敬語もよく知っている。', romaji: 'Kare wa kanji bakari ka, nihon no keigo mo yoku shitte iru.', khSound: 'ការ៉េ វ៉ា កាន់ជី បាការី កា នីហុង ណូ កេហ្គោ ម៉ូ យ៉ូគុ ឈីតតេ អ៊ីរឹ', khMeaning: 'គាត់មិនត្រឹមតែចេះអក្សរ Kanji ទេ ថែមទាំងដឹងភាសាគួរសម Keigo ច្បាស់ទៀត។', note: 'ទម្រង់ផ្លូវការជាង だけでなく' },
+      { id: 'g3_33', lvl: 'N3', pattern: '〜たとえ〜ても (ទោះបីជា...ក៏ដោយ)', jp: 'たとえ失敗しても、あきらめないでください。', romaji: 'Tatoe shippai shitemo, akiramenaide kudasai.', khSound: 'តាតូអេ ឈីបប៉ៃ ឈីតេម៉ូ អាគីរ៉ាមេណៃដេ គុដាសៃ', khMeaning: 'ទោះបីជាបរាជ័យក៏ដោយ សូមកុំបោះបង់។', note: 'បង្កើនការសង្កត់ធ្ងន់លើលក្ខខណ្ឌ' },
+      { id: 'g3_34', lvl: 'N3', pattern: '〜さえ〜ば (ឲ្យតែ...បាន គឺ...)', jp: '健康でさえあれば、何でもできます。', romaji: 'Kenkou de sae areba, nandemo dekimasu.', khSound: 'កេនកូ ដេ សាអេ អារ៉េបា ណាន់ដេម៉ូ ដេគីម៉ាសឹ', khMeaning: 'ឲ្យតែមានសុខភាពល្អ អ្វីក៏អាចធ្វើបានដែរ។', note: 'លក្ខខណ្ឌអប្បបរមាដែលចាំបាច់' },
+      { id: 'g3_35', lvl: 'N3', pattern: '〜てたまらない (ទ្រាំលែងបាន / ...ខ្លាំងណាស់)', jp: '家族に会いたくてたまりません。', romaji: 'Kazoku ni aitakute tamarimasen.', khSound: 'កាហ្ស៊ូគុ នី អៃតាគុតេ តាមាន់រីម៉ាសេន', khMeaning: 'ខ្ញុំនឹកចង់ជួបគ្រួសារខ្លាំងរហូតទ្រាំលែងបាន។', note: 'បង្ហាញអារម្មណ៍ខ្លាំងលើសលប់' },
+      { id: 'g3_36', lvl: 'N3', pattern: '〜切る (ធ្វើ...រហូតដល់អស់ / ចប់សព្វគ្រប់)', jp: '長い小説を一日で読み切りました。', romaji: 'Nagai shousetsu wo ichinichi de yomikirimashita.', khSound: 'ណាហ្កៃ ស្យូសេត្ស៊ឹ អូ អ៊ីឈិនិឈិ ដេ យ៉ូមីគីរីម៉ាឈីតា', khMeaning: 'ខ្ញុំបានអានប្រលោមលោកវែងនោះចប់អស់ក្នុងរយៈពេល ១ ថ្ងៃ។', note: 'កិរិយាសព្ទ ます លុប ます + きる' },
+      { id: 'g3_37', lvl: 'N3', pattern: '〜抜く (តស៊ូធ្វើ...រហូតដល់ទីបញ្ចប់)', jp: '最後まで諦めずにやり抜きます。', romaji: 'Saigo made akiramezu ni yarinukimasu.', khSound: 'សៃហ្គោ ម៉ាដេ អាគីរ៉ាមេហ្ស៊ុ នី យ៉ារីនុគីម៉ាសឹ', khMeaning: 'ខ្ញុំនឹងតស៊ូធ្វើឲ្យចប់ចុងចប់ដើមដោយមិនបោះបង់។', note: 'បង្ហាញការតស៊ូឆ្លងកាត់ការលំបាក' },
+      { id: 'g3_38', lvl: 'N3', pattern: '〜かけ (កំពុងធ្វើ...ពាក់កណ្តាលទី)', jp: '読みかけの本が机の上に置いてあります。', romaji: 'Yomikake no hon ga tsukue no ue ni oite arimasu.', khSound: 'យ៉ូមីកាកេ ណូ ហូន ហ្កា ត្ស៊ឹគុអេ ណូ អ៊ុអេ នី អូអ៊ីតេ អារីម៉ាសឹ', khMeaning: 'សៀវភៅដែលអានពាក់កណ្តាលទី ត្រូវបានដាក់នៅលើតុ។', note: 'សកម្មភាពដែលមិនទាន់ចប់' },
+      { id: 'g3_39', lvl: 'N3', pattern: '〜とおりに (ទៅតាមអ្វីដែល...)', jp: '先輩が教えてくれたとおりにやってみました。', romaji: 'Senpai ga oshiete kureta toori ni yatte mimashita.', khSound: 'សេនប៉ៃ ហ្កា អូឈីអេតេ គុរ៉េតា តូរី នី យ៉ាត់តេ មីម៉ាឈីតា', khMeaning: 'ខ្ញុំបានសាកធ្វើទៅតាមអ្វីដែលសិស្សច្បងបានបង្រៀន។', note: 'ធ្វើតាមគំរូ ឬការណែនាំ' },
+      { id: 'g3_40', lvl: 'N3', pattern: '〜たびに (រាល់លើកដែល...)', jp: 'この写真をみるたびに、故郷を思い出します。', romaji: 'Kono shashin wo miru tabi ni, kokyou wo omoidashimasu.', khSound: 'កូណូ ស្យាស៊ីន អូ មីរឹ តាប៊ី នី កូឃ្យូ អូ អូម៉ូអ៊ីដាឈីម៉ាសឹ', khMeaning: 'រាល់លើកដែលមើលរូបថតនេះ ខ្ញុំនឹកឃើញស្រុកកំណើត។', note: 'រាល់ដងដែលរឿងមួយកើត រឿងមួយទៀតតែងកើតតាម' },
+      { id: 'g2_6', lvl: 'N2', pattern: '〜にあたって (ក្នុងឱកាស / មុនពេលចាប់ផ្តើម...)', jp: '新しいプロジェクトを始めるにあたって、会議を行います。', romaji: 'Atarashii purojekuto wo hajimeru ni atatte, kaigi wo okonaimasu.', khSound: 'អាតារ៉ាឈី ប៊ុរ៉ូជេគុតូ អូ ហាជីមេរឹ នី អាតាត់តេ កៃហ្គី អូ អូកូណៃម៉ាសឹ', khMeaning: 'មុនពេលចាប់ផ្តើមគម្រោងថ្មី យើងនឹងបើកកិច្ចប្រជុំ។', note: 'ប្រើក្នុងឱកាសសំខាន់ ឬការចាប់ផ្តើមផ្លូវការ' },
+      { id: 'g2_7', lvl: 'N2', pattern: '〜に伴って (ស្របពេលជាមួយនឹង... / ដោយសារការកើន...)', jp: '経済の発展に伴って、生活も便利になりました。', romaji: 'Keizai no hatten ni tomonatte, seikatsu mo benri ni narimashita.', khSound: 'កេហ្សៃ ណូ ហាត់តេន នី តូម៉ូណាត់តេ សេកាត្ស៊ឹ ម៉ូ បេនរី នី ណារីម៉ាឈីតា', khMeaning: 'ស្របពេលជាមួយនឹងការអភិវឌ្ឍសេដ្ឋកិច្ច ជីវភាពក៏កាន់តែងាយស្រួលដែរ។', note: 'ការផ្លាស់ប្តូរពីរកើតឡើងស្របគ្នា' },
+      { id: 'g2_8', lvl: 'N2', pattern: '〜に沿って (អនុវត្តតាម / តាមបណ្តោយ...)', jp: '会社の規則に沿って行動してください。', romaji: 'Kaisha no kisoku ni sotte koudou shite kudasai.', khSound: 'កៃស្យា ណូ គីសូគុ នី សុតតេ កូដូ ឈីតេ គុដាសៃ', khMeaning: 'សូមអនុវត្តសកម្មភាពទៅតាមបទបញ្ជារបស់ក្រុមហ៊ុន។', note: 'គោរពតាមផែនការ គោលការណ៍ ឬតាមដងផ្លូវ' },
+      { id: 'g2_9', lvl: 'N2', pattern: '〜に応えて (ដើម្បីឆ្លើយតបទៅនឹង...)', jp: 'お客様の要望に応えて、新しいサービスを始めました。', romaji: 'Okyakusama no youbou ni kotaete, atarashii saabisu wo hajimemashita.', khSound: 'អូឃ្យាគុសាម៉ា ណូ យ៉ូបូ នី កូតាអេតេ អាតារ៉ាឈី សាប៊ីស៊ុ អូ ហាជីមេម៉ាឈីតា', khMeaning: 'ដើម្បីឆ្លើយតបនឹងសំណូមពរអតិថិជន យើងបានចាប់ផ្តើមសេវាកម្មថ្មី។', note: 'ឆ្លើយតបចំពោះការរំពឹងទុក ឬសំណើ' },
+      { id: 'g2_10', lvl: 'N2', pattern: '〜をもとに (ផ្អែកទៅលើមូលដ្ឋាននៃ...)', jp: '実体験をもとにこの本を書きました。', romaji: 'Jittaiken wo moto ni kono hon wo kakimashita.', khSound: 'ជិតតៃកេន អូ ម៉ូតូ នី កូណូ ហូន អូ កាគីម៉ាឈីតា', khMeaning: 'ខ្ញុំបានសរសេរសៀវភៅនេះដោយផ្អែកលើបទពិសោធន៍ផ្ទាល់។', note: 'យកទិន្នន័យ ឬបទពិសោធន៍ជាគោល' },
+      { id: 'g2_11', lvl: 'N2', pattern: '〜を踏まえて (ដោយគិតគូរផ្អែកលើ...)', jp: '前回の反省を踏まえて、計画を見直しました。', romaji: 'Zenkai no hansei wo fumaete, keikaku wo minaoshimashita.', khSound: 'ហ្សេនកៃ ណូ ហាន់សេ អូ ហ៊្វុម៉ាអេតេ កេកាគុ អូ មីណាអូឈីម៉ាឈីតា', khMeaning: 'ដោយផ្អែកលើការដកពិសោធន៍លើកមុន យើងបានពិនិត្យផែនការឡើងវិញ។', note: 'ភាសាប្រជុំ និងរបាយការណ៍ការងារ' },
+      { id: 'g2_12', lvl: 'N2', pattern: '〜次第 (ភ្លាមៗបន្ទាប់ពី...)', jp: '準備ができ次第、作業を始めます。', romaji: 'Junbi ga deki shidai, sagyou wo hajimemasu.', khSound: 'ជុនប៊ី ហ្កា ដេគី ឈីដៃ សាហ្គ្យូ អូ ហាជីមេម៉ាសឹ', khMeaning: 'ភ្លាមៗបន្ទាប់ពីរៀបចំរួច យើងនឹងចាប់ផ្តើមប្រតិបត្តិការការងារ។', note: 'កិរិយាសព្ទ ます លុប ます + 次第' },
+      { id: 'g2_13', lvl: 'N2', pattern: '〜うちに / 〜たとたんに (គ្រាន់តែ...ភ្លាម ស្រាប់តែ...)', jp: 'ドアを開けたとたんに、強い風が吹いてきました。', romaji: 'Doa wo aketa totan ni, tsuyoi kaze ga fuite kimashita.', khSound: 'ដូអា អូ អាកេតា តូតាន់ នី ត្ស៊ឹយ៉ូអ៊ី កាហ្សេ ហ្កា ហ៊្វុអ៊ីតេ គីម៉ាឈីតា', khMeaning: 'គ្រាន់តែបើកទ្វារភ្លាម ស្រាប់តែខ្យល់ខ្លាំងបក់ចូលមក។', note: 'ព្រឹត្តិការណ៍ភ្លាមៗដែលមិននឹកស្មានដល់' },
+      { id: 'g2_14', lvl: 'N2', pattern: '〜わけがない (គ្មានហេតុផលអ្វីដែល...ទេ)', jp: '説明書を読まずに使えるわけがありません。', romaji: 'Setsumeisho wo yomazu ni tsukaeru wake ga arimasen.', khSound: 'សេត្ស៊ឹមេស្យូ អូ យ៉ូម៉ាហ្ស៊ុ នី ត្ស៊ឹគាអេរឹ វ៉ាកេ ហ្កា អារីម៉ាសេន', khMeaning: 'បើមិនអានការណែនាំផង គ្មានផ្លូវចេះប្រើឡើយ។', note: 'បដិសេធខ្លាំងជាង はずがない' },
+      { id: 'g2_15', lvl: 'N2', pattern: '〜てしかたがない (...ខ្លាំងទ្រាំមិនបាន)', jp: '国に残した両親のことが心配でしかたがない。', romaji: 'Kuni ni nokoshita ryoushin no koto ga shinpai de shikata ga nai.', khSound: 'គុនី នី ណូកូឈីតា រ្យូស៊ីន ណូ កូតូ ហ្កា ស៊ីនប៉ៃ ដេ ឈីកាតា ហ្កា ណៃ', khMeaning: 'ខ្ញុំបារម្ភពីឪពុកម្តាយនៅឯស្រុកខ្លាំងណាស់ទ្រាំលែងបាន។', note: 'អារម្មណ៍ផុសឡើងដោយឯកឯង' },
+      { id: 'g2_16', lvl: 'N2', pattern: '〜わけではない / 〜どころではない (មិនមែនពេលសម្រាប់...ទេ)', jp: '今は忙しくて、休んでいるどころではありません。', romaji: 'Ima wa isogashikute, yasunde iru dokoro dewa arimasen.', khSound: 'អ៊ីម៉ា វ៉ា អ៊ីសូហ្កាឈីគុតេ យ៉ាស៊ុនដេ អ៊ីរឹ ដូកូរ៉ូ ដេវ៉ា អារីម៉ាសេន', khMeaning: 'ឥឡូវរវល់ណាស់ មិនមែនជាពេលសម្រាប់ឈប់សម្រាកទេ។', note: 'ស្ថានភាពធ្ងន់ធ្ងរ ឬរវល់ខ្លាំងពេក' },
+      { id: 'g2_17', lvl: 'N2', pattern: '〜一方だ (កាន់តែ...ទៅៗជាលំដាប់)', jp: '物価は上がる一方で、生活が大変です。', romaji: 'Bukka wa agaru ippou de, seikatsu ga taihen desu.', khSound: 'ប៊ុគកា វ៉ា អាហ្ការឹ អ៊ីបប៉ូ ដេ សេកាត្ស៊ឹ ហ្កា តៃហេន ដេសឹ', khMeaning: 'តម្លៃទំនិញកាន់តែឡើងថ្លៃទៅៗ ធ្វើឲ្យជីវភាពលំបាក។', note: 'និន្នាការប្រែប្រួលទៅទិសតែមួយ' },
+      { id: 'g2_18', lvl: 'N2', pattern: '〜に違いない (ប្រាកដជា...មិនខាន)', jp: 'あの人は日本に長く住んでいるに違いない。', romaji: 'Ano hito wa Nihon ni nagaku sunde iru ni chigainai.', khSound: 'អាណូ ហ៊ីតូ វ៉ា នីហុង នី ណាហ្កាគុ ស៊ុនដេ អ៊ីរឹ នី ឈីហ្កៃណៃ', khMeaning: 'មនុស្សម្នាក់នោះប្រាកដជារស់នៅជប៉ុនយូរឆ្នាំហើយមិនខាន។', note: 'ការជឿជាក់ខ្ពស់របស់អ្នកនិយាយ' },
+      { id: 'g2_19', lvl: 'N2', pattern: '〜おそれがある (មានហានិភ័យអាចនឹង...)', jp: '安全装置を外すと、怪我をするおそれがあります。', romaji: 'Anzen souchi wo hazusu to, kega wo suru osore ga arimasu.', khSound: 'អាន់ហ្សេន សូឈី អូ ហាហ្ស៊ុស៊ុ តូ កេហ្កា អូ ស៊ុរឹ អូសូរ៉េ ហ្កា អារីម៉ាសឹ', khMeaning: 'បើដោះឧបករណ៍សុវត្ថិភាពចេញ អាចមានហានិភ័យបង្កគ្រោះថ្នាក់។', note: 'ប្រើក្នុងការព្រមានផ្លូវការ' },
+      { id: 'g2_20', lvl: 'N2', pattern: '〜以上 (ដរាបណា / បើសិនជា...ហើយនោះ)', jp: '契約にサインした以上、約束を守らなければなりません。', romaji: 'Keiyaku ni sain shita ijou, yakusoku wo mamoranakereba narimasen.', khSound: 'កេយ៉ាគុ នី សាអ៊ីន ឈីតា អ៊ីជូ យ៉ាគុសូគុ អូ ម៉ាម៉ូរ៉ាណាកេរ៉េបា ណារីម៉ាសេន', khMeaning: 'បើបានចុះហត្ថលេខាលើកិច្ចសន្យាហើយ ត្រូវតែគោរពតាមការសន្យា។', note: 'បង្ហាញទំនួលខុសត្រូវលើអ្វីដែលបានសម្រេច' },
+      { id: 'g2_21', lvl: 'N2', pattern: '〜ものの (ថ្វីត្បិតតែ... ក៏ដោយ)', jp: '試験に申し込んだものの、まだ勉強が進んでいない。', romaji: 'Shiken ni moushikonda monono, mada benkyou ga susunde inai.', khSound: 'ឈីកេន នី ម៉ូឈីកូនដា ម៉ូណូណូ ម៉ាដា បេនឃ្យូ ហ្កា ស៊ុស៊ុនដេ អ៊ីណៃ', khMeaning: 'ថ្វីត្បិតតែបានចុះឈ្មោះប្រឡងរួចហើយ តែការរៀនសូត្រមិនទាន់ទៅមុខទេ។', note: 'ទម្រង់ផ្លូវការរបស់ けれども' },
+      { id: 'g2_22', lvl: 'N2', pattern: '〜からには (ក្នុងនាមដែលបាន...ហើយ)', jp: '日本へ来たからには、必ず目標を達成したい。', romaji: 'Nihon e kita kara niwa, kanarazu mokuhyou wo tassei shitai.', khSound: 'នីហុង អេ គីតា ការ៉ា នីវ៉ា កាណារ៉ាហ្ស៊ុ ម៉ូគុហ្យូ អូ តាសសេ ឈីតៃ', khMeaning: 'ក្នុងនាមដែលបានមកដល់ជប៉ុនហើយ ត្រូវតែសម្រេចគោលដៅឲ្យខាងតែបាន។', note: 'បង្ហាញការប្តេជ្ញាចិត្តខ្ពស់' },
+      { id: 'g2_23', lvl: 'N2', pattern: '〜に限る (...គឺល្អបំផុត / គ្មានអ្វីប្រសើរជាង...)', jp: '疲れた時は、早く寝るに限ります。', romaji: 'Tsukareta toki wa, hayaku neru ni kagirimasu.', khSound: 'ត្ស៊ឹការ៉េតា តូគី វ៉ា ហាយ៉ាគុ ណេរឹ នី កាហ្គីរីម៉ាសឹ', khMeaning: 'ពេលហត់នឿយ គ្មានអ្វីល្អជាងការចូលគេងឲ្យលឿនទេ។', note: 'ណែនាំវិធីសាស្ត្រល្អបំផុត' },
+      { id: 'g2_24', lvl: 'N2', pattern: '〜をめぐって (ជុំវិញបញ្ហា / ប្រធានបទ...)', jp: '新しい規則をめぐって、活発な議論が行われた。', romaji: 'Atarashii kisoku wo megutte, kappatsu na giron ga okonawareta.', khSound: 'អាតារ៉ាឈី គីសូគុ អូ មេហ្គុតតេ កាបប៉ាត្ស៊ឹ ណា ហ្គីរ៉ូន ហ្កា អូកូណាវ៉ារ៉េតា', khMeaning: 'មានការពិភាក្សាយ៉ាងផុលផុសជុំវិញបទបញ្ជាថ្មី។', note: 'ការជជែក ឬទំនាស់លើបញ្ហារួមមួយ' },
+      { id: 'g2_25', lvl: 'N2', pattern: '〜にわたって (លាតសន្ធឹង / អស់រយៈពេល...)', jp: '一週間にわたって研修が行われます。', romaji: 'Isshuukan ni watatte kenshuu ga okonawaremasu.', khSound: 'អ៊ីសស្យ៊ូកាន់ នី វ៉ាតាត់តេ កេនស្យ៊ូ ហ្កា អូកូណាវ៉ារ៉េម៉ាសឹ', khMeaning: 'វគ្គបណ្តុះបណ្តាលនឹងប្រព្រឹត្តទៅអស់រយៈពេល ១ សប្តាហ៍ពេញ។', note: 'បញ្ជាក់វិសាលភាពពេលវេលា ឬទីកន្លែងទូលំទូលាយ' },
+      { id: 'g1_6', lvl: 'N1', pattern: '〜を問わず (ដោយមិនប្រកាន់... - N1 ផ្លូវការ)', jp: '昼夜を問わず、安全管理を徹底しております。', romaji: 'Chuuya wo towazu, anzen kanri wo tettei shite orimasu.', khSound: 'ឈូយ៉ា អូ តូវ៉ាហ្ស៊ុ អាន់ហ្សេន កាន់រី អូ តេតតេ ឈីតេ អូរីម៉ាសឹ', khMeaning: 'យើងអនុវត្តការគ្រប់គ្រងសុវត្ថិភាពយ៉ាងម៉ឺងម៉ាត់ទាំងយប់ទាំងថ្ងៃ។', note: 'មិនគិតពីលក្ខខណ្ឌ ឬពេលវេលា' },
+      { id: 'g1_7', lvl: 'N1', pattern: '〜べく (ក្នុងគោលបំណងដើម្បី...)', jp: '目標を達成すべく、全力を尽くします。', romaji: 'Mokuhyou wo tassei subeku, zenryoku wo tsukushimasu.', khSound: 'ម៉ូគុហ្យូ អូ តាសសេ ស៊ុបេគុ ហ្សេនរ្យូគុ អូ ត្ស៊ឹគុឈីម៉ាសឹ', khMeaning: 'ខ្ញុំនឹងខិតខំអស់ពីសមត្ថភាពដើម្បីសម្រេចគោលដៅ។', note: 'ភាសាផ្លូវការកម្រិតខ្ពស់ជំនួស ために' },
+      { id: 'g1_8', lvl: 'N1', pattern: '〜に至っては (បើនិយាយដល់កម្រិត...វិញ)', jp: '説明不足に至っては、弁解の余地もありません。', romaji: 'Setsumei busoku ni itatte wa, benkai no yochi mo arimasen.', khSound: 'សេត្ស៊ឹមេ ប៊ុសូគុ នី អ៊ីតាត់តេ វ៉ា បេនកៃ ណូ យ៉ូឈី ម៉ូ អារីម៉ាសេន', khMeaning: 'បើនិយាយដល់ចំណុចខ្វះការពន្យល់នោះ គ្មានលេសអ្វីនឹងដោះសាឡើយ។', note: 'លើកយកករណីធ្ងន់ធ្ងរបំផុតមកនិយាយ' },
+      { id: 'g1_9', lvl: 'N1', pattern: '〜ならではの (លក្ខណៈពិសេសដែលមានតែនៅ...)', jp: '日本ならではの細やかなおもてなしに感動しました。', romaji: 'Nihon nara dewa no komayaka na omotenashi ni kandou shimashita.', khSound: 'នីហុង ណារ៉ា ដេវ៉ា ណូ កូម៉ាយ៉ាកា ណា អូម៉ូតេណាឈី នី កាន់ដូ ឈីម៉ាឈីតា', khMeaning: 'ខ្ញុំរំភើបចិត្តចំពោះការទទួលបដិសណ្ឋារកិច្ចដ៏ល្អិតល្អន់ដែលមានតែនៅជប៉ុនប៉ុណ្ណោះ។', note: 'បង្ហាញតម្លៃពិសេសផ្តាច់មុខ' },
+      { id: 'g1_10', lvl: 'N1', pattern: '〜ともなると / 〜ともなれば (នៅពេលឈានដល់កម្រិត...)', jp: '責任者ともなると、冷静な判断力が求められます。', romaji: 'Sekininsha to mo naru to, reisei na handanryoku ga motomeraremasu.', khSound: 'សេគីនីនស្យា តូ ម៉ូ ណារឹ តូ រ៉េសេ ណា ហាន់ដាន់រ្យូគុ ហ្កា ម៉ូតូមេរ៉ារ៉េម៉ាសឹ', khMeaning: 'ពេលក្លាយជាអ្នកទទួលខុសត្រូវ តម្រូវឲ្យមានការវិនិច្ឆ័យប្រកបដោយភាពស្ងប់ស្ងាត់។', note: 'សង្កត់ធ្ងន់លើទម្ងន់នៃឋានៈ ឬស្ថានភាព' },
+      { id: 'g1_11', lvl: 'N1', pattern: '〜に即して (ស្របទៅតាមការពិត/ច្បាប់...)', jp: '法令に即して適切な手続きを行います。', romaji: 'Hourei ni sokushite tekisetsu na tetsuzuki wo okonaimasu.', khSound: 'ហូរ៉េ នី សូគុឈីតេ តេគីសេត្ស៊ឹ ណា តេត្ស៊ឹហ្ស៊ុគី អូ អូកូណៃម៉ាសឹ', khMeaning: 'យើងអនុវត្តនីតិវិធីឲ្យបានត្រឹមត្រូវស្របតាមច្បាប់។', note: 'ភាសារដ្ឋបាល និងច្បាប់' },
+      { id: 'g1_12', lvl: 'N1', pattern: '〜を禁じ得ない (មិនអាចទប់អារម្មណ៍...បានឡើយ)', jp: '被害に遭われた方々に同情を禁じ得ません。', romaji: 'Higai ni awareta katagata ni doujou wo kinjiemasen.', khSound: 'ហ៊ីហ្កៃ នី អាវ៉ារ៉េតា កាតាហ្កាតា នី ដូជូ អូ គីនជីអេម៉ាសេន', khMeaning: 'ខ្ញុំសម្តែងការសោកស្តាយ និងអាណិតអាសូរជាពន់ពេកចំពោះជនរងគ្រោះ។', note: 'អារម្មណ៍កើតឡើងដោយមិនអាចទប់ស្កាត់បាន' },
+      { id: 'g1_13', lvl: 'N1', pattern: '〜にほかならない (គ្មានអ្វីក្រៅពី...នោះទេ)', jp: '今日の成功は、皆さんの努力の賜物にほかなりません。', romaji: 'Kyou no seikou wa, minasan no doryoku no tamamono ni hoka narimasen.', khSound: 'ឃ្យូ ណូ សេកូ វ៉ា មីណាសាន់ ណូ ដូរ្យូគុ ណូ តាម៉ាម៉ូណូ នី ហូកា ណារីម៉ាសេន', khMeaning: 'ភាពជោគជ័យថ្ងៃនេះ គឺគ្មានអ្វីក្រៅពីផ្លែផ្កានៃការខិតខំរបស់អ្នកទាំងអស់គ្នានោះទេ។', note: 'បញ្ជាក់មូលហេតុពិតប្រាកដតែមួយគត់' },
+      { id: 'g1_14', lvl: 'N1', pattern: '〜ないまでも (ទោះមិនដល់កម្រិត... ក៏ដោយ)', jp: '完璧とは言えないまでも、十分通用するレベルです。', romaji: 'Kanpeki towa ienai made mo, juubun tsuuyou suru reberu desu.', khSound: 'កាន់ប៉េគី តូវ៉ា អ៊ីអេណៃ ម៉ាដេ ម៉ូ ជូប៊ុន ត្ស៊ឹយ៉ូ ស៊ុរឹ រ៉េបេរឹ ដេសឹ', khMeaning: 'ទោះមិនទាន់ល្អឥតខ្ចោះក៏ដោយ ក៏ជាកម្រិតដែលអាចប្រើការបានល្អណាស់ហើយ។', note: 'ទទួលស្គាល់កម្រិតជាក់ស្តែង' },
+      { id: 'g1_15', lvl: 'N1', pattern: '〜を踏まえつつ (ខណៈដែលផ្អែកលើ...)', jp: '現場の意見を踏まえつつ、改善策を検討します。', romaji: 'Genba no iken wo fumaetsutsu, kaizensaku wo kentou shimasu.', khSound: 'ហ្គេនបា ណូ អ៊ីកេន អូ ហ៊្វុម៉ាអេត្ស៊ឹត្ស៊ឹ កៃហ្សេនសាគុ អូ កេនតូ ឈីម៉ាសឹ', khMeaning: 'ខណៈដែលពិចារណាលើមតិយោបល់នៅការដ្ឋាន យើងនឹងពិនិត្យវិធានការកែលម្អ។', note: 'ភាសាគ្រប់គ្រងគុណភាពកម្រិតខ្ពស់' },
+      { id: 'g1_16', lvl: 'N1', pattern: '〜極まる / 〜極まりない (បំផុត / ហួសហេតុបំផុត)', jp: '無断での操作は危険極まりない行為です。', romaji: 'Mudan de no sousa wa kiken kiwamarinai koui desu.', khSound: 'មុដាន់ ដេ ណូ សូសា វ៉ា គីកេន គីវ៉ាម៉ារីណៃ កូអ៊ី ដេសឹ', khMeaning: 'ការបញ្ជាម៉ាស៊ីនដោយគ្មានការអនុញ្ញាតគឺជាទង្វើគ្រោះថ្នាក់បំផុត។', note: 'សង្កត់ធ្ងន់កម្រិតអតិបរមា' },
+      { id: 'g1_17', lvl: 'N1', pattern: '〜に耐える / 〜に堪えない (អាចស៊ូទ្រាំ / ទ្រាំមិនបាន)', jp: '長期間の使用に耐える頑丈な製品です。', romaji: 'Choukikan no shiyou ni taeru ganjou na seihin desu.', khSound: 'ឈូគីកាន់ ណូ ឈីយ៉ូ នី តាអេរឹ ហ្កាន់ជូ ណា សេហ៊ីន ដេសឹ', khMeaning: 'នេះជាផលិតផលរឹងមាំដែលអាចធន់នឹងការប្រើប្រាស់រយៈពេលយូរ។', note: 'ភាសាបច្ចេកទេស និងពាណិជ្ជកម្ម' },
+      { id: 'g1_18', lvl: 'N1', pattern: '〜をものともせず (ដោយមិនខ្លាចរអាចំពោះ...)', jp: '悪天候をものともせず、作業予定を完了した。', romaji: 'Akutenkou wo mono tomo sezu, sagyou yotei wo kanryou shita.', khSound: 'អាគុតេនកូ អូ ម៉ូណូ តូម៉ូ សេហ្ស៊ុ សាហ្គ្យូ យ៉ូតេ អូ កាន់រ្យូ ឈីតា', khMeaning: 'ដោយមិនរាថយចំពោះអាកាសធាតុអាក្រក់ ពួកគេបានបញ្ចប់ផែនការងារតាមកំណត់។', note: 'បង្ហាញភាពក្លាហាន និងការតាំងចិត្ត' },
+      { id: 'g1_19', lvl: 'N1', pattern: '〜たりとも〜ない (សូម្បីតែ...តិចតួចក៏មិន...)', jp: '一秒たりとも無駄にはできません。', romaji: 'Ichibyou taritomo muda ni wa dekimasen.', khSound: 'អ៊ីឈិប្យូ តារីតូម៉ូ មុដា នី វ៉ា ដេគីម៉ាសេន', khMeaning: 'សូម្បីតែ ១ វិនាទីក៏មិនអាចខ្ជះខ្ជាយបានដែរ។', note: 'បរិមាណតិចបំផុត + たりとも + បដិសេធ' },
+      { id: 'g1_20', lvl: 'N1', pattern: '〜に先立って (មុនពេល...ផ្លូវការ)', jp: '契約の締結に先立って、重要事項を説明します。', romaji: 'Keiyaku no teiketsu ni sakidatte, juuyou jikou wo setsumei shimasu.', khSound: 'កេយ៉ាគុ ណូ តេកេត្ស៊ឹ នី សាគីដាត់តេ ជូយ៉ូ ជីកូ អូ សេត្ស៊ឹមេ ឈីម៉ាសឹ', khMeaning: 'មុនពេលចុះហត្ថលេខាលើកិច្ចសន្យា យើងនឹងពន្យល់ពីចំណុចសំខាន់ៗជាមុនសិន។', note: 'ភាសាផ្លូវការជាន់ខ្ពស់សម្រាប់នីតិវិធី' }
+    ];
+
+    // សៀវភៅកម្រិតដំបូងថ្នាក់ទី ១ (១២ មេរៀន • ១២០ ប្រយោគ)
+    const BOOK1_DATA = [
+      { id: 'bk1_1', unit: 1, unitTitle: 'មេរៀនទី ១៖ ការសួរស្តី និងថ្នាក់រៀន', lvl: 'N5', jp: 'おはようございます。せんせい。', romaji: 'Ohayou gozaimasu. Sensei.', khSound: 'អូហាយ៉ូ ហ្គោហ្សៃម៉ាសឹ។ សេនសេ', khMeaning: 'អរុណសួស្តី លោកគ្រូ/អ្នកគ្រូ។', note: 'សៀវភៅថ្នាក់ទី ១ • ពាក្យសួរស្តីពេលព្រឹកនៅសាលារៀន' },
+      { id: 'bk1_2', unit: 1, unitTitle: 'មេរៀនទី ១៖ ការសួរស្តី និងថ្នាក់រៀន', lvl: 'N5', jp: 'こんにちは。みなさん。', romaji: 'Konnichiwa. Minasan.', khSound: 'កូននីឈីវ៉ា។ មីណាសាន់', khMeaning: 'សួស្តី អ្នកទាំងអស់គ្នា។', note: 'ប្រើសួរស្តីមិត្តរួមថ្នាក់ពេលថ្ងៃ' },
+      { id: 'bk1_3', unit: 1, unitTitle: 'មេរៀនទី ១៖ ការសួរស្តី និងថ្នាក់រៀន', lvl: 'N5', jp: 'さようなら。また あした。', romaji: 'Sayounara. Mata ashita.', khSound: 'សាយ៉ូណារ៉ា។ ម៉ាតា អាឈីតា', khMeaning: 'លាហើយ។ ជួបគ្នាថ្ងៃស្អែក។', note: 'ពាក្យលាពេលចេញពីសាលារៀន' },
+      { id: 'bk1_4', unit: 1, unitTitle: 'មេរៀនទី ១៖ ការសួរស្តី និងថ្នាក់រៀន', lvl: 'N5', jp: 'ありがとうございます。', romaji: 'Arigatou gozaimasu.', khSound: 'អារីហ្កាតូ ហ្គោហ្សៃម៉ាសឹ', khMeaning: 'សូមអរគុណច្រើន។', note: 'ពាក្យអរគុណគួរសមជាមូលដ្ឋាន' },
+      { id: 'bk1_5', unit: 1, unitTitle: 'មេរៀនទី ១៖ ការសួរស្តី និងថ្នាក់រៀន', lvl: 'N5', jp: 'どういたしまして。', romaji: 'Douitashimashite.', khSound: 'ដូអ៊ីតាឈីម៉ាឈីតេ', khMeaning: 'មិនអីទេ / សូមអញ្ជើញ។', note: 'ពាក្យឆ្លើយតបពេលគេអរគុណ' },
+      { id: 'bk1_6', unit: 1, unitTitle: 'មេរៀនទី ១៖ ការសួរស្តី និងថ្នាក់រៀន', lvl: 'N5', jp: 'すみません。もう いちど おねがいします。', romaji: 'Sumimasen. Mou ichido onegaishimasu.', khSound: 'ស៊ុមីម៉ាសេន។ ម៉ូ អ៊ីឈិដូ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'សុំទោស សូមម្តងទៀតផង។', note: 'ប្រើពេលស្តាប់គ្រូមិនទាន់ច្បាស់' },
+      { id: 'bk1_7', unit: 1, unitTitle: 'មេរៀនទី ១៖ ការសួរស្តី និងថ្នាក់រៀន', lvl: 'N5', jp: 'はい、わかりました。', romaji: 'Hai, wakarimashita.', khSound: 'ហៃ វ៉ាការីម៉ាឈីតា', khMeaning: 'បាទ/ចាស ខ្ញុំយល់ហើយ។', note: 'ឆ្លើយតបពេលយល់មេរៀន' },
+      { id: 'bk1_8', unit: 1, unitTitle: 'មេរៀនទី ១៖ ការសួរស្តី និងថ្នាក់រៀន', lvl: 'N5', jp: 'いいえ、わかりません。', romaji: 'Iie, wakarimasen.', khSound: 'អ៊ីអ៊ិ វ៉ាការីម៉ាសេន', khMeaning: 'ទេ ខ្ញុំមិនទាន់យល់ទេ។', note: 'បដិសេធគួរសមពេលមិនយល់' },
+      { id: 'bk1_9', unit: 1, unitTitle: 'មេរៀនទី ១៖ ការសួរស្តី និងថ្នាក់រៀន', lvl: 'N5', jp: 'きょうかしょを あけて ください。', romaji: 'Kyoukasho wo akete kudasai.', khSound: 'ឃ្យូកាស្យូ អូ អាកេតេ គុដាសៃ', khMeaning: 'សូមបើកសៀវភៅពុម្ព។', note: 'ពាក្យបញ្ជាក្នុងថ្នាក់រៀន (きょうかしょ = សៀវភៅពុម្ព)' },
+      { id: 'bk1_10', unit: 1, unitTitle: 'មេរៀនទី ១៖ ការសួរស្តី និងថ្នាក់រៀន', lvl: 'N5', jp: 'なまえを かいて ください。', romaji: 'Namae wo kaite kudasai.', khSound: 'ណាម៉ាអេ អូ កៃតេ គុដាសៃ', khMeaning: 'សូមសរសេរឈ្មោះរបស់អ្នក។', note: 'かいて = សរសេរ' },
+      { id: 'bk1_11', unit: 2, unitTitle: 'មេរៀនទី ២៖ ណែនាំខ្លួន និងគ្រួសារ', lvl: 'N5', jp: 'はじめまして。わたしは りん です。', romaji: 'Hajimemashite. Watashi wa Rin desu.', khSound: 'ហាជីមេម៉ាឈីតេ។ វ៉ាតាឈី វ៉ា រីន ដេសឹ', khMeaning: 'រីករាយដែលបានស្គាល់។ ខ្ញុំឈ្មោះ រីន។', note: 'ទម្រង់ណែនាំខ្លួនដំបូងបំផុត (A は B です)' },
+      { id: 'bk1_12', unit: 2, unitTitle: 'មេរៀនទី ២៖ ណែនាំខ្លួន និងគ្រួសារ', lvl: 'N5', jp: 'カンボジアから きました。', romaji: 'Kanbojia kara kimashita.', khSound: 'កាំបូជីអា ការ៉ា គីម៉ាឈីតា', khMeaning: 'ខ្ញុំមកពីប្រទេសកម្ពុជា។', note: 'ប្រទេស + から きました = មកពីប្រទេស...' },
+      { id: 'bk1_13', unit: 2, unitTitle: 'មេរៀនទី ២៖ ណែនាំខ្លួន និងគ្រួសារ', lvl: 'N5', jp: 'わたしは いちねんせい です。', romaji: 'Watashi wa ichinensei desu.', khSound: 'វ៉ាតាឈី វ៉ា អ៊ីឈិណេនសេ ដេសឹ', khMeaning: 'ខ្ញុំគឺជាសិស្សថ្នាក់ទី ១។', note: 'いちねんせい = សិស្សឆ្នាំទី ១ / ថ្នាក់ទី ១' },
+      { id: 'bk1_14', unit: 2, unitTitle: 'មេរៀនទី ២៖ ណែនាំខ្លួន និងគ្រួសារ', lvl: 'N5', jp: 'わたしのかぞくは よにん です。', romaji: 'Watashi no kazoku wa yonin desu.', khSound: 'វ៉ាតាឈី ណូ កាហ្ស៊ូគុ វ៉ា យ៉ូនីន ដេសឹ', khMeaning: 'គ្រួសាររបស់ខ្ញុំមានសមាជិក ៤ នាក់។', note: 'かぞく = គ្រួសារ, よにん = ៤ នាក់' },
+      { id: 'bk1_15', unit: 2, unitTitle: 'មេរៀនទី ២៖ ណែនាំខ្លួន និងគ្រួសារ', lvl: 'N5', jp: 'おとうさんと おかあさんが います。', romaji: 'Otousan to okaasan ga imasu.', khSound: 'អូតូសាន់ តូ អូកាសាន់ ហ្កា អ៊ីម៉ាសឹ', khMeaning: 'មានលោកប៉ា និងអ្នកម៉ាក់។', note: 'います ប្រើសម្រាប់មនុស្ស និងសត្វ' },
+      { id: 'bk1_16', unit: 2, unitTitle: 'មេរៀនទី ២៖ ណែនាំខ្លួន និងគ្រួសារ', lvl: 'N5', jp: 'おにいさんと おねえさんが います。', romaji: 'Oniisan to oneesan ga imasu.', khSound: 'អូនីសាន់ តូ អូណេសាន់ ហ្កា អ៊ីម៉ាសឹ', khMeaning: 'មានបងប្រុស និងបងស្រី។', note: 'おにいさん = បងប្រុស, おねえさん = បងស្រី' },
+      { id: 'bk1_17', unit: 2, unitTitle: 'មេរៀនទី ២៖ ណែនាំខ្លួន និងគ្រួសារ', lvl: 'N5', jp: 'おとうとと いもうとも います。', romaji: 'Otouto to imouto mo imasu.', khSound: 'អូតូតូ តូ អ៊ីម៉ូតូ ម៉ូ អ៊ីម៉ាសឹ', khMeaning: 'ក៏មានប្អូនប្រុស និងប្អូនស្រីផងដែរ។', note: 'おとうと = ប្អូនប្រុស, いもうと = ប្អូនស្រី' },
+      { id: 'bk1_18', unit: 2, unitTitle: 'មេរៀនទី ២៖ ណែនាំខ្លួន និងគ្រួសារ', lvl: 'N5', jp: 'おじいさんと おばあさんは げんき です。', romaji: 'Ojiisan to obaasan wa genki desu.', khSound: 'អូជីសាន់ តូ អូបាសាន់ វ៉ា ហ្គេនគី ដេសឹ', khMeaning: 'លោកតា និងលោកយាយមានសុខភាពល្អ។', note: 'おじいさん = លោកតា, おばあさん = លោកយាយ' },
+      { id: 'bk1_19', unit: 2, unitTitle: 'មេរៀនទី ២៖ ណែនាំខ្លួន និងគ្រួសារ', lvl: 'N5', jp: 'ともだちと なかよく します。', romaji: 'Tomodachi to nakayoku shimasu.', khSound: 'តូម៉ូដាឈី តូ ណាកាយ៉ូគុ ឈីម៉ាសឹ', khMeaning: 'ស្និទ្ធស្នាលល្អជាមួយមិត្តភក្តិ។', note: 'ともだち = មិត្តភក្តិ' },
+      { id: 'bk1_20', unit: 2, unitTitle: 'មេរៀនទី ២៖ ណែនាំខ្លួន និងគ្រួសារ', lvl: 'N5', jp: 'よろしく おねがいします。', romaji: 'Yoroshiku onegaishimasu.', khSound: 'យ៉ូរ៉ូឈីគុ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'សូមជួយរាប់អាន និងណែនាំផង។', note: 'និយាយបញ្ចប់ការណែនាំខ្លួន' },
+      { id: 'bk1_21', unit: 3, unitTitle: 'មេរៀនទី ៣៖ វត្ថុប្រើប្រាស់ (これ・それ・あれ)', lvl: 'N5', jp: 'これは えんぴつ です。', romaji: 'Kore wa enpitsu desu.', khSound: 'កូរ៉េ វ៉ា អេនពីត្ស៊ឹ ដេសឹ', khMeaning: 'នេះគឺជាខ្មៅដៃ។', note: 'これ = នេះ (នៅជិតអ្នកនិយាយ)' },
+      { id: 'bk1_22', unit: 3, unitTitle: 'មេរៀនទី ៣៖ វត្ថុប្រើប្រាស់ (これ・それ・あれ)', lvl: 'N5', jp: 'それは けしゴム です。', romaji: 'Sore wa keshigomu desu.', khSound: 'សូរ៉េ វ៉ា កេឈីហ្គោមុ ដេសឹ', khMeaning: 'នោះគឺជាជ័រលុប។', note: 'それ = នោះ (នៅជិតអ្នកស្តាប់)' },
+      { id: 'bk1_23', unit: 3, unitTitle: 'មេរៀនទី ៣៖ វត្ថុប្រើប្រាស់ (これ・それ・あれ)', lvl: 'N5', jp: 'あれは こくばん です。', romaji: 'Are wa kokuban desu.', khSound: 'អារ៉េ វ៉ា កូគុបាន ដេសឹ', khMeaning: 'នុះគឺជាក្តារខៀន។', note: 'あれ = នុះ (នៅឆ្ងាយពីអ្នកទាំងពីរ)' },
+      { id: 'bk1_24', unit: 3, unitTitle: 'មេរៀនទី ៣៖ វត្ថុប្រើប្រាស់ (これ・それ・あれ)', lvl: 'N5', jp: 'これは わたしの ノート です。', romaji: 'Kore wa watashi no nooto desu.', khSound: 'កូរ៉េ វ៉ា វ៉ាតាឈី ណូ ណូតូ ដេសឹ', khMeaning: 'នេះគឺជាសៀវភៅសរសេររបស់ខ្ញុំ។', note: 'ប្រើ の ដើម្បីបង្ហាញកម្មសិទ្ធិ (របស់)' },
+      { id: 'bk1_25', unit: 3, unitTitle: 'មេរៀនទី ៣៖ វត្ថុប្រើប្រាស់ (これ・それ・あれ)', lvl: 'N5', jp: 'かばんの なかに ほんが あります。', romaji: 'Kaban no naka ni hon ga arimasu.', khSound: 'កាបាន ណូ ណាកា នី ហូន ហ្កា អារីម៉ាសឹ', khMeaning: 'នៅក្នុងកាបូបមានសៀវភៅ។', note: 'あります ប្រើសម្រាប់វត្ថុគ្មានជីវិត' },
+      { id: 'bk1_26', unit: 3, unitTitle: 'មេរៀនទី ៣៖ វត្ថុប្រើប្រាស់ (これ・それ・あれ)', lvl: 'N5', jp: 'つくえの うえに ペンが あります。', romaji: 'Tsukue no ue ni pen ga arimasu.', khSound: 'ត្ស៊ឹគុអេ ណូ អ៊ុអេ នី ប៉េន ហ្កា អារីម៉ាសឹ', khMeaning: 'នៅលើតុមានប៊ិច។', note: 'つくえ = តុ, うえ = ខាងលើ' },
+      { id: 'bk1_27', unit: 3, unitTitle: 'មេរៀនទី ៣៖ វត្ថុប្រើប្រាស់ (これ・それ・あれ)', lvl: 'N5', jp: 'いすの したに くつが あります。', romaji: 'Isu no shita ni kutsu ga arimasu.', khSound: 'អ៊ីស៊ុ ណូ ឈីតា នី គុត្ស៊ឹ ហ្កា អារីម៉ាសឹ', khMeaning: 'នៅក្រោមកៅអីមានស្បែកជើង។', note: 'いす = កៅអី, した = ខាងក្រោម' },
+      { id: 'bk1_28', unit: 3, unitTitle: 'មេរៀនទី ៣៖ វត្ថុប្រើប្រាស់ (これ・それ・あれ)', lvl: 'N5', jp: 'この かさは だれの ですか？', romaji: 'Kono kasa wa dare no desu ka?', khSound: 'កូណូ កាសា វ៉ា ដារ៉េ ណូ ដេសឹ កា?', khMeaning: 'តើឆ័ត្រនេះជារបស់អ្នកណា?', note: 'だれの = របស់អ្នកណា' },
+      { id: 'bk1_29', unit: 3, unitTitle: 'មេរៀនទី ៣៖ វត្ថុប្រើប្រាស់ (これ・それ・あれ)', lvl: 'N5', jp: 'とけいは かべに かかって います。', romaji: 'Tokei wa kabe ni kakatte imasu.', khSound: 'តូកេ វ៉ា កាបេ នី កាកាត់តេ អ៊ីម៉ាសឹ', khMeaning: 'នាឡិកាព្យួរនៅលើជញ្ជាំង។', note: 'とけい = នាឡិកា, かべ = ជញ្ជាំង' },
+      { id: 'bk1_30', unit: 3, unitTitle: 'មេរៀនទី ៣៖ វត្ថុប្រើប្រាស់ (これ・それ・あれ)', lvl: 'N5', jp: 'じしょを もちます。', romaji: 'Jisho wo mochimasu.', khSound: 'ជីស្យូ អូ ម៉ូឈីម៉ាសឹ', khMeaning: 'កាន់វចនានុក្រម។', note: 'じしょ = វចនានុក្រម' },
+      { id: 'bk1_31', unit: 4, unitTitle: 'មេរៀនទី ៤៖ ទីកន្លែង និងទិសដៅ (ここ・そこ・あそこ)', lvl: 'N5', jp: 'ここは わたしの がっこう です。', romaji: 'Koko wa watashi no gakkou desu.', khSound: 'កូកូ វ៉ា វ៉ាតាឈី ណូ ហ្កាក់កូ ដេសឹ', khMeaning: 'ទីនេះគឺជាសាលារៀនរបស់ខ្ញុំ។', note: 'ここ = ទីនេះ, がっこう = សាលារៀន' },
+      { id: 'bk1_32', unit: 4, unitTitle: 'មេរៀនទី ៤៖ ទីកន្លែង និងទិសដៅ (ここ・そこ・あそこ)', lvl: 'N5', jp: 'そこは しょくどう です。', romaji: 'Soko wa shokudou desu.', khSound: 'សូកូ វ៉ា ស្យូគុដូ ដេសឹ', khMeaning: 'ទីនោះគឺជាអាហារដ្ឋាន។', note: 'そこ = ទីនោះ, しょくどう = អាហារដ្ឋាន' },
+      { id: 'bk1_33', unit: 4, unitTitle: 'មេរៀនទី ៤៖ ទីកន្លែង និងទិសដៅ (ここ・そこ・あそこ)', lvl: 'N5', jp: 'あそこは としょかん です。', romaji: 'Asoko wa toshokan desu.', khSound: 'អាសូកូ វ៉ា តូស្យូកាន់ ដេសឹ', khMeaning: 'ទីនុះគឺជាបណ្ណាល័យ។', note: 'あそこ = ទីនុះ, としょかん = បណ្ណាល័យ' },
+      { id: 'bk1_34', unit: 4, unitTitle: 'មេរៀនទី ៤៖ ទីកន្លែង និងទិសដៅ (ここ・そこ・あそこ)', lvl: 'N5', jp: 'トイレは どこ ですか？', romaji: 'Toire wa doko desu ka?', khSound: 'តូអ៊ីរ៉េ វ៉ា ដូកូ ដេសឹ កា?', khMeaning: 'តើបន្ទប់ទឹកនៅឯណា?', note: 'どこ = ឯណា' },
+      { id: 'bk1_35', unit: 4, unitTitle: 'មេរៀនទី ៤៖ ទីកន្លែង និងទិសដៅ (ここ・そこ・あそこ)', lvl: 'N5', jp: 'わたしの うちは こうえんの まえ です。', romaji: 'Watashi no uchi wa kouen no mae desu.', khSound: 'វ៉ាតាឈី ណូ អ៊ុឈី វ៉ា កូអេន ណូ ម៉ាអេ ដេសឹ', khMeaning: 'ផ្ទះរបស់ខ្ញុំនៅខាងមុខសួនច្បារ។', note: 'まえ = ខាងមុខ, こうえん = សួនច្បារ' },
+      { id: 'bk1_36', unit: 4, unitTitle: 'មេរៀនទី ៤៖ ទីកន្លែង និងទិសដៅ (ここ・そこ・あそこ)', lvl: 'N5', jp: 'がっこうの うしろに かわが あります。', romaji: 'Gakkou no ushiro ni kawa ga arimasu.', khSound: 'ហ្កាក់កូ ណូ អ៊ុឈីរ៉ូ នី កាវ៉ា ហ្កា អារីម៉ាសឹ', khMeaning: 'នៅខាងក្រោយសាលារៀនមានទន្លេ។', note: 'うしろ = ខាងក្រោយ' },
+      { id: 'bk1_37', unit: 4, unitTitle: 'មេរៀនទី ៤៖ ទីកន្លែង និងទិសដៅ (ここ・そこ・あそこ)', lvl: 'N5', jp: 'みぎへ まがって ください。', romaji: 'Migi e magatte kudasai.', khSound: 'មីហ្គី អេ ម៉ាហ្កាត់តេ គុដាសៃ', khMeaning: 'សូមបត់ទៅខាងស្តាំ។', note: 'みぎ = ខាងស្តាំ' },
+      { id: 'bk1_38', unit: 4, unitTitle: 'មេរៀនទី ៤៖ ទីកន្លែង និងទិសដៅ (ここ・そこ・あそこ)', lvl: 'N5', jp: 'ひだりへ まがって ください。', romaji: 'Hidari e magatte kudasai.', khSound: 'ហ៊ីដារី អេ ម៉ាហ្កាត់តេ គុដាសៃ', khMeaning: 'សូមបត់ទៅខាងឆ្វេង។', note: 'ひだり = ខាងឆ្វេង' },
+      { id: 'bk1_39', unit: 4, unitTitle: 'មេរៀនទី ៤៖ ទីកន្លែង និងទិសដៅ (ここ・そこ・あそこ)', lvl: 'N5', jp: 'まっすぐ いって ください。', romaji: 'Massugu itte kudasai.', khSound: 'ម៉ាសស៊ុហ្គុ អ៊ីតតេ គុដាសៃ', khMeaning: 'សូមដើរត្រង់ទៅមុខ។', note: 'まっすぐ = ត្រង់' },
+      { id: 'bk1_40', unit: 4, unitTitle: 'មេរៀនទី ៤៖ ទីកន្លែង និងទិសដៅ (ここ・そこ・あそこ)', lvl: 'N5', jp: 'へやの そとに でます。', romaji: 'Heya no soto ni demasu.', khSound: 'ហេយ៉ា ណូ សូតូ នី ដេម៉ាសឹ', khMeaning: 'ចេញទៅខាងក្រៅបន្ទប់។', note: 'なか = ខាងក្នុង, そと = ខាងក្រៅ' },
+      { id: 'bk1_41', unit: 5, unitTitle: 'មេរៀនទី ៥៖ ពេលវេលា ថ្ងៃ និងរដូវ', lvl: 'N5', jp: 'あさ、おひさまが のぼります。', romaji: 'Asa, ohisama ga noborimasu.', khSound: 'អាសា អូហ៊ីសាម៉ា ហ្កា ណូបូរីម៉ាសឹ', khMeaning: 'ពេលព្រឹក ព្រះអាទិត្យរះឡើង។', note: 'あさ = ពេលព្រឹក, おひさま = ព្រះអាទិត្យ (ពាក្យក្មេងថ្នាក់ទី ១)' },
+      { id: 'bk1_42', unit: 5, unitTitle: 'មេរៀនទី ៥៖ ពេលវេលា ថ្ងៃ និងរដូវ', lvl: 'N5', jp: 'ひるに みんなで あそびます。', romaji: 'Hiru ni minna de asobimasu.', khSound: 'ហ៊ីរឹ នី មីនណា ដេ អាសូប៊ីម៉ាសឹ', khMeaning: 'ពេលថ្ងៃត្រង់ យើងលេងជាមួយគ្នា។', note: 'ひる = ថ្ងៃត្រង់' },
+      { id: 'bk1_43', unit: 5, unitTitle: 'មេរៀនទី ៥៖ ពេលវេលា ថ្ងៃ និងរដូវ', lvl: 'N5', jp: 'よるは おつきさまが きれい です。', romaji: 'Yoru wa otsukisama ga kirei desu.', khSound: 'យ៉ូរឹ វ៉ា អូត្ស៊ឹគីសាម៉ា ហ្កា គីរ៉េ ដេសឹ', khMeaning: 'ពេលយប់ ព្រះច័ន្ទស្អាតណាស់។', note: 'よる = ពេលយប់, おつきさま = ព្រះច័ន្ទ' },
+      { id: 'bk1_44', unit: 5, unitTitle: 'មេរៀនទី ៥៖ ពេលវេលា ថ្ងៃ និងរដូវ', lvl: 'N5', jp: 'きょうは げつようび です。', romaji: 'Kyou wa getsuyoubi desu.', khSound: 'ឃ្យូ វ៉ា ហ្គេតស៊ុយ៉ូប៊ី ដេសឹ', khMeaning: 'ថ្ងៃនេះគឺជាថ្ងៃច័ន្ទ។', note: 'きょう = ថ្ងៃនេះ' },
+      { id: 'bk1_45', unit: 5, unitTitle: 'មេរៀនទី ៥៖ ពេលវេលា ថ្ងៃ និងរដូវ', lvl: 'N5', jp: 'きのうは にちようび でした。', romaji: 'Kinou wa nichiyoubi deshita.', khSound: 'គីណូ វ៉ា នីឈីយ៉ូប៊ី ដេឈីតា', khMeaning: 'ម្សិលមិញគឺជាថ្ងៃអាទិត្យ។', note: 'きのう = ម្សិលមិញ (អតីតកាលប្រើ でした)' },
+      { id: 'bk1_46', unit: 5, unitTitle: 'មេរៀនទី ៥៖ ពេលវេលា ថ្ងៃ និងរដូវ', lvl: 'N5', jp: 'あしたは かようび です。', romaji: 'Ashita wa kayoubi desu.', khSound: 'អាឈីតា វ៉ា កាយ៉ូប៊ី ដេសឹ', khMeaning: 'ថ្ងៃស្អែកគឺជាថ្ងៃអង្គារ។', note: 'あした = ថ្ងៃស្អែក' },
+      { id: 'bk1_47', unit: 5, unitTitle: 'មេរៀនទី ៥៖ ពេលវេលា ថ្ងៃ និងរដូវ', lvl: 'N5', jp: 'はるは あたたかい です。', romaji: 'Haru wa atatakai desu.', khSound: 'ហារឹ វ៉ា អាតាតាកៃ ដេសឹ', khMeaning: 'រដូវផ្ការីកកក់ក្តៅស្រួល។', note: 'はる = រដូវផ្ការីក' },
+      { id: 'bk1_48', unit: 5, unitTitle: 'មេរៀនទី ៥៖ ពេលវេលា ថ្ងៃ និងរដូវ', lvl: 'N5', jp: 'なつは あつい です。', romaji: 'Natsu wa atsui desu.', khSound: 'ណាត្ស៊ឹ វ៉ា អាត្ស៊ឹអ៊ី ដេសឹ', khMeaning: 'រដូវក្តៅក្តៅណាស់។', note: 'なつ = រដូវក្តៅ' },
+      { id: 'bk1_49', unit: 5, unitTitle: 'មេរៀនទី ៥៖ ពេលវេលា ថ្ងៃ និងរដូវ', lvl: 'N5', jp: 'あきは すずしい です。', romaji: 'Aki wa suzushii desu.', khSound: 'អាគី វ៉ា ស៊ុហ្ស៊ុឈី ដេសឹ', khMeaning: 'រដូវស្លឹកឈើជ្រុះត្រជាក់ស្រួល។', note: 'あき = រដូវស្លឹកឈើជ្រុះ' },
+      { id: 'bk1_50', unit: 5, unitTitle: 'មេរៀនទី ៥៖ ពេលវេលា ថ្ងៃ និងរដូវ', lvl: 'N5', jp: 'ふゆは さむい です。', romaji: 'Fuyu wa samui desu.', khSound: 'ហ៊្វុយុ វ៉ា សាមុអ៊ី ដេសឹ', khMeaning: 'រដូវរងាត្រជាក់ខ្លាំង។', note: 'ふゆ = រដូវរងា' },
+      { id: 'bk1_51', unit: 6, unitTitle: 'មេរៀនទី ៦៖ រាងកាយ និងសុខភាពដំបូង', lvl: 'N5', jp: 'めが ふたつ あります。', romaji: 'Me ga futatsu arimasu.', khSound: 'ម៉េ ហ្កា ហ៊្វុតាត្ស៊ឹ អារីម៉ាសឹ', khMeaning: 'មានភ្នែកពីរ។', note: 'め = ភ្នែក' },
+      { id: 'bk1_52', unit: 6, unitTitle: 'មេរៀនទី ៦៖ រាងកាយ និងសុខភាពដំបូង', lvl: 'N5', jp: 'みみで おとを ききます。', romaji: 'Mimi de oto wo kikimasu.', khSound: 'មីមី ដេ អូតូ អូ គីគីម៉ាសឹ', khMeaning: 'ស្តាប់សំឡេងដោយត្រចៀក។', note: 'みみ = ត្រចៀក' },
+      { id: 'bk1_53', unit: 6, unitTitle: 'មេរៀនទី ៦៖ រាងកាយ និងសុខភាពដំបូង', lvl: 'N5', jp: 'はなで においを かぎます。', romaji: 'Hana de nioi wo kagimasu.', khSound: 'ហាណា ដេ នីអូអ៊ី អូ កាហ្គីម៉ាសឹ', khMeaning: 'ហិតក្លិនដោយច្រមុះ។', note: 'はな = ច្រមុះ (ក៏មានន័យថាផ្កាដែរ)' },
+      { id: 'bk1_54', unit: 6, unitTitle: 'មេរៀនទី ៦៖ រាងកាយ និងសុខភាពដំបូង', lvl: 'N5', jp: 'くちで ごはんを たべます。', romaji: 'Kuchi de gohan wo tabemasu.', khSound: 'គុឈី ដេ ហ្គោហាន់ អូ តាបេម៉ាសឹ', khMeaning: 'ញ៉ាំបាយដោយមាត់។', note: 'くち = មាត់' },
+      { id: 'bk1_55', unit: 6, unitTitle: 'មេរៀនទី ៦៖ រាងកាយ និងសុខភាពដំបូង', lvl: 'N5', jp: 'てを あらいましょう。', romaji: 'Te wo araimashou.', khSound: 'តេ អូ អារ៉ៃម៉ាស្យូ', khMeaning: 'តោះលាងដៃ!', note: 'て = ដៃ' },
+      { id: 'bk1_56', unit: 6, unitTitle: 'មេរៀនទី ៦៖ រាងកាយ និងសុខភាពដំបូង', lvl: 'N5', jp: 'あしで はしります。', romaji: 'Ashi de hashirimasu.', khSound: 'អាឈី ដេ ហាឈីរីម៉ាសឹ', khMeaning: 'រត់ដោយជើង។', note: 'あし = ជើង' },
+      { id: 'bk1_57', unit: 6, unitTitle: 'មេរៀនទី ៦៖ រាងកាយ និងសុខភាពដំបូង', lvl: 'N5', jp: 'あたまが いたい です。', romaji: 'Atama ga itai desu.', khSound: 'អាតាម៉ា ហ្កា អ៊ីតៃ ដេសឹ', khMeaning: 'ខ្ញុំឈឺក្បាល។', note: 'あたま = ក្បាល, いたい = ឈឺ' },
+      { id: 'bk1_58', unit: 6, unitTitle: 'មេរៀនទី ៦៖ រាងកាយ និងសុខភាពដំបូង', lvl: 'N5', jp: 'おなかが すきました。', romaji: 'Onaka ga sukimashita.', khSound: 'អូណាកា ហ្កា ស៊ុគីម៉ាឈីតា', khMeaning: 'ខ្ញុំឃ្លានបាយហើយ។', note: 'おなか = ពោះ' },
+      { id: 'bk1_59', unit: 6, unitTitle: 'មេរៀនទី ៦៖ រាងកាយ និងសុខភាពដំបូង', lvl: 'N5', jp: 'はを みがきます。', romaji: 'Ha wo migakimasu.', khSound: 'ហា អូ មីហ្កាគីម៉ាសឹ', khMeaning: 'ដុសធ្មេញ។', note: 'は = ធ្មេញ' },
+      { id: 'bk1_60', unit: 6, unitTitle: 'មេរៀនទី ៦៖ រាងកាយ និងសុខភាពដំបូង', lvl: 'N5', jp: 'かおを あらいます。', romaji: 'Kao wo araimasu.', khSound: 'កាអូ អូ អារ៉ៃម៉ាសឹ', khMeaning: 'លុបមុខ។', note: 'かお = មុខ' },
+      { id: 'bk1_61', unit: 7, unitTitle: 'មេរៀនទី ៧៖ សត្វ ធម្មជាតិ និងអាកាសធាតុ', lvl: 'N5', jp: 'いぬが ワンワン なきます。', romaji: 'Inu ga wanwan nakimasu.', khSound: 'អ៊ីនុ ហ្កា វ៉ាន់វ៉ាន់ ណាគីម៉ាសឹ', khMeaning: 'សត្វឆ្កែព្រុស វ៉ុសៗ។', note: 'いぬ = ឆ្កែ' },
+      { id: 'bk1_62', unit: 7, unitTitle: 'មេរៀនទី ៧៖ សត្វ ធម្មជាតិ និងអាកាសធាតុ', lvl: 'N5', jp: 'ねこが ニャーニャー なきます。', romaji: 'Neko ga nyaanyaa nakimasu.', khSound: 'ណេកូ ហ្កា ញ៉ាញ៉ា ណាគីម៉ាសឹ', khMeaning: 'សត្វឆ្មាយំ ម៉ែវៗ។', note: 'ねこ = ឆ្មា' },
+      { id: 'bk1_63', unit: 7, unitTitle: 'មេរៀនទី ៧៖ សត្វ ធម្មជាតិ និងអាកាសធាតុ', lvl: 'N5', jp: 'とりが そらを とんで います。', romaji: 'Tori ga sora wo tonde imasu.', khSound: 'តូរី ហ្កា សូរ៉ា អូ តូនដេ អ៊ីម៉ាសឹ', khMeaning: 'សត្វស្លាបកំពុងហើរលើមេឃ។', note: 'とり = សត្វស្លាប, そら = មេឃ' },
+      { id: 'bk1_64', unit: 7, unitTitle: 'មេរៀនទី ៧៖ សត្វ ធម្មជាតិ និងអាកាសធាតុ', lvl: 'N5', jp: 'さかなが かわで およいで います。', romaji: 'Sakana ga kawa de oyoide imasu.', khSound: 'សាកាណា ហ្កា កាវ៉ា ដេ អូយ៉ូអ៊ីដេ អ៊ីម៉ាសឹ', khMeaning: 'ត្រីកំពុងហែលក្នុងទន្លេ។', note: 'さかな = ត្រី, かわ = ទន្លេ' },
+      { id: 'bk1_65', unit: 7, unitTitle: 'មេរៀនទី ៧៖ សត្វ ធម្មជាតិ និងអាកាសធាតុ', lvl: 'N5', jp: 'おおきい やまが みえます。', romaji: 'Ookii yama ga miemasu.', khSound: 'អូគី យ៉ាម៉ា ហ្កា មីអេម៉ាសឹ', khMeaning: 'មើលឃើញភ្នំធំ។', note: 'やま = ភ្នំ' },
+      { id: 'bk1_66', unit: 7, unitTitle: 'មេរៀនទី ៧៖ សត្វ ធម្មជាតិ និងអាកាសធាតុ', lvl: 'N5', jp: 'きのみどりが きれい です。', romaji: 'Ki no midori ga kirei desu.', khSound: 'គី ណូ មីដូរី ហ្កា គីរ៉េ ដេសឹ', khMeaning: 'ដើមឈើពណ៌បៃតងស្អាតណាស់។', note: 'き = ដើមឈើ' },
+      { id: 'bk1_67', unit: 7, unitTitle: 'មេរៀនទី ៧៖ សត្វ ធម្មជាតិ និងអាកាសធាតុ', lvl: 'N5', jp: 'きれいな はなが さきました。', romaji: 'Kirei na hana ga sakimashita.', khSound: 'គីរ៉េ ណា ហាណា ហ្កា សាគីម៉ាឈីតា', khMeaning: 'ផ្កាស្អាតបានរីកឡើងហើយ។', note: 'はな = ផ្កា' },
+      { id: 'bk1_68', unit: 7, unitTitle: 'មេរៀនទី ៧៖ សត្វ ធម្មជាតិ និងអាកាសធាតុ', lvl: 'N5', jp: 'きょうは いい てんき です。', romaji: 'Kyou wa ii tenki desu.', khSound: 'ឃ្យូ វ៉ា អ៊ី តេនគី ដេសឹ', khMeaning: 'ថ្ងៃនេះអាកាសធាតុល្អណាស់។', note: 'てんき = អាកាសធាតុ' },
+      { id: 'bk1_69', unit: 7, unitTitle: 'មេរៀនទី ៧៖ សត្វ ធម្មជាតិ និងអាកាសធាតុ', lvl: 'N5', jp: 'あめが ざあざあ ふって います。', romaji: 'Ame ga zaazaa futte imasu.', khSound: 'អាម៉េ ហ្កា ហ្សាហ្សា ហ៊្វុតតេ អ៊ីម៉ាសឹ', khMeaning: 'ភ្លៀងកំពុងធ្លាក់ខ្លាំង។', note: 'あめ = ភ្លៀង' },
+      { id: 'bk1_70', unit: 7, unitTitle: 'មេរៀនទី ៧៖ សត្វ ធម្មជាតិ និងអាកាសធាតុ', lvl: 'N5', jp: 'かぜが つよく ふいて います。', romaji: 'Kaze ga tsuyoku fuite imasu.', khSound: 'កាហ្សេ ហ្កា ត្ស៊ឹយ៉ូគុ ហ៊្វុអ៊ីតេ អ៊ីម៉ាសឹ', khMeaning: 'ខ្យល់កំពុងបក់ខ្លាំង។', note: 'かぜ = ខ្យល់' },
+      { id: 'bk1_71', unit: 8, unitTitle: 'មេរៀនទី ៨៖ ពណ៌ ទំហំ និងរូបរាង', lvl: 'N5', jp: 'この りんごは あかい です。', romaji: 'Kono ringo wa akai desu.', khSound: 'កូណូ រីនហ្គោ វ៉ា អាកៃ ដេសឹ', khMeaning: 'ផ្លែប៉ោមនេះមានពណ៌ក្រហម។', note: 'あかい = ពណ៌ក្រហម' },
+      { id: 'bk1_72', unit: 8, unitTitle: 'មេរៀនទី ៨៖ ពណ៌ ទំហំ និងរូបរាង', lvl: 'N5', jp: 'うみは あおい です。', romaji: 'Umi wa aoi desu.', khSound: 'អ៊ុមី វ៉ា អាអូអ៊ី ដេសឹ', khMeaning: 'សមុទ្រមានពណ៌ខៀវ។', note: 'あおい = ពណ៌ខៀវ' },
+      { id: 'bk1_73', unit: 8, unitTitle: 'មេរៀនទី ៨៖ ពណ៌ ទំហំ និងរូបរាង', lvl: 'N5', jp: 'ゆきは しろい です。', romaji: 'Yuki wa shiroi desu.', khSound: 'យុគី វ៉ា ឈីរ៉ូអ៊ី ដេសឹ', khMeaning: 'ព្រិលមានពណ៌ស។', note: 'しろい = ពណ៌ស' },
+      { id: 'bk1_74', unit: 8, unitTitle: 'មេរៀនទី ៨៖ ពណ៌ ទំហំ និងរូបរាង', lvl: 'N5', jp: 'この かみは くろい です。', romaji: 'Kono kami wa kuroi desu.', khSound: 'កូណូ កាមី វ៉ា គុរ៉ូអ៊ី ដេសឹ', khMeaning: 'ក្រដាសនេះមានពណ៌ខ្មៅ។', note: 'くろい = ពណ៌ខ្មៅ' },
+      { id: 'bk1_75', unit: 8, unitTitle: 'មេរៀនទី ៨៖ ពណ៌ ទំហំ និងរូបរាង', lvl: 'N5', jp: 'きいろい はなが さいて います。', romaji: 'Kiiroi hana ga saite imasu.', khSound: 'គីអ៊ីរ៉ូអ៊ី ហាណា ហ្កា សៃតេ អ៊ីម៉ាសឹ', khMeaning: 'ផ្កាពណ៌លឿងកំពុងរីក។', note: 'きいろい = ពណ៌លឿង' },
+      { id: 'bk1_76', unit: 8, unitTitle: 'មេរៀនទី ៨៖ ពណ៌ ទំហំ និងរូបរាង', lvl: 'N5', jp: 'ぞうは とても おおきい です。', romaji: 'Zou wa totemo ookii desu.', khSound: 'ហ្សូ វ៉ា តូតេម៉ូ អូគី ដេសឹ', khMeaning: 'សត្វដំរីធំណាស់។', note: 'おおきい = ធំ' },
+      { id: 'bk1_77', unit: 8, unitTitle: 'មេរៀនទី ៨៖ ពណ៌ ទំហំ និងរូបរាង', lvl: 'N5', jp: 'ありは とても ちいさい です。', romaji: 'Ari wa totemo chiisai desu.', khSound: 'អារី វ៉ា តូតេម៉ូ ឈីសៃ ដេសឹ', khMeaning: 'សត្វស្រមោចតូចណាស់។', note: 'ちいさい = តូច' },
+      { id: 'bk1_78', unit: 8, unitTitle: 'មេរៀនទី ៨៖ ពណ៌ ទំហំ និងរូបរាង', lvl: 'N5', jp: 'この えんぴつは ながい です。', romaji: 'Kono enpitsu wa nagai desu.', khSound: 'កូណូ អេនពីត្ស៊ឹ វ៉ា ណាហ្កៃ ដេសឹ', khMeaning: 'ខ្មៅដៃនេះវែង។', note: 'ながい = វែង' },
+      { id: 'bk1_79', unit: 8, unitTitle: 'មេរៀនទី ៨៖ ពណ៌ ទំហំ និងរូបរាង', lvl: 'N5', jp: 'この えんぴつは みじかい です。', romaji: 'Kono enpitsu wa mijikai desu.', khSound: 'កូណូ អេនពីត្ស៊ឹ វ៉ា មីជីកៃ ដេសឹ', khMeaning: 'ខ្មៅដៃនេះខ្លី។', note: 'みじかい = ខ្លី' },
+      { id: 'bk1_80', unit: 8, unitTitle: 'មេរៀនទី ៨៖ ពណ៌ ទំហំ និងរូបរាង', lvl: 'N5', jp: 'ボールは まるい です。', romaji: 'Booru wa marui desu.', khSound: 'បូរឹ វ៉ា ម៉ារឹអ៊ី ដេសឹ', khMeaning: 'បាល់មានរាងមូល។', note: 'まるい = មូល' },
+      { id: 'bk1_81', unit: 9, unitTitle: 'មេរៀនទី ៩៖ អាហារ ផ្លែឈើ និងភេសជ្ជៈ', lvl: 'N5', jp: 'まいにち ごはんを たべます。', romaji: 'Mainichi gohan wo tabemasu.', khSound: 'ម៉ៃនីឈី ហ្គោហាន់ អូ តាបេម៉ាសឹ', khMeaning: 'រាល់ថ្ងៃខ្ញុំញ៉ាំបាយ។', note: 'ごはん = បាយ / អាហារ' },
+      { id: 'bk1_82', unit: 9, unitTitle: 'មេរៀនទី ៩៖ អាហារ ផ្លែឈើ និងភេសជ្ជៈ', lvl: 'N5', jp: 'あさ、パンを たべました。', romaji: 'Asa, pan wo tabemashita.', khSound: 'អាសា ប៉ាន់ អូ តាបេម៉ាឈីតា', khMeaning: 'ពេលព្រឹកខ្ញុំបានញ៉ាំនំប៉័ង។', note: 'パン = នំប៉័ង' },
+      { id: 'bk1_83', unit: 9, unitTitle: 'មេរៀនទី ៩៖ អាហារ ផ្លែឈើ និងភេសជ្ជៈ', lvl: 'N5', jp: 'つめたい みずを のみます。', romaji: 'Tsumetai mizu wo nomimasu.', khSound: 'ត្ស៊ឹមេតៃ មីហ្ស៊ុ អូ ណូមីម៉ាសឹ', khMeaning: 'ផឹកទឹកត្រជាក់។', note: 'みず = ទឹក' },
+      { id: 'bk1_84', unit: 9, unitTitle: 'មេរៀនទី ៩៖ អាហារ ផ្លែឈើ និងភេសជ្ជៈ', lvl: 'N5', jp: 'あたたかい ぎゅうにゅうを のみます。', romaji: 'Atatakai gyuunyuu wo nomimasu.', khSound: 'អាតាតាកៃ ហ្គ្យូន្យូ អូ ណូមីម៉ាសឹ', khMeaning: 'ផឹកទឹកដោះគោឧណ្ហៗ។', note: 'ぎゅうにゅう = ទឹកដោះគោ' },
+      { id: 'bk1_85', unit: 9, unitTitle: 'មេរៀនទី ៩៖ អាហារ ផ្លែឈើ និងភេសជ្ជៈ', lvl: 'N5', jp: 'りんごは あまくて おいしい です。', romaji: 'Ringo wa amakute oishii desu.', khSound: 'រីនហ្គោ វ៉ា អាម៉ាគុតេ អូអ៊ីឈី ដេសឹ', khMeaning: 'ផ្លែប៉ោមផ្អែមហើយឆ្ងាញ់។', note: 'あまい = ផ្អែម, おいしい = ឆ្ងាញ់' },
+      { id: 'bk1_86', unit: 9, unitTitle: 'មេរៀនទី ៩៖ អាហារ ផ្លែឈើ និងភេសជ្ជៈ', lvl: 'N5', jp: 'バナナが すき です。', romaji: 'Banana ga suki desu.', khSound: 'បាណាណា ហ្កា ស៊ុគី ដេសឹ', khMeaning: 'ខ្ញុំចូលចិត្តផ្លែចេក។', note: 'バナナ = ចេក' },
+      { id: 'bk1_87', unit: 9, unitTitle: 'មេរៀនទី ៩៖ អាហារ ផ្លែឈើ និងភេសជ្ជៈ', lvl: 'N5', jp: 'やさいも たくさん たべましょう。', romaji: 'Yasai mo takusan tabemashou.', khSound: 'យ៉ាសៃ ម៉ូ តាគុសាន់ តាបេម៉ាស្យូ', khMeaning: 'តោះញ៉ាំបន្លែឲ្យបានច្រើនដែរ!', note: 'やさい = បន្លែ' },
+      { id: 'bk1_88', unit: 9, unitTitle: 'មេរៀនទី ៩៖ អាហារ ផ្លែឈើ និងភេសជ្ជៈ', lvl: 'N5', jp: 'たまごと にくを かいました。', romaji: 'Tamago to niku wo kaimashita.', khSound: 'តាម៉ាហ្គោ តូ នីគុ អូ កៃម៉ាឈីតា', khMeaning: 'ខ្ញុំបានទិញពងមាន់ និងសាច់។', note: 'たまご = ស៊ុត, にく = សាច់' },
+      { id: 'bk1_89', unit: 9, unitTitle: 'មេរៀនទី ៩៖ អាហារ ផ្លែឈើ និងភេសជ្ជៈ', lvl: 'N5', jp: 'いただきます。', romaji: 'Itadakimasu.', khSound: 'អ៊ីតាដាគីម៉ាសឹ', khMeaning: 'សូមអនុញ្ញាតទទួលទាន (និយាយមុនពេលញ៉ាំ)។', note: 'ទម្លាប់សំខាន់បំផុតនៅជប៉ុនមុនញ៉ាំអាហារ' },
+      { id: 'bk1_90', unit: 9, unitTitle: 'មេរៀនទី ៩៖ អាហារ ផ្លែឈើ និងភេសជ្ជៈ', lvl: 'N5', jp: 'ごちそうさまでした。', romaji: 'Gochisousama deshita.', khSound: 'ហ្គោឈីសូសាម៉ា ដេឈីតា', khMeaning: 'អរគុណសម្រាប់អាហារឆ្ងាញ់ (និយាយក្រោយពេលញ៉ាំ)។', note: 'ទម្លាប់សំខាន់បំផុតនៅជប៉ុនក្រោយញ៉ាំអាហារ' },
+      { id: 'bk1_91', unit: 10, unitTitle: 'មេរៀនទី ១០៖ សកម្មភាពប្រចាំថ្ងៃ (កិរិយាសព្ទដំបូង)', lvl: 'N5', jp: 'あさ、ろくじに おきます。', romaji: 'Asa, rokuji ni okimasu.', khSound: 'អាសា រ៉ូគុជិ នី អូគីម៉ាសឹ', khMeaning: 'ពេលព្រឹក ខ្ញុំក្រោកពីគេងម៉ោង ៦។', note: 'おきます = ក្រោកពីគេង' },
+      { id: 'bk1_92', unit: 10, unitTitle: 'មេរៀនទី ១០៖ សកម្មភាពប្រចាំថ្ងៃ (កិរិយាសព្ទដំបូង)', lvl: 'N5', jp: 'よる、じゅうじに ねます。', romaji: 'Yoru, juuji ni nemasu.', khSound: 'យ៉ូរឹ ជូជិ នី ណេម៉ាសឹ', khMeaning: 'ពេលយប់ ខ្ញុំចូលគេងម៉ោង ១០។', note: 'ねます = គេង' },
+      { id: 'bk1_93', unit: 10, unitTitle: 'មេរៀនទី ១០៖ សកម្មភាពប្រចាំថ្ងៃ (កិរិយាសព្ទដំបូង)', lvl: 'N5', jp: 'まいにち にほんごを べんきょうします。', romaji: 'Mainichi nihongo wo benkyou shimasu.', khSound: 'ម៉ៃនីឈី នីហុងហ្គោ អូ បេនឃ្យូ ឈីម៉ាសឹ', khMeaning: 'រាល់ថ្ងៃខ្ញុំរៀនភាសាជប៉ុន។', note: 'べんきょうします = រៀន / សិក្សា' },
+      { id: 'bk1_94', unit: 10, unitTitle: 'មេរៀនទី ១០៖ សកម្មភាពប្រចាំថ្ងៃ (កិរិយាសព្ទដំបូង)', lvl: 'N5', jp: 'えほんを よみます。', romaji: 'Ehon wo yomimasu.', khSound: 'អេហូន អូ យ៉ូមីម៉ាសឹ', khMeaning: 'អានសៀវភៅរូបភាព។', note: 'よみます = អាន' },
+      { id: 'bk1_95', unit: 10, unitTitle: 'មេរៀនទី ១០៖ សកម្មភាពប្រចាំថ្ងៃ (កិរិយាសព្ទដំបូង)', lvl: 'N5', jp: 'ひらがなを かきます。', romaji: 'Hiragana wo kakimasu.', khSound: 'ហ៊ីរ៉ាហ្កាណា អូ កាគីម៉ាសឹ', khMeaning: 'សរសេរអក្សរ Hiragana។', note: 'かきます = សរសេរ' },
+      { id: 'bk1_96', unit: 10, unitTitle: 'មេរៀនទី ១០៖ សកម្មភាពប្រចាំថ្ងៃ (កិរិយាសព្ទដំបូង)', lvl: 'N5', jp: 'せんせいの はなしを ききます。', romaji: 'Sensei no hanashi wo kikimasu.', khSound: 'សេនសេ ណូ ហាណាឈី អូ គីគីម៉ាសឹ', khMeaning: 'ស្តាប់ការពន្យល់របស់គ្រូ។', note: 'ききます = ស្តាប់' },
+      { id: 'bk1_97', unit: 10, unitTitle: 'មេរៀនទី ១០៖ សកម្មភាពប្រចាំថ្ងៃ (កិរិយាសព្ទដំបូង)', lvl: 'N5', jp: 'ともだちと おはなしを します。', romaji: 'Tomodachi to ohanashi wo shimasu.', khSound: 'តូម៉ូដាឈី តូ អូហាណាឈី អូ ឈីម៉ាសឹ', khMeaning: 'និយាយលេងជាមួយមិត្តភក្តិ។', note: 'はなします = និយាយ' },
+      { id: 'bk1_98', unit: 10, unitTitle: 'មេរៀនទី ១០៖ សកម្មភាពប្រចាំថ្ងៃ (កិរិយាសព្ទដំបូង)', lvl: 'N5', jp: 'きれいな えを みます。', romaji: 'Kirei na e wo mimasu.', khSound: 'គីរ៉េ ណា អេ អូ មីម៉ាសឹ', khMeaning: 'មើលរូបគំនូរស្អាត។', note: 'みます = មើល' },
+      { id: 'bk1_99', unit: 10, unitTitle: 'មេរៀនទី ១០៖ សកម្មភាពប្រចាំថ្ងៃ (កិរិយាសព្ទដំបូង)', lvl: 'N5', jp: 'みんなと うたを うたいます。', romaji: 'Minna to uta wo utaimasu.', khSound: 'មីនណា តូ អ៊ុតា អូ អ៊ុតាអ៊ីម៉ាសឹ', khMeaning: 'ច្រៀងចម្រៀងជាមួយអ្នកទាំងអស់គ្នា។', note: 'うたいます = ច្រៀង' },
+      { id: 'bk1_100', unit: 10, unitTitle: 'មេរៀនទី ១០៖ សកម្មភាពប្រចាំថ្ងៃ (កិរិយាសព្ទដំបូង)', lvl: 'N5', jp: 'こうえんで 元気に あそびます。', romaji: 'Kouen de genki ni asobimasu.', khSound: 'កូអេន ដេ ហ្គេនគី នី អាសូប៊ីម៉ាសឹ', khMeaning: 'លេងយ៉ាងសប្បាយរីករាយនៅសួនច្បារ។', note: 'あそびます = លេង' },
+      { id: 'bk1_101', unit: 11, unitTitle: 'មេរៀនទី ១១៖ ការធ្វើដំណើរ និងយានយន្ត', lvl: 'N5', jp: 'がっこうへ いきます。', romaji: 'Gakkou e ikimasu.', khSound: 'ហ្កាក់កូ អេ អ៊ីគីម៉ាសឹ', khMeaning: 'ខ្ញុំទៅសាលារៀន។', note: 'いきます = ទៅ' },
+      { id: 'bk1_102', unit: 11, unitTitle: 'មេរៀនទី ១១៖ ការធ្វើដំណើរ និងយានយន្ត', lvl: 'N5', jp: 'ともだちが うちに きます。', romaji: 'Tomodachi ga uchi ni kimasu.', khSound: 'តូម៉ូដាឈី ហ្កា អ៊ុឈី នី គីម៉ាសឹ', khMeaning: 'មិត្តភក្តិមកផ្ទះរបស់ខ្ញុំ។', note: 'きます = មក' },
+      { id: 'bk1_103', unit: 11, unitTitle: 'មេរៀនទី ១១៖ ការធ្វើដំណើរ និងយានយន្ត', lvl: 'N5', jp: 'さんじに うちへ かえります。', romaji: 'Sanji ni uchi e kaerimasu.', khSound: 'សាន់ជិ នី អ៊ុឈី អេ កាអេរីម៉ាសឹ', khMeaning: 'ត្រឡប់ទៅផ្ទះវិញនៅម៉ោង ៣។', note: 'かえります = ត្រឡប់ទៅផ្ទះវិញ' },
+      { id: 'bk1_104', unit: 11, unitTitle: 'មេរៀនទី ១១៖ ការធ្វើដំណើរ និងយានយន្ត', lvl: 'N5', jp: 'じてんしゃで いきます。', romaji: 'Jitensha de ikimasu.', khSound: 'ជីតេនស្យា ដេ អ៊ីគីម៉ាសឹ', khMeaning: 'ទៅដោយជិះកង់។', note: 'យានជំនិះ + で = ដោយជិះ...' },
+      { id: 'bk1_105', unit: 11, unitTitle: 'មេរៀនទី ១១៖ ការធ្វើដំណើរ និងយានយន្ត', lvl: 'N5', jp: 'バスに のります。', romaji: 'Basu ni norimasu.', khSound: 'បាស៊ុ នី ណូរីម៉ាសឹ', khMeaning: 'ឡើងជិះឡានក្រុង។', note: 'យានជំនិះ + に のります = ឡើងជិះ' },
+      { id: 'bk1_106', unit: 11, unitTitle: 'មេរៀនទី ១១៖ ការធ្វើដំណើរ និងយានយន្ត', lvl: 'N5', jp: 'でんしゃから おります。', romaji: 'Densha kara orimasu.', khSound: 'ដេនស្យា ការ៉ា អូរីម៉ាសឹ', khMeaning: 'ចុះពីលើរថភ្លើង។', note: 'យានជំនិះ + を/から おります = ចុះពី' },
+      { id: 'bk1_107', unit: 11, unitTitle: 'មេរៀនទី ១១៖ ការធ្វើដំណើរ និងយានយន្ត', lvl: 'N5', jp: 'ちちの くるまは はやい です。', romaji: 'Chichi no kuruma wa hayai desu.', khSound: 'ឈីឈី ណូ គុរឹម៉ា វ៉ា ហាយ៉ៃ ដេសឹ', khMeaning: 'ឡានរបស់ឪពុកខ្ញុំលឿនណាស់។', note: 'くるま = ឡាន' },
+      { id: 'bk1_108', unit: 11, unitTitle: 'មេរៀនទី ១១៖ ការធ្វើដំណើរ និងយានយន្ត', lvl: 'N5', jp: 'そらに ひこうきが とんで います。', romaji: 'Sora ni hikouki ga tonde imasu.', khSound: 'សូរ៉ា នី ហ៊ីកូគី ហ្កា តូនដេ អ៊ីម៉ាសឹ', khMeaning: 'យន្តហោះកំពុងហោះលើមេឃ។', note: 'ひこうき = យន្តហោះ' },
+      { id: 'bk1_109', unit: 11, unitTitle: 'មេរៀនទី ១១៖ ការធ្វើដំណើរ និងយានយន្ត', lvl: 'N5', jp: 'うみには おおきい ふねが あります。', romaji: 'Umi niwa ookii fune ga arimasu.', khSound: 'អ៊ុមី នីវ៉ា អូគី ហ៊្វុណេ ហ្កា អារីម៉ាសឹ', khMeaning: 'នៅសមុទ្រមានកប៉ាល់ធំ។', note: 'ふね = កប៉ាល់ / ទូក' },
+      { id: 'bk1_110', unit: 11, unitTitle: 'មេរៀនទី ១១៖ ការធ្វើដំណើរ និងយានយន្ត', lvl: 'N5', jp: 'みちを わたる ときは みぎと ひだりを みます。', romaji: 'Michi wo wataru toki wa migi to hidari wo mimasu.', khSound: 'មីឈី អូ វ៉ាតារឹ តូគី វ៉ា មីហ្គី តូ ហ៊ីដារី អូ មីម៉ាសឹ', khMeaning: 'ពេលឆ្លងថ្នល់ ត្រូវមើលឆ្វេងនិងស្តាំ។', note: 'សុវត្ថិភាពចរាចរណ៍សម្រាប់សិស្សថ្នាក់ទី ១' },
+      { id: 'bk1_111', unit: 12, unitTitle: 'មេរៀនទី ១២៖ អារម្មណ៍ និងគុណនាមដំបូង', lvl: 'N5', jp: 'まいにち がっこうが たのしい です。', romaji: 'Mainichi gakkou ga tanoshii desu.', khSound: 'ម៉ៃនីឈី ហ្កាក់កូ ហ្កា តាណូឈី ដេសឹ', khMeaning: 'រាល់ថ្ងៃនៅសាលារៀនសប្បាយណាស់។', note: 'たのしい = សប្បាយរីករាយ' },
+      { id: 'bk1_112', unit: 12, unitTitle: 'មេរៀនទី ១២៖ អារម្មណ៍ និងគុណនាមដំបូង', lvl: 'N5', jp: 'プレゼントを もらって うれしい です。', romaji: 'Purezento wo moratte ureshii desu.', khSound: 'ប៉ុរ៉េហ្សេនតូ អូ ម៉ូរ៉ាត់តេ អ៊ុរ៉េឈី ដេសឹ', khMeaning: 'ទទួលបានកាដូ ខ្ញុំសប្បាយចិត្តណាស់។', note: 'うれしい = សប្បាយចិត្ត / រំភើប' },
+      { id: 'bk1_113', unit: 12, unitTitle: 'មេរៀនទី ១២៖ អារម្មណ៍ និងគុណនាមដំបូង', lvl: 'N5', jp: 'にほんごの べんきょうが すき です。', romaji: 'Nihongo no benkyou ga suki desu.', khSound: 'នីហុងហ្គោ ណូ បេនឃ្យូ ហ្កា ស៊ុគី ដេសឹ', khMeaning: 'ខ្ញុំចូលចិត្តរៀនភាសាជប៉ុន។', note: 'すき = ចូលចិត្ត' },
+      { id: 'bk1_114', unit: 12, unitTitle: 'មេរៀនទី ១២៖ អារម្មណ៍ និងគុណនាមដំបូង', lvl: 'N5', jp: 'せんせいは とても やさしい です。', romaji: 'Sensei wa totemo yasashii desu.', khSound: 'សេនសេ វ៉ា តូតេម៉ូ យ៉ាសាឈី ដេសឹ', khMeaning: 'លោកគ្រូ/អ្នកគ្រូចិត្តល្អណាស់។', note: 'やさしい = ចិត្តល្អ / ស្រួល' },
+      { id: 'bk1_115', unit: 12, unitTitle: 'មេរៀនទី ១២៖ អារម្មណ៍ និងគុណនាមដំបូង', lvl: 'N5', jp: 'きょうは ちょっと つかれました。', romaji: 'Kyou wa chotto tsukaremashita.', khSound: 'ឃ្យូ វ៉ា ឈុតតូ ត្ស៊ឹការ៉េម៉ាឈីតា', khMeaning: 'ថ្ងៃនេះខ្ញុំហត់នឿយបន្តិចហើយ។', note: 'つかれました = ហត់នឿយ' },
+      { id: 'bk1_116', unit: 12, unitTitle: 'មេរៀនទី ១២៖ អារម្មណ៍ និងគុណនាមដំបូង', lvl: 'N5', jp: 'もう ねむい です。おやすみなさい。', romaji: 'Mou nemui desu. Oyasuminasai.', khSound: 'ម៉ូ ណេមុអ៊ី ដេសឹ។ អូយ៉ាស៊ុមីណាសៃ', khMeaning: 'ងងុយគេងហើយ។ រាត្រីសួស្តី។', note: 'ねむい = ងងុយគេង' },
+      { id: 'bk1_117', unit: 12, unitTitle: 'មេរៀនទី ១២៖ អារម្មណ៍ និងគុណនាមដំបូង', lvl: 'N5', jp: 'あたらしい ともだちが できました。', romaji: 'Atarashii tomodachi ga dekimashita.', khSound: 'អាតារ៉ាឈី តូម៉ូដាឈី ហ្កា ដេគីម៉ាឈីតា', khMeaning: 'ខ្ញុំមានមិត្តភក្តិថ្មីហើយ។', note: 'あたらしい = ថ្មី' },
+      { id: 'bk1_118', unit: 12, unitTitle: 'មេរៀនទី ១២៖ អារម្មណ៍ និងគុណនាមដំបូង', lvl: 'N5', jp: 'ふるい ほんを たいせつに します。', romaji: 'Furui hon wo taisetsu ni shimasu.', khSound: 'ហ៊្វុរឹអ៊ី ហូន អូ តៃសេត្ស៊ឹ នី ឈីម៉ាសឹ', khMeaning: 'ថែរក្សាសៀវភៅចាស់ឲ្យបានល្អ។', note: 'ふるい = ចាស់, たいせつ = សំខាន់ / ថែរក្សា' },
+      { id: 'bk1_119', unit: 12, unitTitle: 'មេរៀនទី ១២៖ អារម្មណ៍ និងគុណនាមដំបូង', lvl: 'N5', jp: 'じょうずに よめるように なりました。', romaji: 'Jouzu ni yomeru you ni narimashita.', khSound: 'ចូហ្ស៊ុ នី យ៉ូមេរឹ យ៉ូ នី ណារីម៉ាឈីតា', khMeaning: 'ខ្ញុំអាចអានបានស្ទាត់ជំនាញហើយ។', note: '〜ように なりました = បានក្លាយជាអាចធ្វើ...' },
+      { id: 'bk1_120', unit: 12, unitTitle: 'មេរៀនទី ១២៖ អារម្មណ៍ និងគុណនាមដំបូង', lvl: 'N5', jp: 'これからも がんばります！', romaji: 'Kore kara mo ganbarimasu!', khSound: 'កូរ៉េ ការ៉ា ម៉ូ ហ្កានបារីម៉ាសឹ', khMeaning: 'ចាប់ពីពេលនេះទៅ ខ្ញុំនឹងប្រឹងប្រែងបន្តទៀត!', note: 'បញ្ចប់សៀវភៅថ្នាក់ទី ១ ដោយជោគជ័យ!' }
     ];
 
     // =========================================================================
@@ -1742,9 +2268,11 @@
     let activeCategory = 'all';
     let searchQuery = '';
     let phraseLimit = 60;
-    let jlptMode = 'kanji'; // 'kanji' | 'grammar'
+    let jlptMode = 'kanji'; // 'kanji' | 'grammar' | 'book1'
     let activeJlptLevel = 'all';
+    let activeBook1Unit = 'all';
     let jlptSearchQuery = '';
+    let jlptLimit = 50;
     let kanaMode = 'hiragana';
     let slowSpeech = false;
     let favorites = [];
@@ -2000,6 +2528,33 @@
       return card;
     }
 
+    function createBook1Card(item) {
+      const isSaved = favorites.includes(item.id);
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-info">
+          <div class="card-meta">
+            <span class="level-tag lvl-N5">ថ្នាក់ទី ១</span>
+            <span class="cat-tag">${item.unitTitle}</span>
+          </div>
+          <div class="jp-text">${item.jp}</div>
+          <div class="romaji">${item.romaji}</div>
+          <div class="kh-sound">🔊 ${item.khSound}</div>
+          <div class="kh-meaning">${item.khMeaning}</div>
+          <div class="grammar-note">📖 ${item.note}</div>
+        </div>
+        <div class="card-actions">
+          <button class="play-btn" type="button" aria-label="ចាក់សំឡេង">🔊</button>
+          <button class="fav-btn ${isSaved ? 'saved' : ''}" type="button" aria-label="រក្សាទុក">${isSaved ? '★' : '☆'}</button>
+        </div>
+      `;
+
+      card.querySelector('.play-btn').addEventListener('click', () => speakJapanese(item.speakText || item.jp, card));
+      card.querySelector('.fav-btn').addEventListener('click', () => toggleFavorite(item.id));
+      return card;
+    }
+
     function renderCategoryChips() {
       const container = document.getElementById('categoryChips');
       container.innerHTML = '';
@@ -2062,18 +2617,55 @@
     function renderJlptPills() {
       const box = document.getElementById('jlptLevelPills');
       box.innerHTML = '';
-      JLPT_LEVELS.forEach(lvl => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `level-pill ${activeJlptLevel === lvl ? 'active' : ''}`;
-        btn.textContent = lvl === 'all' ? 'ទាំងអស់' : lvl;
-        btn.addEventListener('click', () => {
-          activeJlptLevel = lvl;
-          renderJlptPills();
+      if (jlptMode === 'book1') {
+        box.className = 'chips-row';
+        const units = ['all', 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+        units.forEach(u => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `chip ${activeBook1Unit === u ? 'active' : ''}`;
+          const KH_NUMS = ['', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩', '១០', '១១', '១២'];
+          btn.textContent = u === 'all' ? 'ទាំងអស់ (១២ មេរៀន)' : `មេរៀនទី ${KH_NUMS[u] || u}`;
+          btn.addEventListener('click', () => {
+            activeBook1Unit = u;
+            jlptLimit = 50;
+            renderJlptPills();
+            renderJlpt();
+          });
+          box.appendChild(btn);
+        });
+      } else {
+        box.className = 'level-pills';
+        JLPT_LEVELS.forEach(lvl => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `level-pill ${activeJlptLevel === lvl ? 'active' : ''}`;
+          btn.textContent = lvl === 'all' ? 'ទាំងអស់' : lvl;
+          btn.addEventListener('click', () => {
+            activeJlptLevel = lvl;
+            jlptLimit = 50;
+            renderJlptPills();
+            renderJlpt();
+          });
+          box.appendChild(btn);
+        });
+      }
+    }
+
+    function appendJlptLoadMore(list, totalLen) {
+      if (totalLen > jlptLimit) {
+        const remaining = totalLen - jlptLimit;
+        const moreBtn = document.createElement('button');
+        moreBtn.type = 'button';
+        moreBtn.id = 'loadMoreJlptBtn';
+        moreBtn.className = 'load-more-btn';
+        moreBtn.textContent = `បង្ហាញបន្ថែម (+${Math.min(50, remaining)}) • នៅសល់ ${remaining} មេរៀន`;
+        moreBtn.addEventListener('click', () => {
+          jlptLimit += 50;
           renderJlpt();
         });
-        box.appendChild(btn);
-      });
+        list.appendChild(moreBtn);
+      }
     }
 
     function renderJlpt() {
@@ -2101,8 +2693,9 @@
           list.innerHTML = '<div class="empty-state">រកមិនឃើញអក្សរ Kanji ទេ 🔎</div>';
           return;
         }
-        filtered.forEach(item => list.appendChild(createKanjiCard(item)));
-      } else {
+        filtered.slice(0, jlptLimit).forEach(item => list.appendChild(createKanjiCard(item)));
+        appendJlptLoadMore(list, filtered.length);
+      } else if (jlptMode === 'grammar') {
         const filtered = GRAMMAR_DATA.filter(g => {
           const matchLvl = activeJlptLevel === 'all' || g.lvl === activeJlptLevel;
           const matchQ = !q ||
@@ -2114,28 +2707,48 @@
           return matchLvl && matchQ;
         });
 
-        document.getElementById('jlptCount').textContent = `${filtered.length} ទម្រង់`;
+        document.getElementById('jlptCount').textContent = `${filtered.length} វេយ្យាករណ៍`;
         if (filtered.length === 0) {
           list.innerHTML = '<div class="empty-state">រកមិនឃើញទម្រង់វេយ្យាករណ៍ទេ 🔎</div>';
           return;
         }
-        filtered.forEach(item => list.appendChild(createGrammarCard(item)));
+        filtered.slice(0, jlptLimit).forEach(item => list.appendChild(createGrammarCard(item)));
+        appendJlptLoadMore(list, filtered.length);
+      } else {
+        const filtered = BOOK1_DATA.filter(b => {
+          const matchUnit = activeBook1Unit === 'all' || b.unit === activeBook1Unit;
+          const matchQ = !q ||
+            b.unitTitle.toLowerCase().includes(q) ||
+            b.jp.toLowerCase().includes(q) ||
+            b.romaji.toLowerCase().includes(q) ||
+            b.khMeaning.toLowerCase().includes(q) ||
+            b.note.toLowerCase().includes(q);
+          return matchUnit && matchQ;
+        });
+
+        document.getElementById('jlptCount').textContent = `${filtered.length} មេរៀន`;
+        if (filtered.length === 0) {
+          list.innerHTML = '<div class="empty-state">រកមិនឃើញមេរៀនថ្នាក់ទី ១ ទេ 🔎</div>';
+          return;
+        }
+        filtered.slice(0, jlptLimit).forEach(item => list.appendChild(createBook1Card(item)));
+        appendJlptLoadMore(list, filtered.length);
       }
     }
 
-    document.getElementById('btnModeKanji').addEventListener('click', () => {
-      jlptMode = 'kanji';
-      document.getElementById('btnModeKanji').classList.add('active');
-      document.getElementById('btnModeGrammar').classList.remove('active');
+    function setJlptMode(mode) {
+      jlptMode = mode;
+      jlptLimit = 50;
+      document.getElementById('btnModeKanji').classList.toggle('active', mode === 'kanji');
+      document.getElementById('btnModeGrammar').classList.toggle('active', mode === 'grammar');
+      document.getElementById('btnModeBook1').classList.toggle('active', mode === 'book1');
+      renderJlptPills();
       renderJlpt();
-    });
+    }
 
-    document.getElementById('btnModeGrammar').addEventListener('click', () => {
-      jlptMode = 'grammar';
-      document.getElementById('btnModeGrammar').classList.add('active');
-      document.getElementById('btnModeKanji').classList.remove('active');
-      renderJlpt();
-    });
+    document.getElementById('btnModeKanji').addEventListener('click', () => setJlptMode('kanji'));
+    document.getElementById('btnModeGrammar').addEventListener('click', () => setJlptMode('grammar'));
+    document.getElementById('btnModeBook1').addEventListener('click', () => setJlptMode('book1'));
 
     function renderKana() {
       const grid = document.getElementById('kanaGrid');
@@ -2187,7 +2800,8 @@
       const savedPhrases = [...PHRASES, ...NUMBERS_AND_DAYS].filter(i => favorites.includes(i.id));
       const savedKanji = KANJI_DATA.filter(i => favorites.includes(i.id));
       const savedGrammar = GRAMMAR_DATA.filter(i => favorites.includes(i.id));
-      const total = savedPhrases.length + savedKanji.length + savedGrammar.length;
+      const savedBook1 = BOOK1_DATA.filter(i => favorites.includes(i.id));
+      const total = savedPhrases.length + savedKanji.length + savedGrammar.length + savedBook1.length;
 
       document.getElementById('favCount').textContent = `${total} មុខ`;
       list.innerHTML = '';
@@ -2199,6 +2813,7 @@
 
       savedKanji.forEach(item => list.appendChild(createKanjiCard(item)));
       savedGrammar.forEach(item => list.appendChild(createGrammarCard(item)));
+      savedBook1.forEach(item => list.appendChild(createBook1Card(item)));
       savedPhrases.forEach(item => list.appendChild(createItemCard(item)));
     }
 
@@ -2206,6 +2821,8 @@
     const QUIZ_FILTERS = [
       { id: 'all', label: 'ទាំងអស់' },
       { id: 'phrases', label: 'សន្ទនា' },
+      { id: 'book1', label: 'ថ្នាក់ទី ១' },
+      { id: 'grammar', label: 'វេយ្យាករណ៍' },
       { id: 'N5', label: 'N5' },
       { id: 'N4', label: 'N4' },
       { id: 'N3', label: 'N3' },
@@ -2234,12 +2851,15 @@
       const phraseItems = PHRASES.map(p => ({ id: p.id, lvl: p.lvl, jp: p.jp, speakText: p.speakText || p.jp, romaji: p.romaji, khSound: p.khSound, khMeaning: p.khMeaning }));
       const kanjiItems = KANJI_DATA.map(k => ({ id: k.id, lvl: k.lvl, jp: `${k.kanji} (${k.exWord})`, speakText: k.exKana, romaji: k.exRomaji, khSound: k.exKhSound, khMeaning: `${k.khMeaning} — ${k.exKhMeaning}` }));
       const grammarItems = GRAMMAR_DATA.map(g => ({ id: g.id, lvl: g.lvl, jp: g.jp, speakText: g.jp, romaji: g.romaji, khSound: g.khSound, khMeaning: `${g.pattern} : ${g.khMeaning}` }));
+      const book1Items = BOOK1_DATA.map(b => ({ id: b.id, lvl: b.lvl, jp: b.jp, speakText: b.speakText || b.jp, romaji: b.romaji, khSound: b.khSound, khMeaning: b.khMeaning }));
 
       if (quizFilter === 'phrases') return phraseItems;
+      if (quizFilter === 'book1') return book1Items;
+      if (quizFilter === 'grammar') return grammarItems;
       if (['N5', 'N4', 'N3', 'N2', 'N1'].includes(quizFilter)) {
-        return [...phraseItems, ...kanjiItems, ...grammarItems].filter(x => x.lvl === quizFilter);
+        return [...phraseItems, ...kanjiItems, ...grammarItems, ...book1Items].filter(x => x.lvl === quizFilter);
       }
-      return [...phraseItems, ...kanjiItems, ...grammarItems];
+      return [...phraseItems, ...kanjiItems, ...grammarItems, ...book1Items];
     }
 
     function loadQuizQuestion() {
@@ -2318,6 +2938,7 @@
 
     document.getElementById('jlptSearchInput').addEventListener('input', (e) => {
       jlptSearchQuery = e.target.value;
+      jlptLimit = 50;
       renderJlpt();
     });
 
