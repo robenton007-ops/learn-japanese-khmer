@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>រៀនភាសាជប៉ុន - សំនៀងខ្មែរ</title>
-  <meta name="description" content="កម្មវិធីរៀនភាសាជប៉ុនជាមួយសំនៀងខ្មែរ អត្ថន័យខ្មែរ តួអក្សរ Hiragana, Katakana, Kanji N5 និងសំឡេងអានច្បាស់ៗ" />
+  <title>រៀនភាសាជប៉ុន N5–N1 - សំនៀងខ្មែរ</title>
+  <meta name="description" content="កម្មវិធីរៀនភាសាជប៉ុនកម្រិត N5 ដល់ N1 សន្ទនាជីវភាព និងការងារនៅជប៉ុន តួអក្សរ Hiragana, Katakana, Kanji និងវេយ្យាករណ៍ ជាមួយសំឡេងអាន" />
   <!-- ប្រើ Font ខ្មែរស្អាតៗពី Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
       font-family: 'Kantumruy Pro', 'Noto Sans JP', sans-serif;
       background-color: var(--bg);
       color: var(--text-dark);
-      padding-bottom: 90px; /* ទុកកន្លែងសម្រាប់ Bottom Nav */
+      padding-bottom: 92px; /* ទុកកន្លែងសម្រាប់ Bottom Nav */
       min-height: 100vh;
     }
 
@@ -47,7 +47,7 @@
     header {
       background: linear-gradient(135deg, #be123c, #e11d48);
       color: white;
-      padding: 18px 16px 16px;
+      padding: 16px 16px 14px;
       border-bottom-left-radius: 20px;
       border-bottom-right-radius: 20px;
       box-shadow: 0 4px 14px rgba(225, 29, 72, 0.22);
@@ -57,7 +57,7 @@
     }
 
     .header-top {
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -66,7 +66,7 @@
     }
 
     header h1 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -75,9 +75,9 @@
     }
 
     header p {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       opacity: 0.92;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .speed-btn {
@@ -85,38 +85,27 @@
       color: white;
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 6px 11px;
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       transition: background 0.15s;
     }
 
-    .speed-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    .speed-btn.slow {
-      background: white;
-      color: var(--primary-dark);
-    }
+    .speed-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .speed-btn.slow { background: white; color: var(--primary-dark); }
 
     /* Container */
     .container {
       padding: 16px;
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
     }
 
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
     .section-title {
       font-size: 1.05rem;
@@ -142,17 +131,17 @@
     /* Search & Filter */
     .search-box {
       position: relative;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .search-input {
       width: 100%;
-      padding: 11px 14px 11px 38px;
+      padding: 10px 14px 10px 38px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--card-bg);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-dark);
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
@@ -175,25 +164,23 @@
 
     .chips-row {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
 
-    .chips-row::-webkit-scrollbar {
-      display: none;
-    }
+    .chips-row::-webkit-scrollbar { display: none; }
 
     .chip {
       border: 1px solid var(--border);
       background: var(--card-bg);
       color: var(--text-muted);
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
@@ -206,12 +193,56 @@
       border-color: var(--primary);
     }
 
+    /* Level pills */
+    .level-pills {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .level-pill {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      padding: 7px 4px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .level-pill.active {
+      background: var(--text-dark);
+      color: white;
+      border-color: var(--text-dark);
+    }
+
+    .level-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .lvl-N5 { background: #dcfce7; color: #15803d; }
+    .lvl-N4 { background: #dbeafe; color: #1d4ed8; }
+    .lvl-N3 { background: #fef3c7; color: #b45309; }
+    .lvl-N2 { background: #ffedd5; color: #c2410c; }
+    .lvl-N1 { background: #fce7f3; color: #be185d; }
+
     /* Card ទូទៅ */
     .card {
       background: var(--card-bg);
       border-radius: 16px;
-      padding: 15px 16px;
-      margin-bottom: 12px;
+      padding: 14px 15px;
+      margin-bottom: 11px;
       border: 1px solid var(--border);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
       display: flex;
@@ -221,51 +252,76 @@
       transition: transform 0.1s, border-color 0.15s;
     }
 
-    .card:active {
-      transform: scale(0.99);
-    }
+    .card:active { transform: scale(0.99); }
 
-    .card.speaking {
+    .card.speaking, .kanji-card.speaking {
       border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.12);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.14);
     }
 
-    .card-info {
-      flex: 1;
-      min-width: 0;
+    .card-info { flex: 1; min-width: 0; }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .cat-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 6px;
     }
 
     .jp-text {
       font-family: 'Noto Sans JP', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--text-dark);
-      line-height: 1.4;
+      line-height: 1.45;
       word-break: break-word;
     }
 
     .romaji {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 2px;
+      line-height: 1.35;
     }
 
     .kh-sound {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--primary);
-      margin-top: 7px;
+      margin-top: 6px;
       background: var(--primary-light);
       display: inline-block;
       padding: 3px 9px;
       border-radius: 8px;
+      line-height: 1.4;
     }
 
     .kh-meaning {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: #334155;
-      margin-top: 7px;
+      margin-top: 6px;
       line-height: 1.45;
+    }
+
+    .grammar-note {
+      font-size: 0.82rem;
+      color: #0369a1;
+      background: var(--accent-light);
+      border-radius: 8px;
+      padding: 6px 9px;
+      margin-top: 6px;
+      line-height: 1.4;
     }
 
     .card-actions {
@@ -276,119 +332,97 @@
       flex-shrink: 0;
     }
 
-    /* Kanji N5 Card */
+    /* Kanji Card */
     .kanji-card {
       background: var(--card-bg);
       border-radius: 18px;
       padding: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       border: 1px solid var(--border);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
       display: flex;
       align-items: flex-start;
-      gap: 14px;
+      gap: 12px;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    .kanji-card.speaking {
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.12);
-    }
-
-    .kanji-box {
-      width: 66px;
-      flex-shrink: 0;
-      text-align: center;
-    }
+    .kanji-box { width: 62px; flex-shrink: 0; text-align: center; }
 
     .kanji-glyph {
-      width: 66px;
-      height: 66px;
-      border-radius: 16px;
+      width: 62px;
+      height: 62px;
+      border-radius: 15px;
       background: var(--primary-light);
       border: 1px solid #fecdd3;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Noto Sans JP', sans-serif;
-      font-size: 2.15rem;
+      font-size: 2rem;
       font-weight: 700;
       color: var(--primary-dark);
     }
 
     .kanji-strokes {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       margin-top: 5px;
       font-weight: 600;
     }
 
-    .kanji-details {
-      flex: 1;
-      min-width: 0;
-    }
+    .kanji-details { flex: 1; min-width: 0; }
 
     .kanji-meaning {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--text-dark);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
     }
 
     .kanji-readings {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      font-size: 0.8rem;
+      gap: 3px;
+      font-size: 0.79rem;
       color: #334155;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .reading-tag {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 6px;
       margin-right: 4px;
     }
 
-    .tag-on {
-      background: var(--accent-light);
-      color: #0369a1;
-    }
-
-    .tag-kun {
-      background: #fef3c7;
-      color: #b45309;
-    }
+    .tag-on { background: var(--accent-light); color: #0369a1; }
+    .tag-kun { background: #fef3c7; color: #b45309; }
 
     .kanji-example {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 7px 10px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       line-height: 1.45;
     }
 
-    .kanji-example strong {
-      font-family: 'Noto Sans JP', sans-serif;
-      color: var(--text-dark);
-    }
-
-    .kanji-ex-sound {
-      color: var(--primary);
-      font-weight: 600;
-    }
+    .kanji-example strong { font-family: 'Noto Sans JP', sans-serif; color: var(--text-dark); }
+    .kanji-ex-sound { color: var(--primary); font-weight: 600; }
 
     /* ប៊ូតុងចាក់សំឡេង */
     .play-btn {
       background: var(--primary);
       color: white;
       border: none;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -396,16 +430,11 @@
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(225, 29, 72, 0.25);
       transition: transform 0.15s, background 0.15s;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
 
-    .play-btn:hover {
-      background: var(--primary-dark);
-    }
-
-    .play-btn:active {
-      transform: scale(0.92);
-    }
+    .play-btn:hover { background: var(--primary-dark); }
+    .play-btn:active { transform: scale(0.92); }
 
     .fav-btn {
       background: transparent;
@@ -418,44 +447,37 @@
       transition: transform 0.15s, color 0.15s;
     }
 
-    .fav-btn.saved {
-      color: #f59e0b;
-    }
+    .fav-btn.saved { color: #f59e0b; }
+    .fav-btn:active { transform: scale(1.2); }
 
-    .fav-btn:active {
-      transform: scale(1.2);
-    }
-
-    /* Kana Grid */
-    .kana-toggle {
+    /* Segmented toggle */
+    .seg-toggle {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
       background: var(--card-bg);
       padding: 5px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .kana-toggle-btn {
+    .seg-toggle-btn {
       border: none;
       background: transparent;
-      padding: 9px 12px;
+      padding: 8px 10px;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
       transition: all 0.15s;
     }
 
-    .kana-toggle-btn.active {
-      background: var(--primary);
-      color: white;
-    }
+    .seg-toggle-btn.active { background: var(--primary); color: white; }
 
+    /* Kana Grid */
     .kana-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -473,78 +495,19 @@
       user-select: none;
     }
 
-    .kana-cell:active {
-      transform: scale(0.95);
-    }
-
-    .kana-cell.speaking {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-
-    .kana-cell.empty {
-      background: transparent;
-      border: 1px dashed #e2e8f0;
-      cursor: default;
-      opacity: 0.4;
-    }
-
-    .kana-char {
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      line-height: 1.25;
-    }
-
-    .kana-romaji {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .kana-kh {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--primary);
-      margin-top: 2px;
-    }
+    .kana-cell:active { transform: scale(0.95); }
+    .kana-cell.speaking { border-color: var(--primary); background: var(--primary-light); }
+    .kana-cell.empty { background: transparent; border: 1px dashed #e2e8f0; cursor: default; opacity: 0.4; }
+    .kana-char { font-family: 'Noto Sans JP', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--text-dark); line-height: 1.25; }
+    .kana-romaji { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+    .kana-kh { font-size: 0.74rem; font-weight: 600; color: var(--primary); margin-top: 2px; }
 
     /* Quiz */
-    .quiz-mode-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--card-bg);
-      padding: 4px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
-    .quiz-mode-btn {
-      border: none;
-      background: transparent;
-      padding: 8px 6px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .quiz-mode-btn.active {
-      background: var(--primary);
-      color: white;
-    }
-
     .quiz-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 20px 16px;
+      padding: 18px 16px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
@@ -552,33 +515,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      font-size: 0.85rem;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
       color: var(--text-muted);
       font-weight: 600;
     }
 
     .quiz-prompt {
       text-align: center;
-      padding: 18px 12px;
+      padding: 16px 12px;
       background: var(--bg);
       border-radius: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .quiz-jp {
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 6px;
-    }
-
-    .quiz-sub {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
+    .quiz-jp { font-family: 'Noto Sans JP', sans-serif; font-size: 1.55rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; line-height: 1.35; }
+    .quiz-sub { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px; }
 
     .quiz-listen-btn {
       display: inline-flex;
@@ -590,15 +542,12 @@
       border-radius: 999px;
       padding: 8px 16px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .quiz-options {
-      display: grid;
-      gap: 10px;
-    }
+    .quiz-options { display: grid; gap: 9px; }
 
     .quiz-opt {
       width: 100%;
@@ -606,40 +555,20 @@
       background: var(--card-bg);
       border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--text-dark);
       cursor: pointer;
       transition: all 0.15s;
     }
 
-    .quiz-opt:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .quiz-opt.correct { background: var(--success-light); border-color: var(--success); color: #14532d; font-weight: 600; }
+    .quiz-opt.wrong { background: var(--danger-light); border-color: var(--danger); color: #7f1d1d; }
 
-    .quiz-opt.correct {
-      background: var(--success-light);
-      border-color: var(--success);
-      color: #14532d;
-      font-weight: 600;
-    }
-
-    .quiz-opt.wrong {
-      background: var(--danger-light);
-      border-color: var(--danger);
-      color: #7f1d1d;
-    }
-
-    .quiz-feedback {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 0.9rem;
-      font-weight: 600;
-      min-height: 22px;
-    }
+    .quiz-feedback { margin-top: 12px; text-align: center; font-size: 0.88rem; font-weight: 600; min-height: 22px; }
 
     .quiz-next-btn {
       width: 100%;
@@ -650,28 +579,25 @@
       border-radius: 14px;
       padding: 12px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       display: none;
     }
 
-    .quiz-next-btn.show {
-      display: block;
-    }
+    .quiz-next-btn.show { display: block; }
 
-    /* Empty state */
     .empty-state {
       text-align: center;
-      padding: 36px 16px;
+      padding: 32px 16px;
       background: var(--card-bg);
       border: 1px dashed var(--border);
       border-radius: 16px;
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
-    /* Toast notice for TTS */
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 84px;
@@ -692,10 +618,7 @@
       text-overflow: ellipsis;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -723,7 +646,7 @@
       padding: 5px 2px;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 600;
       cursor: pointer;
       border-radius: 10px;
@@ -731,14 +654,8 @@
       min-width: 0;
     }
 
-    .nav-item .nav-icon {
-      font-size: 1.15rem;
-      line-height: 1.1;
-    }
-
-    .nav-item.active {
-      color: var(--primary);
-    }
+    .nav-item .nav-icon { font-size: 1.15rem; line-height: 1.1; }
+    .nav-item.active { color: var(--primary); }
   </style>
 </head>
 <body>
@@ -746,8 +663,8 @@
   <header>
     <div class="header-top">
       <div>
-        <h1>🇯🇵 រៀនភាសាជប៉ុន - សំនៀងខ្មែរ</h1>
-        <p>រៀនពាក្យ តួអក្សរ Kanji N5 និងសំឡេងអានជប៉ុន</p>
+        <h1>🇯🇵 រៀនភាសាជប៉ុន N5–N1</h1>
+        <p>សំនៀងខ្មែរ • សន្ទនារស់នៅ &amp; ធ្វើការនៅជប៉ុន</p>
       </div>
       <button id="speedToggle" class="speed-btn" type="button" aria-label="ប្តូរល្បឿនសំឡេង">
         🐢 យឺត: បិទ
@@ -756,67 +673,63 @@
   </header>
 
   <main class="container">
-    <!-- Tab 1: ពាក្យ និងប្រយោគប្រចាំថ្ងៃ -->
+    <!-- Tab 1: សន្ទនាគ្រប់ប្រភេទ -->
     <section id="tab-phrases" class="tab-panel active">
       <div class="section-title">
-        <span>ឃ្លា និងប្រយោគប្រចាំថ្ងៃ</span>
-        <span id="phraseCount" class="badge">0 ឃ្លា</span>
+        <span>សន្ទនារស់នៅ &amp; ធ្វើការនៅជប៉ុន</span>
+        <span id="phraseCount" class="badge">0 ប្រយោគ</span>
       </div>
 
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input
-          id="searchInput"
-          class="search-input"
-          type="search"
-          placeholder="ស្វែងរកពាក្យជប៉ុន Romaji ឬអត្ថន័យខ្មែរ..."
-        />
+        <input id="searchInput" class="search-input" type="search" placeholder="ស្វែងរកសន្ទនា ការងារ រស់នៅ ជប៉ុន ឬខ្មែរ..." />
       </div>
 
       <div id="categoryChips" class="chips-row"></div>
       <div id="phraseList"></div>
     </section>
 
-    <!-- Tab 2: តួអក្សរជប៉ុន (Hiragana & Katakana) -->
+    <!-- Tab 2: តួអក្សរ Hiragana & Katakana -->
     <section id="tab-kana" class="tab-panel">
       <div class="section-title">
         <span>តារាងតួអក្សរជប៉ុន</span>
         <span id="kanaBadge" class="badge">Hiragana</span>
       </div>
 
-      <div class="kana-toggle">
-        <button id="btnHiragana" class="kana-toggle-btn active" type="button">ហ៊ីរ៉ាហ្គាណា (あ)</button>
-        <button id="btnKatakana" class="kana-toggle-btn" type="button">កាតាកាណា (ア)</button>
+      <div class="seg-toggle">
+        <button id="btnHiragana" class="seg-toggle-btn active" type="button">ហ៊ីរ៉ាហ្គាណា (あ)</button>
+        <button id="btnKatakana" class="seg-toggle-btn" type="button">កាតាកាណា (ア)</button>
       </div>
 
       <div id="kanaGrid" class="kana-grid"></div>
     </section>
 
-    <!-- Tab 3: Kanji កម្រិត N5 -->
-    <section id="tab-kanji" class="tab-panel">
+    <!-- Tab 3: Kanji & វេយ្យាករណ៍ N5 - N1 -->
+    <section id="tab-jlpt" class="tab-panel">
       <div class="section-title">
-        <span>មេរៀន Kanji កម្រិត N5</span>
-        <span id="kanjiCount" class="badge">0 អក្សរ</span>
+        <span>មេរៀន JLPT កម្រិត N5 → N1</span>
+        <span id="jlptCount" class="badge">0 មេរៀន</span>
       </div>
+
+      <div class="seg-toggle">
+        <button id="btnModeKanji" class="seg-toggle-btn active" type="button">漢 អក្សរ Kanji</button>
+        <button id="btnModeGrammar" class="seg-toggle-btn" type="button">📘 វេយ្យាករណ៍ N5–N1</button>
+      </div>
+
+      <div id="jlptLevelPills" class="level-pills"></div>
 
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input
-          id="kanjiSearchInput"
-          class="search-input"
-          type="search"
-          placeholder="ស្វែងរក Kanji អាន ឬអត្ថន័យខ្មែរ..."
-        />
+        <input id="jlptSearchInput" class="search-input" type="search" placeholder="ស្វែងរក Kanji វេយ្យាករណ៍ ឬអត្ថន័យខ្មែរ..." />
       </div>
 
-      <div id="kanjiCategoryChips" class="chips-row"></div>
-      <div id="kanjiList"></div>
+      <div id="jlptList"></div>
     </section>
 
-    <!-- Tab 4: លេខ និងថ្ងៃ -->
+    <!-- Tab 4: លេខ ពេលវេលា & ឯកតា -->
     <section id="tab-numbers" class="tab-panel">
       <div class="section-title">
-        <span>លេខរាប់ និងថ្ងៃក្នុងសប្តាហ៍</span>
+        <span>លេខ ម៉ោង ថ្ងៃ ខែ &amp; ឯកតារាប់</span>
         <span class="badge">មូលដ្ឋានគ្រឹះ</span>
       </div>
       <div id="numberList"></div>
@@ -829,11 +742,7 @@
         <span class="badge">ស្តាប់ &amp; ជ្រើសរើស</span>
       </div>
 
-      <div class="quiz-mode-row">
-        <button class="quiz-mode-btn active" data-mode="all" type="button">ទាំងអស់</button>
-        <button class="quiz-mode-btn" data-mode="phrases" type="button">ពាក្យប្រចាំថ្ងៃ</button>
-        <button class="quiz-mode-btn" data-mode="kanji" type="button">Kanji N5</button>
-      </div>
+      <div id="quizFilterChips" class="chips-row"></div>
 
       <div class="quiz-card">
         <div class="quiz-stats">
@@ -844,9 +753,7 @@
         <div class="quiz-prompt">
           <div id="quizJp" class="quiz-jp">こんにちは</div>
           <div id="quizRomaji" class="quiz-sub">Konnichiwa • កូននីឈីវ៉ា</div>
-          <button id="quizSpeakBtn" class="quiz-listen-btn" type="button">
-            🔊 ស្តាប់សំឡេងម្តងទៀត
-          </button>
+          <button id="quizSpeakBtn" class="quiz-listen-btn" type="button">🔊 ស្តាប់សំឡេងម្តងទៀត</button>
         </div>
 
         <div id="quizOptions" class="quiz-options"></div>
@@ -858,7 +765,7 @@
     <!-- Tab 6: ចំណូលចិត្ត -->
     <section id="tab-favorites" class="tab-panel">
       <div class="section-title">
-        <span>ពាក្យ និង Kanji ដែលបានរក្សាទុក</span>
+        <span>មេរៀនដែលបានរក្សាទុក</span>
         <span id="favCount" class="badge">0 មុខ</span>
       </div>
       <div id="favList"></div>
@@ -871,19 +778,19 @@
   <nav class="bottom-nav" aria-label="ម៉ឺនុយខាងក្រោម">
     <button class="nav-item active" data-tab="tab-phrases" type="button">
       <span class="nav-icon">💬</span>
-      <span>ពាក្យ</span>
+      <span>សន្ទនា</span>
     </button>
     <button class="nav-item" data-tab="tab-kana" type="button">
       <span class="nav-icon">あ</span>
       <span>តួអក្សរ</span>
     </button>
-    <button class="nav-item" data-tab="tab-kanji" type="button">
+    <button class="nav-item" data-tab="tab-jlpt" type="button">
       <span class="nav-icon">漢</span>
-      <span>Kanji N5</span>
+      <span>N5–N1</span>
     </button>
     <button class="nav-item" data-tab="tab-numbers" type="button">
       <span class="nav-icon">🔢</span>
-      <span>លេខ</span>
+      <span>លេខ/ម៉ោង</span>
     </button>
     <button class="nav-item" data-tab="tab-quiz" type="button">
       <span class="nav-icon">🎯</span>
@@ -896,50 +803,132 @@
   </nav>
 
   <script>
-    // ទិន្នន័យពាក្យ និងប្រយោគជប៉ុន
+    // =========================================================================
+    // ១. ប្រភេទ និងសន្ទនាគ្រប់ប្រភេទ (រស់នៅ និងធ្វើការនៅជប៉ុន)
+    // =========================================================================
     const CATEGORIES = [
       { id: 'all', label: 'ទាំងអស់' },
-      { id: 'greetings', label: 'សួរស្តី' },
-      { id: 'polite', label: 'ការសន្ទនា' },
-      { id: 'food', label: 'អាហារ' },
-      { id: 'travel', label: 'ធ្វើដំណើរ & ទិញឥវ៉ាន់' }
+      { id: 'greetings', label: 'សួរស្តី & ណែនាំខ្លួន' },
+      { id: 'work', label: 'ការងារ & រោងចក្រ/ការិយាល័យ' },
+      { id: 'keigo', label: 'ភាសាគួរសម Keigo' },
+      { id: 'living', label: 'ជីវភាព & ផ្ទះជួល' },
+      { id: 'admin', label: 'សាលាក្រុង & ធនាគារ' },
+      { id: 'food', label: 'អាហារ & ភោជនីយដ្ឋាន' },
+      { id: 'shopping', label: 'ទិញឥវ៉ាន់ & ហាង' },
+      { id: 'travel', label: 'ធ្វើដំណើរ & រថភ្លើង' },
+      { id: 'emergency', label: 'ពេទ្យ & គ្រាអាសន្ន' }
     ];
+
+    const CAT_LABELS = Object.fromEntries(CATEGORIES.map(c => [c.id, c.label]));
 
     const PHRASES = [
-      { id: 'p1', cat: 'greetings', jp: 'おはようございます', romaji: 'Ohayou gozaimasu', khSound: 'អូហាយ៉ូ ហ្គោហ្សៃម៉ាសឹ', khMeaning: 'អរុណសួស្តី (ផ្លូវការ)' },
-      { id: 'p2', cat: 'greetings', jp: 'こんにちは', romaji: 'Konnichiwa', khSound: 'កូននីឈីវ៉ា', khMeaning: 'សួស្តី (ពេលថ្ងៃ)' },
-      { id: 'p3', cat: 'greetings', jp: 'こんばんは', romaji: 'Konbanwa', khSound: 'កូនបានវ៉ា', khMeaning: 'សួស្តីពេលល្ងាច' },
-      { id: 'p4', cat: 'greetings', jp: 'おやすみなさい', romaji: 'Oyasuminasai', khSound: 'អូយ៉ាស៊ុមីណាសៃ', khMeaning: 'រាត្រីសួស្តី / សុបិន្តល្អ' },
-      { id: 'p5', cat: 'greetings', jp: 'さようなら', romaji: 'Sayounara', khSound: 'សាយ៉ូណារ៉ា', khMeaning: 'លាហើយ' },
-      { id: 'p6', cat: 'greetings', jp: 'またね', romaji: 'Mata ne', khSound: 'ម៉ាតា ណេ', khMeaning: 'ជួបគ្នាពេលក្រោយណា (ស្និទ្ធស្នាល)' },
-      { id: 'p7', cat: 'greetings', jp: 'お元気ですか', romaji: 'Ogenki desu ka', khSound: 'អូហ្គេនគី ដេសឹ កា', khMeaning: 'តើអ្នកសុខសប្បាយជាទេ?' },
-      { id: 'p8', cat: 'greetings', jp: 'はい、元気です', romaji: 'Hai, genki desu', khSound: 'ហៃ ហ្គេនគី ដេសឹ', khMeaning: 'បាទ/ចាស ខ្ញុំសុខសប្បាយទេ' },
+      // សួរស្តី & ណែនាំខ្លួន
+      { id: 'p1', cat: 'greetings', lvl: 'N5', jp: 'おはようございます', romaji: 'Ohayou gozaimasu', khSound: 'អូហាយ៉ូ ហ្គោហ្សៃម៉ាសឹ', khMeaning: 'អរុណសួស្តី (ប្រើពេលព្រឹក និងពេលចូលធ្វើការ)' },
+      { id: 'p2', cat: 'greetings', lvl: 'N5', jp: 'こんにちは', romaji: 'Konnichiwa', khSound: 'កូននីឈីវ៉ា', khMeaning: 'សួស្តី (ពេលថ្ងៃ)' },
+      { id: 'p3', cat: 'greetings', lvl: 'N5', jp: 'こんばんは', romaji: 'Konbanwa', khSound: 'កូនបានវ៉ា', khMeaning: 'សួស្តីពេលល្ងាច' },
+      { id: 'p4', cat: 'greetings', lvl: 'N5', jp: 'おやすみなさい', romaji: 'Oyasuminasai', khSound: 'អូយ៉ាស៊ុមីណាសៃ', khMeaning: 'រាត្រីសួស្តី / សុបិន្តល្អ' },
+      { id: 'p5', cat: 'greetings', lvl: 'N5', jp: 'はじめまして。カンボジアから来ました。', romaji: 'Hajimemashite. Kanbojia kara kimashita.', khSound: 'ហាជីមេម៉ាឈីតេ។ កាំបូជីអា ការ៉ា គីម៉ាឈីតា', khMeaning: 'រីករាយដែលបានស្គាល់។ ខ្ញុំមកពីប្រទេសកម្ពុជា។' },
+      { id: 'p6', cat: 'greetings', lvl: 'N5', jp: 'これからよろしくお願いします。', romaji: 'Kore kara yoroshiku onegaishimasu.', khSound: 'កូរ៉េ ការ៉ា យ៉ូរ៉ូឈីគុ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'ចាប់ពីពេលនេះទៅ សូមជួយណែនាំ និងមើលថែផង។' },
+      { id: 'p7', cat: 'greetings', lvl: 'N5', jp: 'お元気ですか？ はい、元気です。', romaji: 'Ogenki desu ka? Hai, genki desu.', khSound: 'អូហ្គេនគី ដេសឹ កា? ហៃ ហ្គេនគី ដេសឹ', khMeaning: 'តើអ្នកសុខសប្បាយជាទេ? បាទ/ចាស ខ្ញុំសុខសប្បាយទេ។' },
+      { id: 'p8', cat: 'greetings', lvl: 'N4', jp: '日本語がまだ上手ではありません。', romaji: 'Nihongo ga mada jouzu dewa arimasen.', khSound: 'នីហុងហ្គោ ហ្កា ម៉ាដា ចូហ្ស៊ុ ដេវ៉ា អារីម៉ាសេន', khMeaning: 'ភាសាជប៉ុនរបស់ខ្ញុំមិនទាន់ពូកែនៅឡើយទេ។' },
+      { id: 'p9', cat: 'greetings', lvl: 'N4', jp: 'ゆっくり話していただけませんか？', romaji: 'Yukkuri hanashite itadakemasen ka?', khSound: 'យុគគុរី ហាណាឈីតេ អ៊ីតាដាកេម៉ាសេន កា?', khMeaning: 'តើអ្នកអាចនិយាយយឺតៗបន្តិចបានទេ?' },
+      { id: 'p10', cat: 'greetings', lvl: 'N5', jp: 'また明日会いましょう。', romaji: 'Mata ashita aimashou.', khSound: 'ម៉ាតា អាឈីតា អៃម៉ាស្យូ', khMeaning: 'ជួបគ្នាថ្ងៃស្អែកទៀត។' },
 
-      { id: 'p9', cat: 'polite', jp: 'ありがとうございます', romaji: 'Arigatou gozaimasu', khSound: 'អារីហ្កាតូ ហ្គោហ្សៃម៉ាសឹ', khMeaning: 'សូមអរគុណច្រើន (ផ្លូវការ)' },
-      { id: 'p10', cat: 'polite', jp: 'どういたしまして', romaji: 'Dou itashimashite', khSound: 'ដូ អ៊ីតាឈីម៉ាឈីតេ', khMeaning: 'មិនអីទេ / ដោយក្តីរីករាយ' },
-      { id: 'p11', cat: 'polite', jp: 'すみません', romaji: 'Sumimasen', khSound: 'ស៊ុមីម៉ាសេន', khMeaning: 'សូមទោស / សុំអនុញ្ញាតសួរ' },
-      { id: 'p12', cat: 'polite', jp: 'ごめんなさい', romaji: 'Gomennasai', khSound: 'ហ្គោមេនណាសៃ', khMeaning: 'ខ្ញុំសុំទោស' },
-      { id: 'p13', cat: 'polite', jp: 'お願いします', romaji: 'Onegaishimasu', khSound: 'អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'សូមមេត្តា / សូមជួយផង' },
-      { id: 'p14', cat: 'polite', jp: 'わかりました', romaji: 'Wakarimashita', khSound: 'វ៉ាការីម៉ាឈីតា', khMeaning: 'ខ្ញុំយល់ហើយ' },
-      { id: 'p15', cat: 'polite', jp: 'わかりません', romaji: 'Wakarimasen', khSound: 'វ៉ាការីម៉ាសេន', khMeaning: 'ខ្ញុំមិនយល់ទេ' },
-      { id: 'p16', cat: 'polite', jp: 'もう一度お願いします', romaji: 'Mou ichido onegaishimasu', khSound: 'ម៉ូ អ៊ីឈីដុ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'សូមនិយាយម្តងទៀត' },
+      // ការងារ & រោងចក្រ/ការិយាល័យ
+      { id: 'w1', cat: 'work', lvl: 'N4', jp: 'おはようございます。今日もよろしくお願いします。', romaji: 'Ohayou gozaimasu. Kyou mo yoroshiku onegaishimasu.', khSound: 'អូហាយ៉ូ ហ្គោហ្សៃម៉ាសឹ។ ឃ្យូ ម៉ូ យ៉ូរ៉ូឈីគុ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'អរុណសួស្តី។ ថ្ងៃនេះក៏សូមជួយណែនាំផងដែរ (ពេលមកដល់កន្លែងធ្វើការ)។' },
+      { id: 'w2', cat: 'work', lvl: 'N4', jp: 'お疲れ様です。', romaji: 'Otsukaresama desu.', khSound: 'អូត្ស៊ឹការ៉េសាម៉ា ដេសឹ', khMeaning: 'អរគុណសម្រាប់ការខិតខំប្រឹងប្រែងធ្វើការ (ពាក្យរាក់ទាក់ជាមួយមិត្តរួមការងារ)។' },
+      { id: 'w3', cat: 'work', lvl: 'N4', jp: 'お先に失礼します。', romaji: 'Osaki ni shitsurei shimasu.', khSound: 'អូសាគី នី ឈីត្ស៊ឹរេ ឈីម៉ាសឹ', khMeaning: 'ខ្ញុំសុំអនុញ្ញាតត្រឡប់ទៅផ្ទះមុនហើយ (ពេលចេញពីធ្វើការមុនគេ)។' },
+      { id: 'w4', cat: 'work', lvl: 'N4', jp: 'ただいま戻りました。', romaji: 'Tadaima modorimashita.', khSound: 'តាដៃម៉ា ម៉ូដូរីម៉ាឈីតា', khMeaning: 'ខ្ញុំបានត្រឡប់មកដល់វិញហើយ (ពេលចេញទៅក្រៅហើយចូលការិយាល័យវិញ)។' },
+      { id: 'w5', cat: 'work', lvl: 'N4', jp: 'すみません、今お時間よろしいですか？', romaji: 'Sumimasen, ima ojikan yoroshii desu ka?', khSound: 'ស៊ុមីម៉ាសេន អ៊ីម៉ា អូជីកាន់ យ៉ូរ៉ូឈី ដេសឹ កា?', khMeaning: 'សូមទោស តើពេលនេះអ្នកមានពេលទំនេរទេ? (ពេលសុំពិភាក្សាការងារ)' },
+      { id: 'w6', cat: 'work', lvl: 'N4', jp: 'もう一度やり方を教えていただけますか？', romaji: 'Mou ichido yarikata wo oshiete itadakemasu ka?', khSound: 'ម៉ូ អ៊ីឈីដុ យ៉ារីកាតា អូ អូឈីអេតេ អ៊ីតាដាកេម៉ាសឹ កា?', khMeaning: 'តើអ្នកអាចបង្រៀនរបៀបធ្វើម្តងទៀតបានទេ?' },
+      { id: 'w7', cat: 'work', lvl: 'N4', jp: '確認していただけますか？', romaji: 'Kakunin shite itadakemasu ka?', khSound: 'កាគុនីន ឈីតេ អ៊ីតាដាកេម៉ាសឹ កា?', khMeaning: 'តើអ្នកអាចជួយពិនិត្យមើលបន្តិចបានទេ?' },
+      { id: 'w8', cat: 'work', lvl: 'N5', jp: 'この仕事は終わりました。次は何をしましょうか？', romaji: 'Kono shigoto wa owarimashita. Tsugi wa nani wo shimashou ka?', khSound: 'កូណូ ឈីហ្គោតូ វ៉ា អូវ៉ារីម៉ាឈីតា។ ត្ស៊ឹហ្គី វ៉ា ណានី អូ ឈីម៉ាស្យូ កា?', khMeaning: 'ការងារនេះរួចរាល់ហើយ។ តើបន្ទាប់ត្រូវធ្វើអ្វីទៀត?' },
+      { id: 'w9', cat: 'work', lvl: 'N4', jp: '手伝いましょうか？', romaji: 'Tetsudaimashou ka?', khSound: 'តេត្ស៊ឹដៃម៉ាស្យូ កា?', khMeaning: 'តើឲ្យខ្ញុំជួយធ្វើដែរទេ?' },
+      { id: 'w10', cat: 'work', lvl: 'N3', jp: '機械の調子が悪いです。', romaji: 'Kikai no choushi ga warui desu.', khSound: 'គីកៃ ណូ ឈូឈី ហ្កា វ៉ារុយ ដេសឹ', khMeaning: 'ម៉ាស៊ីនដំណើរការមិនសូវស្រួលទេ / ខូចហើយ។' },
+      { id: 'w11', cat: 'work', lvl: 'N4', jp: '危ないですので、気をつけてください。', romaji: 'Abunai desu node, ki wo tsukete kudasai.', khSound: 'អាប៊ុណៃ ដេសឹ ណូដេ គី អូ ត្ស៊ឹគិតេ គុដាសៃ', khMeaning: 'ដោយសារវាគ្រោះថ្នាក់ សូមប្រុងប្រយ័ត្នផង។' },
+      { id: 'w12', cat: 'work', lvl: 'N3', jp: 'ミスをしてしまい、申し訳ございません。', romaji: 'Misu wo shite shimai, moushiwake gozaimasen.', khSound: 'មីស៊ុ អូ ឈីតេ ឈីម៉ៃ ម៉ូឈីវ៉ាកេ ហ្គោហ្សៃម៉ាសេន', khMeaning: 'ខ្ញុំសូមអភ័យទោសយ៉ាងខ្លាំងដែលបានធ្វើខុសឆ្គង។' },
+      { id: 'w13', cat: 'work', lvl: 'N3', jp: '電車が遅れているため、少し遅刻します。', romaji: 'Densha ga okurete iru tame, sukoshi chikoku shimasu.', khSound: 'ដេនស្យា ហ្កា អូគុរ៉េតេ អ៊ីរឹ តាម៉េ ស៊ុកូឈី ឈីកូគុ ឈីម៉ាសឹ', khMeaning: 'ដោយសាររថភ្លើងយឺត ខ្ញុំនឹងទៅដល់យឺតបន្តិច។' },
+      { id: 'w14', cat: 'work', lvl: 'N3', jp: '体調が悪いので、本日お休みをいただいてもよろしいでしょうか？', romaji: 'Taichou ga warui node, honjitsu oyasumi wo itadaitemo yoroshii deshou ka?', khSound: 'តៃឈូ ហ្កា វ៉ារុយ ណូដេ ហុនជិត្ស៊ឹ អូយ៉ាស៊ុមី អូ អ៊ីតាដៃតេម៉ូ យ៉ូរ៉ូឈី ដេស្យូ កា?', khMeaning: 'ដោយសារសុខភាពមិនសូវស្រួល តើថ្ងៃនេះខ្ញុំសុំច្បាប់ឈប់សម្រាកមួយថ្ងៃបានទេ?' },
+      { id: 'w15', cat: 'work', lvl: 'N3', jp: '来週の金曜日に有給休暇を取りたいです。', romaji: 'Raishuu no kinyoubi ni yuukyuu kyuuka wo toritai desu.', khSound: 'រ៉ៃស្យូ ណូ គីនយ៉ូប៊ី នី យូឃ្យូ ឃ្យូកា អូ តូរីតៃ ដេសឹ', khMeaning: 'ថ្ងៃសុក្រសប្តាហ៍ក្រោយ ខ្ញុំចង់សុំឈប់សម្រាកប្រចាំឆ្នាំ (មានប្រាក់ខែ)។' },
+      { id: 'w16', cat: 'work', lvl: 'N3', jp: '今日は残業できますか？ はい、大丈夫です。', romaji: 'Kyou wa zangyou dekimasu ka? Hai, daijoubu desu.', khSound: 'ឃ្យូ វ៉ា ហ្សាន់ហ្គ្យូ ដេគីម៉ាសឹ កា? ហៃ ដៃចូប៊ុ ដេសឹ', khMeaning: 'តើថ្ងៃនេះអាចធ្វើការថែមម៉ោងបានទេ? បាទ/ចាស បាន។' },
+      { id: 'w17', cat: 'work', lvl: 'N3', jp: '休憩時間は何時から何時までですか？', romaji: 'Kyuukei jikan wa nanji kara nanji made desu ka?', khSound: 'ឃ្យូកេ ជីកាន់ វ៉ា ណាន់ជិ ការ៉ា ណាន់ជិ ម៉ាដេ ដេសឹ កា?', khMeaning: 'តើម៉ោងសម្រាកចាប់ពីម៉ោងប៉ុន្មានដល់ម៉ោងប៉ុន្មាន?' },
+      { id: 'w18', cat: 'work', lvl: 'N2', jp: '報告書を作成しましたので、ご確認ください。', romaji: 'Houkokusho wo sakusei shimashita node, gokakunin kudasai.', khSound: 'ហូកូគុស្យូ អូ សាគុសេ ឈីម៉ាឈីតា ណូដេ ហ្គោគាគុនីន គុដាសៃ', khMeaning: 'ខ្ញុំបានធ្វើរបាយការណ៍រួចរាល់ហើយ សូមមេត្តាជួយត្រួតពិនិត្យ។' },
+      { id: 'w19', cat: 'work', lvl: 'N2', jp: '給料明細はどこでもらえますか？', romaji: 'Kyuuryou meisai wa doko de moraemasu ka?', khSound: 'ឃ្យូរ្យូ មេសៃ វ៉ា ដូកូ ដេ ម៉ូរ៉ាអេម៉ាសឹ កា?', khMeaning: 'តើអាចទទួលវិក្កយបត្របើកប្រាក់ខែនៅឯណា?' },
+      { id: 'w20', cat: 'work', lvl: 'N2', jp: '安全第一で作業を進めましょう。', romaji: 'Anzen daiichi de sagyou wo susumemashou.', khSound: 'អាន់ហ្សេន ដៃអ៊ីឈិ ដេ សាហ្គ្យូ អូ ស៊ុស៊ុមេម៉ាស្យូ', khMeaning: 'សូមអនុវត្តការងារដោយគិតគូរពីសុវត្ថិភាពជាចម្បង។' },
 
-      { id: 'p17', cat: 'food', jp: 'いただきます', romaji: 'Itadakimasu', khSound: 'អ៊ីតាដាគីម៉ាសឹ', khMeaning: 'សូមអនុញ្ញាតពិសា (មុនញ៉ាំអាហារ)' },
-      { id: 'p18', cat: 'food', jp: 'ごちそうさまでした', romaji: 'Gochisousama deshita', khSound: 'ហ្គោឈីសូសាម៉ា ដេឈីតា', khMeaning: 'អរគុណសម្រាប់អាហារ (ក្រោយញ៉ាំរួច)' },
-      { id: 'p19', cat: 'food', jp: 'おいしいです', romaji: 'Oishii desu', khSound: 'អូអ៊ីឈី ដេសឹ', khMeaning: 'ឆ្ងាញ់ណាស់' },
-      { id: 'p20', cat: 'food', jp: 'お水をお願いします', romaji: 'Omizu wo onegaishimasu', khSound: 'អូមីហ្ស៊ុ អូ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'សូមទឹកមួយកែវ' },
-      { id: 'p21', cat: 'food', jp: 'メニューをください', romaji: 'Menyuu wo kudasai', khSound: 'មេនញូ អូ គុដាសៃ', khMeaning: 'សូមមើលបញ្ជីមុខម្ហូប' },
-      { id: 'p22', cat: 'food', jp: 'お会計お願いします', romaji: 'Okaikei onegaishimasu', khSound: 'អូកៃកេ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'សូមគិតលុយ' },
+      // ភាសាគួរសម Keigo (N3 - N1)
+      { id: 'keg1', cat: 'keigo', lvl: 'N3', jp: '承知いたしました。すぐに対応いたします。', romaji: 'Shouchi itashimashita. Sugu ni taiou itashimasu.', khSound: 'ស្យូឈី អ៊ីតាឈីម៉ាឈីតា។ ស៊ុហ្គុ នី តៃអូ អ៊ីតាឈីម៉ាសឹ', khMeaning: 'ខ្ញុំបានយល់ព្រម/ទទួលជ្រាបហើយ។ នឹងចាត់ចែងភ្លាមៗ។' },
+      { id: 'keg2', cat: 'keigo', lvl: 'N3', jp: 'かしこまりました。少々お待ちくださいませ。', romaji: 'Kashikomarimashita. Shoushou omachi kudasaimase.', khSound: 'កាឈីកូម៉ារីម៉ាឈីតា។ ស្យូស្យូ អូម៉ាឈី គុដាសៃម៉ាសេ', khMeaning: 'ទទួលជ្រាបដោយក្តីគោរព។ សូមមេត្តារង់ចាំមួយភ្លែត (ប្រើជាមួយភ្ញៀវ)។' },
+      { id: 'keg3', cat: 'keigo', lvl: 'N2', jp: 'いつも大変お世話になっております。', romaji: 'Itsumo taihen osewa ni natte orimasu.', khSound: 'អ៊ីត្ស៊ឹម៉ូ តៃហេន អូសេវ៉ា នី ណាត់តេ អូរីម៉ាសឹ', khMeaning: 'សូមអរគុណជានិច្ចចំពោះការគាំទ្រ និងទំនុកបម្រុងកន្លងមក (បើកការសន្ទនាទូរស័ព្ទ/អ៊ីមែល)។' },
+      { id: 'keg4', cat: 'keigo', lvl: 'N2', jp: '恐れ入りますが、お名前をお伺いできますか？', romaji: 'Osoreirimasu ga, onamae wo oukagai dekimasu ka?', khSound: 'អូសូរ៉េអ៊ីរីម៉ាសឹ ហ្កា អូណាម៉ាអេ អូ អូអ៊ុកាហ្កៃ ដេគីម៉ាសឹ កា?', khMeaning: 'សូមទោសដោយក្តីគោរព តើខ្ញុំអាចសួរឈ្មោះរបស់លោកអ្នកបានទេ?' },
+      { id: 'keg5', cat: 'keigo', lvl: 'N2', jp: 'ただいま席を外しております。折り返しご連絡いたします。', romaji: 'Tadaima seki wo hazushite orimasu. Orikaeshi gorenraku itashimasu.', khSound: 'តាដៃម៉ា សេគី អូ ហាហ្ស៊ុឈីតេ អូរីម៉ាសឹ។ អូរីកាអេឈី ហ្គោរេនរ៉ាគុ អ៊ីតាឈីម៉ាសឹ', khMeaning: 'ពេលនេះគាត់មិននៅកន្លែងទេ។ យើងនឹងទាក់ទងទៅវិញនៅពេលក្រោយ។' },
+      { id: 'keg6', cat: 'keigo', lvl: 'N1', jp: 'お忙しいところ恐縮ですが、ご検討のほどよろしくお願いいたします。', romaji: 'Oisogashii tokoro kyoushuku desu ga, gokentou no hodo yoroshiku onegai itashimasu.', khSound: 'អូអ៊ីសូហ្កាឈី តូកូរ៉ូ ឃ្យូស្យ៊ុគុ ដេសឹ ហ្កា ហ្គោគេនតូ ណូ ហូដូ យ៉ូរ៉ូឈីគុ អូណេហ្កៃ អ៊ីតាឈីម៉ាសឹ', khMeaning: 'សូមអភ័យទោសដែលរំខានពេលមមាញឹក សូមមេត្តាពិចារណាលើសំណើនេះផង។' },
+      { id: 'keg7', cat: 'keigo', lvl: 'N1', jp: '何卒ご了承くださいますようお願い申し上げます。', romaji: 'Nanitozo goryoushou kudasaimasu you onegai moushiagemasu.', khSound: 'ណានីតូហ្សូ ហ្គោរ្យូស្យូ គុដាសៃម៉ាសឹ យ៉ូ អូណេហ្កៃ ម៉ូឈីអាហ្គេម៉ាសឹ', khMeaning: 'សូមមេត្តាយោគយល់ និងអធ្យាស្រ័យដោយក្តីគោរពដ៏ខ្ពង់ខ្ពស់ (ភាសាផ្លូវការកម្រិតខ្ពស់)។' },
+      { id: 'keg8', cat: 'keigo', lvl: 'N1', jp: 'ご多忙の折、誠にありがとうございます。', romaji: 'Gotabou no ori, makoto ni arigatou gozaimasu.', khSound: 'ហ្គោតាបូ ណូ អូរី ម៉ាកូតូ នី អារីហ្កាតូ ហ្គោហ្សៃម៉ាសឹ', khMeaning: 'សូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅទោះបីលោកអ្នកមមាញឹកយ៉ាងណាក៏ដោយ។' },
 
-      { id: 'p23', cat: 'travel', jp: 'これはいくらですか', romaji: 'Kore wa ikura desu ka', khSound: 'កូរ៉េ វ៉ា អ៊ីគុរ៉ា ដេសឹ កា', khMeaning: 'តើនេះថ្លៃប៉ុន្មាន?' },
-      { id: 'p24', cat: 'travel', jp: 'これをください', romaji: 'Kore wo kudasai', khSound: 'កូរ៉េ អូ គុដាសៃ', khMeaning: 'សូមយកមួយនេះ' },
-      { id: 'p25', cat: 'travel', jp: 'トイレはどこですか', romaji: 'Toire wa doko desu ka', khSound: 'តូអ៊ីរ៉េ វ៉ា ដូកូ ដេសឹ កា', khMeaning: 'តើបន្ទប់ទឹកនៅឯណា?' },
-      { id: 'p26', cat: 'travel', jp: '駅はどこですか', romaji: 'Eki wa doko desu ka', khSound: 'អេគី វ៉ា ដូកូ ដេសឹ កា', khMeaning: 'តើស្ថានីយ៍រថភ្លើងនៅឯណា?' },
-      { id: 'p27', cat: 'travel', jp: '助けてください', romaji: 'Tasukete kudasai', khSound: 'តាស៊ុគិតេ គុដាសៃ', khMeaning: 'សូមជួយផង!' },
-      { id: 'p28', cat: 'travel', jp: '大丈夫です', romaji: 'Daijoubu desu', khSound: 'ដៃចូប៊ុ ដេសឹ', khMeaning: 'មិនអីទេ / អូខេ' }
+      // ជីវភាព & ផ្ទះជួល
+      { id: 'l1', cat: 'living', lvl: 'N4', jp: 'アパートの部屋を探しています。家賃はいくらですか？', romaji: 'Apaato no heya wo sagashite imasu. Yachin wa ikura desu ka?', khSound: 'អាប៉ាតូ ណូ ហេយ៉ា អូ សាហ្កាឈីតេ អ៊ីម៉ាសឹ។ យ៉ាឈីន វ៉ា អ៊ីគុរ៉ា ដេសឹ កា?', khMeaning: 'ខ្ញុំកំពុងស្វែងរកបន្ទប់ជួល។ តើថ្លៃឈ្នួលផ្ទះប៉ុន្មានក្នុងមួយខែ?' },
+      { id: 'l2', cat: 'living', lvl: 'N4', jp: '初期費用は全部でどのくらいかかりますか？', romaji: 'Shoki hiyou wa zenbu de donokurai kakarimasu ka?', khSound: 'ស្យូគី ហ៊ីយ៉ូ វ៉ា ហ្សេនប៊ុ ដេ ដូណូគុរ៉ៃ កាការីម៉ាសឹ កា?', khMeaning: 'តើថ្លៃចំណាយដំបូងសរុបត្រូវអស់ប្រហែលប៉ុន្មាន?' },
+      { id: 'l3', cat: 'living', lvl: 'N4', jp: '燃えるゴミと燃えないゴミの日はいつですか？', romaji: 'Moeru gomi to moenai gomi no hi wa itsu desu ka?', khSound: 'ម៉ូអេរឹ ហ្គោមី តូ ម៉ូអេណៃ ហ្គោមី ណូ ហ៊ី វ៉ា អ៊ីត្ស៊ឹ ដេសឹ កា?', khMeaning: 'តើថ្ងៃបោះសំរាមឆេះ និងសំរាមមិនឆេះនៅថ្ងៃណាខ្លះ?' },
+      { id: 'l4', cat: 'living', lvl: 'N4', jp: 'エアコンが動かなくなってしまいました。', romaji: 'Eakon ga ugokanakunatte shimaimashita.', khSound: 'អេអាកូន ហ្កា អ៊ុហ្គោកាណាគុណាត់តេ ឈីម៉ៃម៉ាឈីតា', khMeaning: 'ម៉ាស៊ីនត្រជាក់ឈប់ដំណើរការបាត់ហើយ។' },
+      { id: 'l5', cat: 'living', lvl: 'N4', jp: '水道から水が出ません。修理をお願いできますか？', romaji: 'Suidou kara mizu ga demasen. Shuuri wo onegai dekimasu ka?', khSound: 'ស៊ុយដូ ការ៉ា មីហ្ស៊ុ ហ្កា ដេម៉ាសេន។ ស្យ៊ូរី អូ អូណេហ្កៃ ដេគីម៉ាសឹ កា?', khMeaning: 'ទឹកមិនចេញពីក្បាលរ៉ូប៊ីណេទេ។ តើអាចជួយជួសជុលបានទេ?' },
+      { id: 'l6', cat: 'living', lvl: 'N4', jp: '部屋の鍵をなくしてしまいました。', romaji: 'Heya no kagi wo nakushite shimaimashita.', khSound: 'ហេយ៉ា ណូ កាហ្គី អូ ណាគុឈីតេ ឈីម៉ៃម៉ាឈីតា', khMeaning: 'ខ្ញុំបានធ្វើបាត់សោបន្ទប់ហើយ។' },
+      { id: 'l7', cat: 'living', lvl: 'N3', jp: '夜遅くに隣の部屋がうるさいです。', romaji: 'Yoru osoku ni tonari no heya ga urusai desu.', khSound: 'យ៉ូរឹ អូសូគុ នី តូណារី ណូ ហេយ៉ា ហ្កា អ៊ុរឹសៃ ដេសឹ', khMeaning: 'ពេលយប់ជ្រៅ បន្ទប់ជាប់គ្នាមានសំឡេងរំខានខ្លាំងណាស់។' },
+      { id: 'l8', cat: 'living', lvl: 'N3', jp: '引っ越してきました。これからよろしくお願いします。', romaji: 'Hikkoshite kimashita. Kore kara yoroshiku onegaishimasu.', khSound: 'ហ៊ីកកូឈីតេ គីម៉ាឈីតា។ កូរ៉េ ការ៉ា យ៉ូរ៉ូឈីគុ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'ខ្ញុំទើបតែរើផ្ទះមកនៅថ្មី។ ចាប់ពីពេលនេះសូមរាប់អានគ្នាផង (ប្រាប់អ្នកជិតខាង)។' },
+      { id: 'l9', cat: 'living', lvl: 'N4', jp: '電気代とガス代はどうやって払いますか？', romaji: 'Denkidai to gasudai wa dou yatte haraimasu ka?', khSound: 'ដេនគីដៃ តូ ហ្កាស៊ុដៃ វ៉ា ដូ យ៉ាត់តេ ហារ៉ៃម៉ាសឹ កា?', khMeaning: 'តើថ្លៃភ្លើង និងថ្លៃហ្គាសត្រូវបង់តាមវិធីណា?' },
+      { id: 'l10', cat: 'living', lvl: 'N4', jp: '近くに安いスーパーはありますか？', romaji: 'Chikaku ni yasui suupaa wa arimasu ka?', khSound: 'ឈីកាគុ នី យ៉ាស៊ុយ ស៊ូប៉ា វ៉ា អារីម៉ាសឹ កា?', khMeaning: 'តើនៅក្បែរនេះមានផ្សារទំនើបលក់ធូរថ្លៃទេ?' },
+
+      // សាលាក្រុង ធនាគារ & ប្រៃសណីយ៍
+      { id: 'a1', cat: 'admin', lvl: 'N4', jp: '市役所で住民票をもらいたいです。', romaji: 'Shiyakusho de juuminhyou wo moraitai desu.', khSound: 'ឈីយ៉ាគុស្យូ ដេ ជូមីនហ្យូ អូ ម៉ូរ៉ៃតៃ ដេសឹ', khMeaning: 'ខ្ញុំចង់មកសុំលិខិតបញ្ជាក់ទីលំនៅនៅសាលាក្រុង។' },
+      { id: 'a2', cat: 'admin', lvl: 'N3', jp: '住所変更の手続きをお願いします。', romaji: 'Juusho henkou no tetsuzuki wo onegaishimasu.', khSound: 'ជូស្យូ ហេនកូ ណូ តេត្ស៊ឹហ្ស៊ឹគី អូ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'សូមជួយធ្វើបែបបទផ្លាស់ប្តូរអាសយដ្ឋានថ្មី។' },
+      { id: 'a3', cat: 'admin', lvl: 'N4', jp: '銀行口座を作りたいですが、何が必要ですか？', romaji: 'Ginkou kouza wo tsukuritai desu ga, nani ga hitsuyou desu ka?', khSound: 'ហ្គីនកូ កូហ្សា អូ ត្ស៊ឹគុរីតៃ ដេសឹ ហ្កា ណានី ហ្កា ហ៊ីត្ស៊ឹយ៉ូ ដេសឹ កា?', khMeaning: 'ខ្ញុំចង់បើកគណនីធនាគារ តើត្រូវការឯកសារអ្វីខ្លះ?' },
+      { id: 'a4', cat: 'admin', lvl: 'N3', jp: '在留カードとパスポートを持っています。', romaji: 'Zairyuu kaado to pasupooto wo motte imasu.', khSound: 'ហ្សៃរ្យូ កាដូ តូ ប៉ាស៊ុប៉ូតូ អូ ម៉ុតតេ អ៊ីម៉ាសឹ', khMeaning: 'ខ្ញុំមានកាតស្នាក់នៅ និងលិខិតឆ្លងដែនជាប់ខ្លួន។' },
+      { id: 'a5', cat: 'admin', lvl: 'N3', jp: 'カンボジアへ送金したいです。', romaji: 'Kanbojia e soukin shitai desu.', khSound: 'កាំបូជីអា អេ សូគីន ឈីតៃ ដេសឹ', khMeaning: 'ខ្ញុំចង់ផ្ញើលុយទៅប្រទេសកម្ពុជា។' },
+      { id: 'a6', cat: 'admin', lvl: 'N4', jp: 'この荷物をカンボジアまで送りたいですが、いくらですか？', romaji: 'Kono nimotsu wo Kanbojia made okuritai desu ga, ikura desu ka?', khSound: 'កូណូ នីម៉ូត្ស៊ឹ អូ កាំបូជីអា ម៉ាដេ អូគុរីតៃ ដេសឹ ហ្កា អ៊ីគុរ៉ា ដេសឹ កា?', khMeaning: 'ខ្ញុំចង់ផ្ញើកញ្ចប់ឥវ៉ាន់នេះទៅកម្ពុជា (នៅប្រៃសណីយ៍) តើថ្លៃប៉ុន្មាន?' },
+      { id: 'a7', cat: 'admin', lvl: 'N3', jp: 'ビザの更新手続きについて聞きたいです。', romaji: 'Biza no koushin tetsuzuki ni tsuite kikitai desu.', khSound: 'ប៊ីហ្សា ណូ កូស៊ីន តេត្ស៊ឹហ្ស៊ឹគី នី ត្ស៊ឹអ៊ីតេ គីគីតៃ ដេសឹ', khMeaning: 'ខ្ញុំចង់សួរអំពីនីតិវិធីបន្តទិដ្ឋាការ (Visa)។' },
+      { id: 'a8', cat: 'admin', lvl: 'N3', jp: 'マイナンバーカードを申請したいです。', romaji: 'Mai Nanbaa kaado wo shinsei shitai desu.', khSound: 'ម៉ៃ ណាំបា កាដូ អូ ស៊ីនសេ ឈីតៃ ដេសឹ', khMeaning: 'ខ្ញុំចង់ស្នើសុំធ្វើកាត My Number។' },
+
+      // អាហារ & ភោជនីយដ្ឋាន
+      { id: 'f1', cat: 'food', lvl: 'N5', jp: 'いただきます。 / ごちそうさまでした。', romaji: 'Itadakimasu. / Gochisousama deshita.', khSound: 'អ៊ីតាដាគីម៉ាសឹ / ហ្គោឈីសូសាម៉ា ដេឈីតា', khMeaning: 'សូមអនុញ្ញាតពិសា (មុនញ៉ាំ) / អរគុណសម្រាប់អាហារ (ក្រោយញ៉ាំ)។' },
+      { id: 'f2', cat: 'food', lvl: 'N5', jp: 'すみません、注文をお願いします。', romaji: 'Sumimasen, chuumon wo onegaishimasu.', khSound: 'ស៊ុមីម៉ាសេន ឈូម៉ូន អូ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'សូមទោស ខ្ញុំសុំកម្ម៉ង់ម្ហូប។' },
+      { id: 'f3', cat: 'food', lvl: 'N5', jp: 'お水とメニューをください。', romaji: 'Omizu to menyuu wo kudasai.', khSound: 'អូមីហ្ស៊ុ តូ មេនញូ អូ គុដាសៃ', khMeaning: 'សូមទឹក និងបញ្ជីមុខម្ហូប។' },
+      { id: 'f4', cat: 'food', lvl: 'N4', jp: 'おすすめは何ですか？', romaji: 'Osusume wa nan desu ka?', khSound: 'អូស៊ុស៊ុមេ វ៉ា ណាន់ ដេសឹ កា?', khMeaning: 'តើម្ហូបណាដែលឆ្ងាញ់ជាងគេ/ណែនាំ?' },
+      { id: 'f5', cat: 'food', lvl: 'N4', jp: '豚肉とアルコールは食べられません。', romaji: 'Butaniku to arukooru wa taberaremasen.', khSound: 'ប៊ុតានីគុ តូ អារឹគូរឹ វ៉ា តាបេរ៉ារ៉េម៉ាសេន', khMeaning: 'ខ្ញុំមិនអាចញ៉ាំសាច់ជ្រូក និងគ្រឿងស្រវឹងបានទេ។' },
+      { id: 'f6', cat: 'food', lvl: 'N4', jp: '持ち帰り（テイクアウト）できますか？', romaji: 'Mochikaeri (teikuauto) dekimasu ka?', khSound: 'ម៉ូឈីកាអេរី ដេគីម៉ាសឹ កា?', khMeaning: 'តើអាចខ្ចប់យកទៅផ្ទះបានទេ?' },
+      { id: 'f7', cat: 'food', lvl: 'N4', jp: 'お弁当を温めますか？ はい、お願いします。', romaji: 'Obentou wo atatamemasu ka? Hai, onegaishimasu.', khSound: 'អូបេនតូ អូ អាតាតាមេម៉ាសឹ កា? ហៃ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'តើឲ្យកម្តៅប្រអប់បាយទេ? បាទ/ចាស សូមជួយកម្តៅ។ (នៅ Konbini)' },
+      { id: 'f8', cat: 'food', lvl: 'N5', jp: 'とてもおいしいです！お会計お願いします。', romaji: 'Totemo oishii desu! Okaikei onegaishimasu.', khSound: 'តូតេម៉ូ អូអ៊ីឈី ដេសឹ! អូកៃកេ អូណេហ្កៃឈីម៉ាសឹ', khMeaning: 'ឆ្ងាញ់ណាស់! សូមគិតលុយ។' },
+
+      // ទិញឥវ៉ាន់ & ហាង
+      { id: 's1', cat: 'shopping', lvl: 'N5', jp: 'これはいくらですか？', romaji: 'Kore wa ikura desu ka?', khSound: 'កូរ៉េ វ៉ា អ៊ីគុរ៉ា ដេសឹ កា?', khMeaning: 'តើមួយនេះថ្លៃប៉ុន្មាន?' },
+      { id: 's2', cat: 'shopping', lvl: 'N4', jp: 'レジ袋はいりません。', romaji: 'Rejibukuro wa irimasen.', khSound: 'រ៉េជីប៊ុគុរ៉ូ វ៉ា អ៊ីរីម៉ាសេន', khMeaning: 'ខ្ញុំមិនត្រូវការថង់ប្លាស្ទិកទេ។' },
+      { id: 's3', cat: 'shopping', lvl: 'N4', jp: 'クレジットカードや電子マネーは使えますか？', romaji: 'Kurejitto kaado ya denshi manee wa tsukaemasu ka?', khSound: 'គុរ៉េជីតតូ កាដូ យ៉ា ដេនឈី ម៉ាណេ វ៉ា ត្ស៊ឹគាអេម៉ាសឹ កា?', khMeaning: 'តើអាចប្រើកាតឥណទាន ឬលុយអេឡិចត្រូនិកបានទេ?' },
+      { id: 's4', cat: 'shopping', lvl: 'N4', jp: 'レシートをください。', romaji: 'Reshiito wo kudasai.', khSound: 'រ៉េឈីតូ អូ គុដាសៃ', khMeaning: 'សូមឲ្យវិក្កយបត្រមកខ្ញុំ។' },
+      { id: 's5', cat: 'shopping', lvl: 'N3', jp: '試着してもいいですか？ もう少し大きいサイズはありますか？', romaji: 'Shichaku shitemo ii desu ka? Mou sukoshi ookii saizu wa arimasu ka?', khSound: 'ឈីឆាគុ ឈីតេម៉ូ អ៊ី ដេសឹ កា? ម៉ូ ស៊ុកូឈី អូគី សៃហ្ស៊ុ វ៉ា អារីម៉ាសឹ កា?', khMeaning: 'តើខ្ញុំសុំលសាកមើលបានទេ? តើមានទំហំធំជាងនេះបន្តិចទេ?' },
+      { id: 's6', cat: 'shopping', lvl: 'N3', jp: '割引はありますか？ / 免税できますか？', romaji: 'Waribiki wa arimasu ka? / Menzei dekimasu ka?', khSound: 'វ៉ារីប៊ីគី វ៉ា អារីម៉ាសឹ កា? / មេនហ្សេ ដេគីម៉ាសឹ កា?', khMeaning: 'តើមានបញ្ចុះតម្លៃទេ? / តើអាចលើកលែងពន្ធ (Tax-free) បានទេ?' },
+      { id: 's7', cat: 'shopping', lvl: 'N3', jp: '返品・交換したいのですが。', romaji: 'Henpin・koukan shitai no desu ga.', khSound: 'ហេនពីន កូកាន់ ឈីតៃ ណូ ដេសឹ ហ្កា', khMeaning: 'ខ្ញុំចង់ប្រគល់ទំនិញវិញ ឬប្តូរទំនិញ។' },
+
+      // ធ្វើដំណើរ & រថភ្លើង
+      { id: 't1', cat: 'travel', lvl: 'N5', jp: '駅はどこですか？ トイレはどこですか？', romaji: 'Eki wa doko desu ka? Toire wa doko desu ka?', khSound: 'អេគី វ៉ា ដូកូ ដេសឹ កា? តូអ៊ីរ៉េ វ៉ា ដូកូ ដេសឹ កា?', khMeaning: 'តើស្ថានីយ៍រថភ្លើងនៅឯណា? តើបន្ទប់ទឹកនៅឯណា?' },
+      { id: 't2', cat: 'travel', lvl: 'N4', jp: 'この電車は新宿に行きますか？', romaji: 'Kono densha wa Shinjuku ni ikimasu ka?', khSound: 'កូណូ ដេនស្យា វ៉ា ស៊ីនជុគុ នី អ៊ីគីម៉ាសឹ កា?', khMeaning: 'តើរថភ្លើងនេះទៅ Shinjuku ទេ?' },
+      { id: 't3', cat: 'travel', lvl: 'N4', jp: 'どこで乗り換えますか？', romaji: 'Doko de norikaemasu ka?', khSound: 'ដូកូ ដេ ណូរីកាអេម៉ាសឹ កា?', khMeaning: 'តើត្រូវប្តូររថភ្លើងនៅស្ថានីយ៍ណា?' },
+      { id: 't4', cat: 'travel', lvl: 'N4', jp: 'ICカード（Suica）にチャージしたいです。', romaji: 'Ai shii kaado ni chaaji shitai desu.', khSound: 'អៃឈី កាដូ នី ឆាជី ឈីតៃ ដេសឹ', khMeaning: 'ខ្ញុំចង់បញ្ចូលលុយទៅក្នុងកាតរថភ្លើង (Suica/PASMO)។' },
+      { id: 't5', cat: 'travel', lvl: 'N4', jp: '終電は何時ですか？', romaji: 'Shuuden wa nanji desu ka?', khSound: 'ស្យ៊ូដេន វ៉ា ណាន់ជិ ដេសឹ កា?', khMeaning: 'តើរថភ្លើងជើងចុងក្រោយម៉ោងប៉ុន្មាន?' },
+      { id: 't6', cat: 'travel', lvl: 'N4', jp: '道に迷いました。ここに行きたいのですが。', romaji: 'Michi ni mayoimashita. Koko ni ikitai no desu ga.', khSound: 'មីឈី នី ម៉ាយ៉ូអ៊ីម៉ាឈីតា។ កូកូ នី អ៊ីគីតៃ ណូ ដេសឹ ហ្កា', khMeaning: 'ខ្ញុំវង្វេងផ្លូវហើយ។ ខ្ញុំចង់ទៅកន្លែងនេះ (បង្ហាញផែនទី)។' },
+      { id: 't7', cat: 'travel', lvl: 'N4', jp: '次の角を右に曲がってください。', romaji: 'Tsugi no kado wo migi ni magatte kudasai.', khSound: 'ត្ស៊ឹហ្គី ណូ កាដូ អូ មីហ្គី នី ម៉ាហ្កាត់តេ គុដាសៃ', khMeaning: 'សូមបត់ស្តាំនៅផ្លូវកែងបន្ទាប់។' },
+
+      // ពេទ្យ & គ្រាអាសន្ន
+      { id: 'e1', cat: 'emergency', lvl: 'N5', jp: '助けてください！ 警察（110番）を呼んでください！', romaji: 'Tasukete kudasai! Keisatsu wo yonde kudasai!', khSound: 'តាស៊ុគិតេ គុដាសៃ! កេសាត្ស៊ឹ អូ យ៉ូនដេ គុដាសៃ', khMeaning: 'សូមជួយផង! សូមហៅប៉ូលិស (លេខ ១១០)!' },
+      { id: 'e2', cat: 'emergency', lvl: 'N4', jp: '救急車（119番）を呼んでください！', romaji: 'Kyuukyuusha wo yonde kudasai!', khSound: 'ឃ្យូឃ្យូស្យា អូ យ៉ូនដេ គុដាសៃ', khMeaning: 'សូមហៅឡានពេទ្យសង្គ្រោះបន្ទាន់ (លេខ ១១៩)!' },
+      { id: 'e3', cat: 'emergency', lvl: 'N4', jp: '頭が痛いです。熱もあります。', romaji: 'Atama ga itai desu. Netsu mo arimasu.', khSound: 'អាតាម៉ា ហ្កា អ៊ីតៃ ដេសឹ។ ណេត្ស៊ឹ ម៉ូ អារីម៉ាសឹ', khMeaning: 'ខ្ញុំឈឺក្បាល ហើយក្តៅខ្លួនទៀតផង។' },
+      { id: 'e4', cat: 'emergency', lvl: 'N4', jp: 'お腹が痛いです。薬を飲みたいです。', romaji: 'Onaka ga itai desu. Kusuri wo nomitai desu.', khSound: 'អូណាកា ហ្កា អ៊ីតៃ ដេសឹ។ គុស៊ុរី អូ ណូមីតៃ ដេសឹ', khMeaning: 'ខ្ញុំឈឺពោះ។ ខ្ញុំចង់លេបថ្នាំ។' },
+      { id: 'e5', cat: 'emergency', lvl: 'N4', jp: '健康保険証を持っています。', romaji: 'Kenkou hokenshou wo motte imasu.', khSound: 'កេនកូ ហូកេនស្យូ អូ ម៉ុតតេ អ៊ីម៉ាសឹ', khMeaning: 'ខ្ញុំមានប័ណ្ណធានារ៉ាប់រងសុខភាព។' },
+      { id: 'e6', cat: 'emergency', lvl: 'N3', jp: 'アレルギーがあります。 / 地震です！机の下に入ってください！', romaji: 'Arerugii ga arimasu. / Jishin desu! Tsukue no shita ni haitte kudasai!', khSound: 'អារ៉េរឹហ្គី ហ្កា អារីម៉ាសឹ / ជីស៊ីន ដេសឹ! ត្ស៊ឹគុអេ ណូ ឈីតា នី ហៃតេ គុដាសៃ', khMeaning: 'ខ្ញុំមានប្រតិកម្មអាលែកហ្ស៊ី។ / រញ្ជួយដីហើយ! សូមចូលក្រោមតុ!' },
+      { id: 'e7', cat: 'emergency', lvl: 'N4', jp: '財布とパスポートをなくしました。交番はどこですか？', romaji: 'Saifu to pasupooto wo nakushimashita. Kouban wa doko desu ka?', khSound: 'សៃហ៊្វុ តូ ប៉ាស៊ុប៉ូតូ អូ ណាគុឈីម៉ាឈីតា។ កូបាន វ៉ា ដូកូ ដេសឹ កា?', khMeaning: 'ខ្ញុំបានបាត់កាបូបលុយ និងលិខិតឆ្លងដែន។ តើប៉ុស្តិ៍ប៉ូលិស (Kouban) នៅឯណា?' }
     ];
 
-    // តារាងតួអក្សរ Hiragana & Katakana (46 តួមូលដ្ឋាន)
+    // =========================================================================
+    // ២. តារាងតួអក្សរ Hiragana & Katakana
+    // =========================================================================
     const KANA_DATA = [
       { h: 'あ', k: 'ア', r: 'a', kh: 'អា' }, { h: 'い', k: 'イ', r: 'i', kh: 'អ៊ី' }, { h: 'う', k: 'ウ', r: 'u', kh: 'អ៊ុ' }, { h: 'え', k: 'エ', r: 'e', kh: 'អេ' }, { h: 'お', k: 'オ', r: 'o', kh: 'អូ' },
       { h: 'か', k: 'カ', r: 'ka', kh: 'កា' }, { h: 'き', k: 'キ', r: 'ki', kh: 'គី' }, { h: 'く', k: 'ク', r: 'ku', kh: 'គុ' }, { h: 'け', k: 'ケ', r: 'ke', kh: 'កេ' }, { h: 'こ', k: 'コ', r: 'ko', kh: 'កូ' },
@@ -951,81 +940,191 @@
       { h: 'や', k: 'ヤ', r: 'ya', kh: 'យ៉ា' }, null, { h: 'ゆ', k: 'ユ', r: 'yu', kh: 'យុ' }, null, { h: 'よ', k: 'ヨ', r: 'yo', kh: 'យ៉ូ' },
       { h: 'ら', k: 'ラ', r: 'ra', kh: 'រ៉ា' }, { h: 'り', k: 'リ', r: 'ri', kh: 'រី' }, { h: 'る', k: 'ル', r: 'ru', kh: 'រុ' }, { h: 'れ', k: 'レ', r: 're', kh: 'រ៉េ' }, { h: 'ろ', k: 'ロ', r: 'ro', kh: 'រ៉ូ' },
       { h: 'わ', k: 'ワ', r: 'wa', kh: 'វ៉ា' }, null, null, null, { h: 'を', k: 'ヲ', r: 'wo', kh: 'អូ' },
-      { h: 'ん', k: 'ン', r: 'n', kh: 'ន' }, null, null, null, null
+      { h: 'ん', k: 'ン', r: 'n', kh: 'ន' }, null, null, null, null,
+      // Dakuten & Handakuten
+      { h: 'が', k: 'ガ', r: 'ga', kh: 'ហ្កា' }, { h: 'ぎ', k: 'ギ', r: 'gi', kh: 'ហ្គី' }, { h: 'ぐ', k: 'グ', r: 'gu', kh: 'ហ្គុ' }, { h: 'げ', k: 'ゲ', r: 'ge', kh: 'ហ្គេ' }, { h: 'ご', k: 'ゴ', r: 'go', kh: 'ហ្គោ' },
+      { h: 'ざ', k: 'ザ', r: 'za', kh: 'ហ្សា' }, { h: 'じ', k: 'ジ', r: 'ji', kh: 'ជី' }, { h: 'ず', k: 'ズ', r: 'zu', kh: 'ហ្ស៊ុ' }, { h: 'ぜ', k: 'ゼ', r: 'ze', kh: 'ហ្សេ' }, { h: 'ぞ', k: 'ゾ', r: 'zo', kh: 'ហ្សូ' },
+      { h: 'だ', k: 'ダ', r: 'da', kh: 'ដា' }, { h: 'ぢ', k: 'ヂ', r: 'ji', kh: 'ជី' }, { h: 'づ', k: 'ヅ', r: 'zu', kh: 'ហ្ស៊ុ' }, { h: 'で', k: 'デ', r: 'de', kh: 'ដេ' }, { h: 'ど', k: 'ド', r: 'do', kh: 'ដូ' },
+      { h: 'ば', k: 'バ', r: 'ba', kh: 'បា' }, { h: 'び', k: 'ビ', r: 'bi', kh: 'ប៊ី' }, { h: 'ぶ', k: 'ブ', r: 'bu', kh: 'ប៊ុ' }, { h: 'べ', k: 'ベ', r: 'be', kh: 'បេ' }, { h: 'ぼ', k: 'ボ', r: 'bo', kh: 'បូ' },
+      { h: 'ぱ', k: 'パ', r: 'pa', kh: 'ប៉ា' }, { h: 'ぴ', k: 'ピ', r: 'pi', kh: 'ប៉ី' }, { h: 'ぷ', k: 'プ', r: 'pu', kh: 'ប៉ុ' }, { h: 'ぺ', k: 'ペ', r: 'pe', kh: 'ប៉េ' }, { h: 'ぽ', k: 'ポ', r: 'po', kh: 'ប៉ូ' }
     ];
 
-    // ប្រភេទ និងទិន្នន័យ Kanji កម្រិត JLPT N5
-    const KANJI_CATEGORIES = [
-      { id: 'all', label: 'ទាំងអស់' },
-      { id: 'nature', label: 'ធម្មជាតិ & ពេលវេលា' },
-      { id: 'people', label: 'មនុស្ស & រាងកាយ' },
-      { id: 'place', label: 'ទិសដៅ & កន្លែង' },
-      { id: 'action', label: 'កិរិយាសព្ទ & គុណនាម' }
+    // =========================================================================
+    // ៣. កាន់ជិ JLPT N5 ដល់ N1 (១៣០+ អក្សរ)
+    // =========================================================================
+    const JLPT_LEVELS = ['all', 'N5', 'N4', 'N3', 'N2', 'N1'];
+
+    const KANJI_DATA = [
+      // --- N5 ---
+      { id: 'kn5_1', lvl: 'N5', kanji: '日', strokes: 4, on: 'ニチ・ジツ (នីឈិ)', kun: 'ひ・か (ហ៊ី / កា)', khMeaning: 'ថ្ងៃ / ព្រះអាទិត្យ', exWord: '日本', exKana: 'にほん', exRomaji: 'Nihon', exKhSound: 'នីហុង', exKhMeaning: 'ប្រទេសជប៉ុន' },
+      { id: 'kn5_2', lvl: 'N5', kanji: '月', strokes: 4, on: 'ゲツ・ガツ (ហ្គេតស៊ឹ)', kun: 'つき (ត្ស៊ឹគី)', khMeaning: 'ខែ / ព្រះច័ន្ទ', exWord: '今月', exKana: 'こんげつ', exRomaji: 'Kongetsu', exKhSound: 'កូនហ្គេតស៊ឹ', exKhMeaning: 'ខែនេះ' },
+      { id: 'kn5_3', lvl: 'N5', kanji: '火', strokes: 4, on: 'カ (កា)', kun: 'ひ (ហ៊ី)', khMeaning: 'ភ្លើង', exWord: '火曜日', exKana: 'かようび', exRomaji: 'Kayoubi', exKhSound: 'កាយ៉ូប៊ី', exKhMeaning: 'ថ្ងៃអង្គារ' },
+      { id: 'kn5_4', lvl: 'N5', kanji: '水', strokes: 4, on: 'スイ (ស៊ុយ)', kun: 'みず (មីហ្ស៊ុ)', khMeaning: 'ទឹក', exWord: 'お水', exKana: 'おみず', exRomaji: 'Omizu', exKhSound: 'អូមីហ្ស៊ុ', exKhMeaning: 'ទឹកផឹក' },
+      { id: 'kn5_5', lvl: 'N5', kanji: '木', strokes: 4, on: 'モク (ម៉ូគុ)', kun: 'き (គី)', khMeaning: 'ដើមឈើ / ឈើ', exWord: '木曜日', exKana: 'もくようび', exRomaji: 'Mokuyoubi', exKhSound: 'ម៉ូគុយ៉ូប៊ី', exKhMeaning: 'ថ្ងៃព្រហស្បតិ៍' },
+      { id: 'kn5_6', lvl: 'N5', kanji: '金', strokes: 8, on: 'キン (គីន)', kun: 'かね (កាណេ)', khMeaning: 'មាស / លុយ', exWord: 'お金', exKana: 'おかね', exRomaji: 'Okane', exKhSound: 'អូកាណេ', exKhMeaning: 'លុយ / ប្រាក់' },
+      { id: 'kn5_7', lvl: 'N5', kanji: '土', strokes: 3, on: 'ド (ដូ)', kun: 'つち (ត្ស៊ឹឈី)', khMeaning: 'ដី', exWord: '土曜日', exKana: 'どようび', exRomaji: 'Doyoubi', exKhSound: 'ដូយ៉ូប៊ី', exKhMeaning: 'ថ្ងៃសៅរ៍' },
+      { id: 'kn5_8', lvl: 'N5', kanji: '山', strokes: 3, on: 'サン (សាន់)', kun: 'やま (យ៉ាម៉ា)', khMeaning: 'ភ្នំ', exWord: '富士山', exKana: 'ふじさん', exRomaji: 'Fujisan', exKhSound: 'ហ៊្វុជីសាន់', exKhMeaning: 'ភ្នំហ៊្វុជី' },
+      { id: 'kn5_9', lvl: 'N5', kanji: '川', strokes: 3, on: 'セン (សេន)', kun: 'かわ (កាវ៉ា)', khMeaning: 'ទន្លេ', exWord: '川', exKana: 'かわ', exRomaji: 'Kawa', exKhSound: 'កាវ៉ា', exKhMeaning: 'ទន្លេ' },
+      { id: 'kn5_10', lvl: 'N5', kanji: '雨', strokes: 8, on: 'ウ (អ៊ុ)', kun: 'あめ (អាម៉េ)', khMeaning: 'ភ្លៀង', exWord: '大雨', exKana: 'おおあめ', exRomaji: 'Ooame', exKhSound: 'អូអាម៉េ', exKhMeaning: 'ភ្លៀងធំ' },
+      { id: 'kn5_11', lvl: 'N5', kanji: '年', strokes: 6, on: 'ネン (ណេន)', kun: 'とし (តូឈី)', khMeaning: 'ឆ្នាំ', exWord: '今年', exKana: 'ことし', exRomaji: 'Kotoshi', exKhSound: 'កូតូឈី', exKhMeaning: 'ឆ្នាំនេះ' },
+      { id: 'kn5_12', lvl: 'N5', kanji: '今', strokes: 4, on: 'コン (កូន)', kun: 'いま (អ៊ីម៉ា)', khMeaning: 'ឥឡូវនេះ', exWord: '今日', exKana: 'きょう', exRomaji: 'Kyou', exKhSound: 'ឃ្យូ', exKhMeaning: 'ថ្ងៃនេះ' },
+      { id: 'kn5_13', lvl: 'N5', kanji: '時', strokes: 10, on: 'ジ (ជី)', kun: 'とき (តូគី)', khMeaning: 'ម៉ោង / ពេល', exWord: '時間', exKana: 'じかん', exRomaji: 'Jikan', exKhSound: 'ជីកាន់', exKhMeaning: 'ពេលវេលា' },
+      { id: 'kn5_14', lvl: 'N5', kanji: '人', strokes: 2, on: 'ジン・ニン (ជីន)', kun: 'ひと (ហ៊ីតូ)', khMeaning: 'មនុស្ស', exWord: '日本人', exKana: 'にほんじん', exRomaji: 'Nihonjin', exKhSound: 'នីហុងជីន', exKhMeaning: 'ជនជាតិជប៉ុន' },
+      { id: 'kn5_15', lvl: 'N5', kanji: '男', strokes: 7, on: 'ダン (ដាន់)', kun: 'おとこ (អូតូកូ)', khMeaning: 'បុរស', exWord: '男の人', exKana: 'おとこのひと', exRomaji: 'Otoko no hito', exKhSound: 'អូតូកូ ណូ ហ៊ីតូ', exKhMeaning: 'បុរស' },
+      { id: 'kn5_16', lvl: 'N5', kanji: '女', strokes: 3, on: 'ジョ (ចូ)', kun: 'おんな (អូនណា)', khMeaning: 'ស្ត្រី', exWord: '女の人', exKana: 'おんなのひと', exRomaji: 'Onna no hito', exKhSound: 'អូនណា ណូ ហ៊ីតូ', exKhMeaning: 'ស្ត្រី' },
+      { id: 'kn5_17', lvl: 'N5', kanji: '子', strokes: 3, on: 'シ (ឈី)', kun: 'こ (កូ)', khMeaning: 'កូន / ក្មេង', exWord: '子ども', exKana: 'こども', exRomaji: 'Kodomo', exKhSound: 'កូដូម៉ូ', exKhMeaning: 'កុមារ' },
+      { id: 'kn5_18', lvl: 'N5', kanji: '父', strokes: 4, on: 'フ (ហ៊្វុ)', kun: 'ちち (ឈីឈី)', khMeaning: 'ឪពុក', exWord: 'お父さん', exKana: 'おとうさん', exRomaji: 'Otousan', exKhSound: 'អូតូសាន់', exKhMeaning: 'លោកប៉ា' },
+      { id: 'kn5_19', lvl: 'N5', kanji: '母', strokes: 5, on: 'ボ (បូ)', kun: 'はは (ហាហា)', khMeaning: 'ម្តាយ', exWord: 'お母さん', exKana: 'おかあさん', exRomaji: 'Okaasan', exKhSound: 'អូកាសាន់', exKhMeaning: 'អ្នកម៉ាក់' },
+      { id: 'kn5_20', lvl: 'N5', kanji: '友', strokes: 4, on: 'ユウ (យូ)', kun: 'とも (តូម៉ូ)', khMeaning: 'មិត្តភក្តិ', exWord: '友だち', exKana: 'ともだち', exRomaji: 'Tomodachi', exKhSound: 'តូម៉ូដាឈី', exKhMeaning: 'មិត្តភក្តិ' },
+      { id: 'kn5_21', lvl: 'N5', kanji: '上', strokes: 3, on: 'ジョウ (ចូ)', kun: 'うえ (អ៊ុអេ)', khMeaning: 'ខាងលើ', exWord: '机の上', exKana: 'つくえのうえ', exRomaji: 'Tsukue no ue', exKhSound: 'ត្ស៊ឹគុអេ ណូ អ៊ុអេ', exKhMeaning: 'លើតុ' },
+      { id: 'kn5_22', lvl: 'N5', kanji: '下', strokes: 3, on: 'カ (កា)', kun: 'した (ឈីតា)', khMeaning: 'ខាងក្រោម', exWord: '地下鉄', exKana: 'ちかてつ', exRomaji: 'Chikatetsu', exKhSound: 'ឈីកាតេតស៊ឹ', exKhMeaning: 'រថភ្លើងក្រោមដី' },
+      { id: 'kn5_23', lvl: 'N5', kanji: '中', strokes: 4, on: 'チュウ (ឈូ)', kun: 'なか (ណាកា)', khMeaning: 'ខាងក្នុង / កណ្តាល', exWord: '中', exKana: 'なか', exRomaji: 'Naka', exKhSound: 'ណាកា', exKhMeaning: 'ខាងក្នុង' },
+      { id: 'kn5_24', lvl: 'N5', kanji: '国', strokes: 8, on: 'コク (កូគុ)', kun: 'くに (គុនី)', khMeaning: 'ប្រទេស', exWord: '外国', exKana: 'がいこく', exRomaji: 'Gaikoku', exKhSound: 'ហ្កៃកូគុ', exKhMeaning: 'បរទេស' },
+      { id: 'kn5_25', lvl: 'N5', kanji: '学', strokes: 8, on: 'ガク (ហ្កាគុ)', kun: 'まなぶ (ម៉ាណាប៊ុ)', khMeaning: 'រៀន', exWord: '学生', exKana: 'がくせい', exRomaji: 'Gakusei', exKhSound: 'ហ្កាគុសេ', exKhMeaning: 'សិស្ស' },
+      { id: 'kn5_26', lvl: 'N5', kanji: '校', strokes: 10, on: 'コウ (កូ)', kun: '—', khMeaning: 'សាលារៀន', exWord: '学校', exKana: 'がっこう', exRomaji: 'Gakkou', exKhSound: 'ហ្កាក់កូ', exKhMeaning: 'សាលារៀន' },
+      { id: 'kn5_27', lvl: 'N5', kanji: '食', strokes: 9, on: 'ショク (ស្យូគុ)', kun: 'たべる (តាបេរឹ)', khMeaning: 'ញ៉ាំ', exWord: '食べる', exKana: 'たべる', exRomaji: 'Taberu', exKhSound: 'តាបេរឹ', exKhMeaning: 'ញ៉ាំអាហារ' },
+      { id: 'kn5_28', lvl: 'N5', kanji: '飲', strokes: 12, on: 'イン (អ៊ីន)', kun: 'のむ (ណូមុ)', khMeaning: 'ផឹក', exWord: '飲む', exKana: 'のむ', exRomaji: 'Nomu', exKhSound: 'ណូមុ', exKhMeaning: 'ផឹក' },
+      { id: 'kn5_29', lvl: 'N5', kanji: '行', strokes: 6, on: 'コウ (កូ)', kun: 'いく (អ៊ីគុ)', khMeaning: 'ទៅ', exWord: '行く', exKana: 'いく', exRomaji: 'Iku', exKhSound: 'អ៊ីគុ', exKhMeaning: 'ទៅ' },
+      { id: 'kn5_30', lvl: 'N5', kanji: '来', strokes: 7, on: 'ライ (រ៉ៃ)', kun: 'くる (គុរឹ)', khMeaning: 'មក', exWord: '来る', exKana: 'くる', exRomaji: 'Kuru', exKhSound: 'គុរឹ', exKhMeaning: 'មក' },
+
+      // --- N4 ---
+      { id: 'kn4_1', lvl: 'N4', kanji: '働', strokes: 13, on: 'ドウ (ដូ)', kun: 'はたらく (ហាតារ៉ាគុ)', khMeaning: 'ធ្វើការ', exWord: '働く', exKana: 'はたらく', exRomaji: 'Hataraku', exKhSound: 'ហាតារ៉ាគុ', exKhMeaning: 'ធ្វើការងារ' },
+      { id: 'kn4_2', lvl: 'N4', kanji: '仕', strokes: 5, on: 'シ (ឈី)', kun: 'つかえる (ត្ស៊ឹគាអេរឹ)', khMeaning: 'បម្រើ / ការងារ', exWord: '仕事', exKana: 'しごと', exRomaji: 'Shigoto', exKhSound: 'ឈីហ្គោតូ', exKhMeaning: 'ការងារ' },
+      { id: 'kn4_3', lvl: 'N4', kanji: '事', strokes: 8, on: 'ジ (ជី)', kun: 'こと (កូតូ)', khMeaning: 'រឿងរ៉ាវ / កិច្ចការ', exWord: '返事', exKana: 'へんじ', exRomaji: 'Henji', exKhSound: 'ហេនជី', exKhMeaning: 'ចម្លើយតប' },
+      { id: 'kn4_4', lvl: 'N4', kanji: '会', strokes: 6, on: 'カイ (កៃ)', kun: 'あう (អាអ៊ុ)', khMeaning: 'ជួប / ក្រុមហ៊ុន', exWord: '会社', exKana: 'かいしゃ', exRomaji: 'Kaisha', exKhSound: 'កៃស្យា', exKhMeaning: 'ក្រុមហ៊ុន' },
+      { id: 'kn4_5', lvl: 'N4', kanji: '社', strokes: 7, on: 'シャ (ស្យា)', kun: 'やしろ (យ៉ាឈីរ៉ូ)', khMeaning: 'សង្គម / ក្រុមហ៊ុន', exWord: '社員', exKana: 'しゃいん', exRomaji: 'Shain', exKhSound: 'ស្យាអ៊ីន', exKhMeaning: 'បុគ្គលិកក្រុមហ៊ុន' },
+      { id: 'kn4_6', lvl: 'N4', kanji: '員', strokes: 10, on: 'イン (អ៊ីន)', kun: '—', khMeaning: 'សមាជិក / បុគ្គលិក', exWord: '店員', exKana: 'てんいん', exRomaji: 'Tenin', exKhSound: 'តេនអ៊ីន', exKhMeaning: 'បុគ្គលិកហាង' },
+      { id: 'kn4_7', lvl: 'N4', kanji: '休', strokes: 6, on: 'キュウ (ឃ្យូ)', kun: 'やすむ (យ៉ាស៊ុមុ)', khMeaning: 'ឈប់សម្រាក', exWord: '休み', exKana: 'やすみ', exRomaji: 'Yasumi', exKhSound: 'យ៉ាស៊ុមី', exKhMeaning: 'ថ្ងៃសម្រាក' },
+      { id: 'kn4_8', lvl: 'N4', kanji: '勉', strokes: 10, on: 'ベン (បេន)', kun: 'つとめる (ត្ស៊ឹតូមេរឹ)', khMeaning: 'ខិតខំ', exWord: '勉強', exKana: 'べんきょう', exRomaji: 'Benkyou', exKhSound: 'បេនឃ្យូ', exKhMeaning: 'ការសិក្សា' },
+      { id: 'kn4_9', lvl: 'N4', kanji: '強', strokes: 11, on: 'キョウ (ឃ្យូ)', kun: 'つよい (ត្ស៊ឹយ៉ូយ)', khMeaning: 'ខ្លាំង', exWord: '強い', exKana: 'つよい', exRomaji: 'Tsuyoi', exKhSound: 'ត្ស៊ឹយ៉ូយ', exKhMeaning: 'ខ្លាំងពូកែ' },
+      { id: 'kn4_10', lvl: 'N4', kanji: '教', strokes: 11, on: 'キョウ (ឃ្យូ)', kun: 'おしえる (អូឈីអេរឹ)', khMeaning: 'បង្រៀន / ប្រាប់', exWord: '教える', exKana: 'おしえる', exRomaji: 'Oshieru', exKhSound: 'អូឈីអេរឹ', exKhMeaning: 'បង្រៀន / ប្រាប់' },
+      { id: 'kn4_11', lvl: 'N4', kanji: '習', strokes: 11, on: 'シュウ (ស្យ៊ូ)', kun: 'ならう (ណារ៉ាអ៊ុ)', khMeaning: 'រៀន / ហាត់', exWord: '練習', exKana: 'れんしゅう', exRomaji: 'Renshuu', exKhSound: 'រ៉េនស្យ៊ូ', exKhMeaning: 'ការហ្វឹកហាត់' },
+      { id: 'kn4_12', lvl: 'N4', kanji: '病', strokes: 10, on: 'ビョウ (ប្យូ)', kun: 'やまい (យ៉ាម៉ៃ)', khMeaning: 'ជំងឺ / ឈឺ', exWord: '病院', exKana: 'びょういん', exRomaji: 'Byouin', exKhSound: 'ប្យូអ៊ីន', exKhMeaning: 'មន្ទីរពេទ្យ' },
+      { id: 'kn4_13', lvl: 'N4', kanji: '院', strokes: 10, on: 'イン (អ៊ីន)', kun: '—', khMeaning: 'វិទ្យាស្ថាន / មន្ទីរ', exWord: '入院', exKana: 'にゅういん', exRomaji: 'Nyuuin', exKhSound: 'ញូអ៊ីន', exKhMeaning: 'ការចូលសម្រាកពេទ្យ' },
+      { id: 'kn4_14', lvl: 'N4', kanji: '薬', strokes: 16, on: 'ヤク (យ៉ាគុ)', kun: 'くすり (គុស៊ុរី)', khMeaning: 'ថ្នាំពេទ្យ', exWord: '薬局', exKana: 'やっきょく', exRomaji: 'Yakkyoku', exKhSound: 'យ៉ាក់ឃ្យូគុ', exKhMeaning: 'ឱសថស្ថាន' },
+      { id: 'kn4_15', lvl: 'N4', kanji: '銀', strokes: 14, on: 'ギン (ហ្គីន)', kun: '—', khMeaning: 'ប្រាក់', exWord: '銀行', exKana: 'ぎんこう', exRomaji: 'Ginkou', exKhSound: 'ហ្គីនកូ', exKhMeaning: 'ធនាគារ' },
+      { id: 'kn4_16', lvl: 'N4', kanji: '駅', strokes: 14, on: 'エキ (អេគី)', kun: '—', khMeaning: 'ស្ថានីយ៍រថភ្លើង', exWord: '駅員', exKana: 'えきいん', exRomaji: 'Ekiin', exKhSound: 'អេគីអ៊ីន', exKhMeaning: 'បុគ្គលិកស្ថានីយ៍' },
+      { id: 'kn4_17', lvl: 'N4', kanji: '電', strokes: 13, on: 'デン (ដេន)', kun: '—', khMeaning: 'អគ្គិសនី', exWord: '電車', exKana: 'でんしゃ', exRomaji: 'Densha', exKhSound: 'ដេនស្យា', exKhMeaning: 'រថភ្លើង' },
+      { id: 'kn4_18', lvl: 'N4', kanji: '住', strokes: 7, on: 'ジュウ (ជូ)', kun: 'すむ (ស៊ុមុ)', khMeaning: 'រស់នៅ', exWord: '住所', exKana: 'じゅうしょ', exRomaji: 'Juusho', exKhSound: 'ជូស្យូ', exKhMeaning: 'អាសយដ្ឋាន' },
+      { id: 'kn4_19', lvl: 'N4', kanji: '家', strokes: 10, on: 'カ (កា)', kun: 'いえ (អ៊ីអេ)', khMeaning: 'ផ្ទះ / គ្រួសារ', exWord: '家族', exKana: 'かぞく', exRomaji: 'Kazoku', exKhSound: 'កាហ្ស៊ូគុ', exKhMeaning: 'គ្រួសារ' },
+      { id: 'kn4_20', lvl: 'N4', kanji: '旅', strokes: 10, on: 'リョ (រ្យូ)', kun: 'たび (តាប៊ី)', khMeaning: 'ការធ្វើដំណើរ', exWord: '旅行', exKana: 'りょこう', exRomaji: 'Ryokou', exKhSound: 'រ្យូកូ', exKhMeaning: 'ដំណើរកម្សាន្ត' },
+      { id: 'kn4_21', lvl: 'N4', kanji: '料', strokes: 10, on: 'リョウ (រ្យូ)', kun: '—', khMeaning: 'ថ្លៃសេវា / គ្រឿងផ្សំ', exWord: '料理', exKana: 'りょうり', exRomaji: 'Ryouri', exKhSound: 'រ្យូរី', exKhMeaning: 'ម្ហូបអាហារ' },
+      { id: 'kn4_22', lvl: 'N4', kanji: '味', strokes: 8, on: 'ミ (មី)', kun: 'あじ (អាជី)', khMeaning: 'រសជាតិ', exWord: '意味', exKana: 'いみ', exRomaji: 'Imi', exKhSound: 'អ៊ីមី', exKhMeaning: 'អត្ថន័យ' },
+      { id: 'kn4_23', lvl: 'N4', kanji: '送', strokes: 9, on: 'ソウ (សូ)', kun: 'おくる (អូគុរឹ)', khMeaning: 'ផ្ញើ / ជូនដំណើរ', exWord: '送る', exKana: 'おくる', exRomaji: 'Okuru', exKhSound: 'អូគុរឹ', exKhMeaning: 'ផ្ញើ' },
+      { id: 'kn4_24', lvl: 'N4', kanji: '借', strokes: 10, on: 'シャク (ស្យាគុ)', kun: 'かりる (ការីរឹ)', khMeaning: 'ខ្ចី / ជួល', exWord: '借りる', exKana: 'かりる', exRomaji: 'Kariru', exKhSound: 'ការីរឹ', exKhMeaning: 'ខ្ចី / ជួល' },
+
+      // --- N3 ---
+      { id: 'kn3_1', lvl: 'N3', kanji: '勤', strokes: 12, on: 'キン (គីន)', kun: 'つとめる (ត្ស៊ឹតូមេរឹ)', khMeaning: 'បម្រើការងារ', exWord: '出勤', exKana: 'しゅっきん', exRomaji: 'Shukkin', exKhSound: 'ស្យ៊ុគគីន', exKhMeaning: 'ការមកធ្វើការ' },
+      { id: 'kn3_2', lvl: 'N3', kanji: '務', strokes: 11, on: 'ム (មុ)', kun: 'つとめる (ត្ស៊ឹតូមេរឹ)', khMeaning: 'ភារកិច្ច / មុខងារ', exWord: '事務所', exKana: 'じむしょ', exRomaji: 'Jimusho', exKhSound: 'ជីមុស្យូ', exKhMeaning: 'ការិយាល័យ' },
+      { id: 'kn3_3', lvl: 'N3', kanji: '残', strokes: 10, on: 'ザン (ហ្សាន់)', kun: 'のこる (ណូកូរឹ)', khMeaning: 'នៅសល់', exWord: '残業', exKana: 'ざんぎょう', exRomaji: 'Zangyou', exKhSound: 'ហ្សាន់ហ្គ្យូ', exKhMeaning: 'ការធ្វើការថែមម៉ោង' },
+      { id: 'kn3_4', lvl: 'N3', kanji: '業', strokes: 13, on: 'ギョウ (ហ្គ្យូ)', kun: 'わざ (វ៉ាហ្សា)', khMeaning: 'អាជីវកម្ម / ការងារ', exWord: '作業', exKana: 'さぎょう', exRomaji: 'Sagyou', exKhSound: 'សាហ្គ្យូ', exKhMeaning: 'ប្រតិបត្តិការការងារ' },
+      { id: 'kn3_5', lvl: 'N3', kanji: '給', strokes: 12, on: 'キュウ (ឃ្យូ)', kun: '—', khMeaning: 'ប្រាក់ខែ / ផ្គត់ផ្គង់', exWord: '給料', exKana: 'きゅうりょう', exRomaji: 'Kyuuryou', exKhSound: 'ឃ្យូរ្យូ', exKhMeaning: 'ប្រាក់ខែ' },
+      { id: 'kn3_6', lvl: 'N3', kanji: '確', strokes: 15, on: 'カク (កាគុ)', kun: 'たしか (តាឈីកា)', khMeaning: 'ច្បាស់លាស់ / ផ្ទៀងផ្ទាត់', exWord: '確認', exKana: 'かくにん', exRomaji: 'Kakunin', exKhSound: 'កាគុនីន', exKhMeaning: 'ការផ្ទៀងផ្ទាត់' },
+      { id: 'kn3_7', lvl: 'N3', kanji: '認', strokes: 14, on: 'ニン (នីន)', kun: 'みとめる (មីតូមេរឹ)', khMeaning: 'ទទួលស្គាល់', exWord: '確認書', exKana: 'かくにんしょ', exRomaji: 'Kakuninsho', exKhSound: 'កាគុនីនស្យូ', exKhMeaning: 'លិខិតបញ្ជាក់' },
+      { id: 'kn3_8', lvl: 'N3', kanji: '報', strokes: 12, on: 'ホウ (ហូ)', kun: 'むくいる (មុគុអ៊ីរឹ)', khMeaning: 'រាយការណ៍ / ព័ត៌មាន', exWord: '報告', exKana: 'ほうこく', exRomaji: 'Houkoku', exKhSound: 'ហូកូគុ', exKhMeaning: 'របាយការណ៍' },
+      { id: 'kn3_9', lvl: 'N3', kanji: '連', strokes: 10, on: 'レン (រ៉េន)', kun: 'つれる (ត្ស៊ឹរ៉េរឹ)', khMeaning: 'តភ្ជាប់ / ទាក់ទង', exWord: '連絡', exKana: 'れんらく', exRomaji: 'Renraku', exKhSound: 'រ៉េនរ៉ាគុ', exKhMeaning: 'ការទំនាក់ទំនង' },
+      { id: 'kn3_10', lvl: 'N3', kanji: '相', strokes: 9, on: 'ソウ (សូ)', kun: 'あい (អៃ)', khMeaning: 'គ្នាទៅវិញទៅមក', exWord: '相談', exKana: 'そうだん', exRomaji: 'Soudan', exKhSound: 'សូដាន់', exKhMeaning: 'ការពិគ្រោះយោបល់' },
+      { id: 'kn3_11', lvl: 'N3', kanji: '談', strokes: 15, on: 'ダン (ដាន់)', kun: '—', khMeaning: 'ពិភាក្សា', exWord: '相談室', exKana: 'そうだんしつ', exRomaji: 'Soudanshitsu', exKhSound: 'សូដាន់ឈីត្ស៊ឹ', exKhMeaning: 'បន្ទប់ពិគ្រោះ' },
+      { id: 'kn3_12', lvl: 'N3', kanji: '責', strokes: 11, on: 'セキ (សេគី)', kun: 'せめる (សេមេរឹ)', khMeaning: 'ទំនួលខុសត្រូវ', exWord: '責任', exKana: 'せきにん', exRomaji: 'Sekinin', exKhSound: 'សេគីនីន', exKhMeaning: 'ទំនួលខុសត្រូវ' },
+      { id: 'kn3_13', lvl: 'N3', kanji: '任', strokes: 6, on: 'ニン (នីន)', kun: 'まかせる (ម៉ាកាសេរឹ)', khMeaning: 'ប្រគល់ភារកិច្ច', exWord: '責任者', exKana: 'せきにんしゃ', exRomaji: 'Sekininsha', exKhSound: 'សេគីនីនស្យា', exKhMeaning: 'អ្នកទទួលខុសត្រូវ' },
+      { id: 'kn3_14', lvl: 'N3', kanji: '努', strokes: 7, on: 'ド (ដូ)', kun: 'つとめる (ត្ស៊ឹតូមេរឹ)', khMeaning: 'ខិតខំប្រឹងប្រែង', exWord: '努力', exKana: 'どりょく', exRomaji: 'Doryoku', exKhSound: 'ដូរ្យូគុ', exKhMeaning: 'ការប្រឹងប្រែង' },
+      { id: 'kn3_15', lvl: 'N3', kanji: '成', strokes: 6, on: 'セイ (សេ)', kun: 'なる (ណារឹ)', khMeaning: 'ជោគជ័យ / ក្លាយជា', exWord: '成功', exKana: 'せいこう', exRomaji: 'Seikou', exKhSound: 'សេកូ', exKhMeaning: 'ជោគជ័យ' },
+      { id: 'kn3_16', lvl: 'N3', kanji: '失', strokes: 5, on: 'シツ (ឈីត្ស៊ឹ)', kun: 'うしなう (អ៊ុឈីណាអ៊ុ)', khMeaning: 'បាត់បង់ / ខុស', exWord: '失礼', exKana: 'しつれい', exRomaji: 'Shitsurei', exKhSound: 'ឈីត្ស៊ឹរេ', exKhMeaning: 'ការខ្វះគួរសម / សុំអនុញ្ញាត' },
+      { id: 'kn3_17', lvl: 'N3', kanji: '変', strokes: 9, on: 'ヘン (ហេន)', kun: 'かわる (កាវ៉ារឹ)', khMeaning: 'ផ្លាស់ប្តូរ / ចម្លែក', exWord: '変更', exKana: 'へんこう', exRomaji: 'Henkou', exKhSound: 'ហេនកូ', exKhMeaning: 'ការផ្លាស់ប្តូរ' },
+      { id: 'kn3_18', lvl: 'N3', kanji: '申', strokes: 5, on: 'シン (ស៊ីន)', kun: 'もうす (ម៉ូស៊ុ)', khMeaning: 'និយាយ (បន្ទាបខ្លួន) / ស្នើ', exWord: '申し込み', exKana: 'もうしこみ', exRomaji: 'Moushikomi', exKhSound: 'ម៉ូឈីកូមី', exKhMeaning: 'ការដាក់ពាក្យស្នើសុំ' },
+      { id: 'kn3_19', lvl: 'N3', kanji: '支', strokes: 4, on: 'シ (ឈី)', kun: 'ささえる (សាសាអេរឹ)', khMeaning: 'ទ្រទ្រង់ / បង់ប្រាក់', exWord: '支払い', exKana: 'しはらい', exRomaji: 'Shiharai', exKhSound: 'ឈីហារ៉ៃ', exKhMeaning: 'ការបង់ប្រាក់' },
+      { id: 'kn3_20', lvl: 'N3', kanji: '約', strokes: 9, on: 'ヤク (យ៉ាគុ)', kun: '—', khMeaning: 'សន្យា / ប្រហែល', exWord: '予約', exKana: 'よやく', exRomaji: 'Yoyaku', exKhSound: 'យ៉ូយ៉ាគុ', exKhMeaning: 'ការកក់ទុក' },
+      { id: 'kn3_21', lvl: 'N3', kanji: '規', strokes: 11, on: 'キ (គី)', kun: '—', khMeaning: 'បទប្បញ្ញត្តិ / វិធាន', exWord: '規則', exKana: 'きそく', exRomaji: 'Kisoku', exKhSound: 'គីសូគុ', exKhMeaning: 'បទបញ្ជា / ច្បាប់' },
+      { id: 'kn3_22', lvl: 'N3', kanji: '留', strokes: 10, on: 'リュウ (រ្យូ)', kun: 'とめる (តូមេរឹ)', khMeaning: 'ស្នាក់នៅ / រក្សាទុក', exWord: '在留', exKana: 'ざいりゅう', exRomaji: 'Zairyuu', exKhSound: 'ហ្សៃរ្យូ', exKhMeaning: 'ការស្នាក់នៅក្នុងប្រទេស' },
+
+      // --- N2 ---
+      { id: 'kn2_1', lvl: 'N2', kanji: '雇', strokes: 12, on: 'コ (កូ)', kun: 'やとう (យ៉ាតូ)', khMeaning: 'ជួលបុគ្គលិក', exWord: '雇用', exKana: 'こよう', exRomaji: 'Koyou', exKhSound: 'កូយ៉ូ', exKhMeaning: 'ការងារ / ការជួលបុគ្គលិក' },
+      { id: 'kn2_2', lvl: 'N2', kanji: '経', strokes: 11, on: 'ケイ (កេ)', kun: 'へる (ហេរឹ)', khMeaning: 'ឆ្លងកាត់ / សេដ្ឋកិច្ច', exWord: '経験', exKana: 'けいけん', exRomaji: 'Keiken', exKhSound: 'កេកេន', exKhMeaning: 'បទពិសោធន៍' },
+      { id: 'kn2_3', lvl: 'N2', kanji: '済', strokes: 11, on: 'サイ (សៃ)', kun: 'すむ (ស៊ុមុ)', khMeaning: 'បញ្ចប់ / សេដ្ឋកិច្ច', exWord: '経済', exKana: 'けいざい', exRomaji: 'Keizai', exKhSound: 'កេហ្សៃ', exKhMeaning: 'សេដ្ឋកិច្ច' },
+      { id: 'kn2_4', lvl: 'N2', kanji: '営', strokes: 12, on: 'エイ (អេ)', kun: 'いとなむ (អ៊ីតូណាមុ)', khMeaning: 'ប្រតិបត្តិការ / អាជីវកម្ម', exWord: '営業', exKana: 'えいぎょう', exRomaji: 'Eigyou', exKhSound: 'អេហ្គ្យូ', exKhMeaning: 'ផ្នែកលក់ / អាជីវកម្ម' },
+      { id: 'kn2_5', lvl: 'N2', kanji: '税', strokes: 12, on: 'ゼイ (ហ្សេ)', kun: '—', khMeaning: 'ពន្ធដារ', exWord: '税金', exKana: 'ぜいきん', exRomaji: 'Zeikin', exKhSound: 'ហ្សេគីន', exKhMeaning: 'ប្រាក់ពន្ធ' },
+      { id: 'kn2_6', lvl: 'N2', kanji: '貯', strokes: 12, on: 'チョ (ឈូ)', kun: 'たくわえる (តាគុវ៉ាអេរឹ)', khMeaning: 'សន្សំទុក', exWord: '貯金', exKana: 'ちょきん', exRomaji: 'Chokin', exKhSound: 'ឈូគីន', exKhMeaning: 'ការសន្សំលុយ' },
+      { id: 'kn2_7', lvl: 'N2', kanji: '証', strokes: 12, on: 'ショウ (ស្យូ)', kun: 'あかし (អាកាឈី)', khMeaning: 'ភស្តុតាង / ប័ណ្ណ', exWord: '証明書', exKana: 'しょうめいしょ', exRomaji: 'Shoumeisho', exKhSound: 'ស្យូមេស្យូ', exKhMeaning: 'លិខិតបញ្ជាក់' },
+      { id: 'kn2_8', lvl: 'N2', kanji: '許', strokes: 11, on: 'キョ (ឃ្យូ)', kun: 'ゆるす (យុរឹស៊ុ)', khMeaning: 'អនុញ្ញាត', exWord: '許可', exKana: 'きょか', exRomaji: 'Kyoka', exKhSound: 'ឃ្យូកា', exKhMeaning: 'ការអនុញ្ញាត' },
+      { id: 'kn2_9', lvl: 'N2', kanji: '禁', strokes: 13, on: 'キン (គីន)', kun: '—', khMeaning: 'ហាមឃាត់', exWord: '禁止', exKana: 'きんし', exRomaji: 'Kinshi', exKhSound: 'គីនឈី', exKhMeaning: 'ការហាមឃាត់' },
+      { id: 'kn2_10', lvl: 'N2', kanji: '危', strokes: 6, on: 'キ (គី)', kun: 'あぶない (អាប៊ុណៃ)', khMeaning: 'គ្រោះថ្នាក់', exWord: '危険', exKana: 'きけん', exRomaji: 'Kiken', exKhSound: 'គីកេន', exKhMeaning: 'គ្រោះថ្នាក់' },
+      { id: 'kn2_11', lvl: 'N2', kanji: '防', strokes: 7, on: 'ボウ (បូ)', kun: 'ふせぐ (ហ៊្វុសេហ្គុ)', khMeaning: 'ការពារ / បង្ការ', exWord: '防災', exKana: 'ぼうさい', exRomaji: 'Bousai', exKhSound: 'បូសៃ', exKhMeaning: 'ការបង្ការគ្រោះមហន្តរាយ' },
+      { id: 'kn2_12', lvl: 'N2', kanji: '震', strokes: 15, on: 'シン (ស៊ីន)', kun: 'ふるえる (ហ៊្វុរឹអេរឹ)', khMeaning: 'ញ័រ / រញ្ជួយ', exWord: '地震', exKana: 'じしん', exRomaji: 'Jishin', exKhSound: 'ជីស៊ីន', exKhMeaning: 'គ្រោះរញ្ជួយដី' },
+      { id: 'kn2_13', lvl: 'N2', kanji: '避', strokes: 16, on: 'ヒ (ហ៊ី)', kun: 'さける (សាកេរឹ)', khMeaning: 'ជៀសវាង / ជម្លៀស', exWord: '避難', exKana: 'ひなん', exRomaji: 'Hinan', exKhSound: 'ហ៊ីណាន់', exKhMeaning: 'ការជម្លៀសខ្លួនទៅទីសុវត្ថិភាព' },
+      { id: 'kn2_14', lvl: 'N2', kanji: '対', strokes: 7, on: 'タイ (តៃ)', kun: '—', khMeaning: 'ប្រឆាំង / ទល់មុខ / ឆ្លើយតប', exWord: '対応', exKana: 'たいおう', exRomaji: 'Taiou', exKhSound: 'តៃអូ', exKhMeaning: 'ការដោះស្រាយ / ការឆ្លើយតប' },
+      { id: 'kn2_15', lvl: 'N2', kanji: '処', strokes: 5, on: 'ショ (ស្យូ)', kun: '—', khMeaning: 'ចាត់ចែង / កន្លែង', exWord: '処置', exKana: 'しょち', exRomaji: 'Shochi', exKhSound: 'ស្យូឈី', exKhMeaning: 'វិធានការដោះស្រាយ' },
+      { id: 'kn2_16', lvl: 'N2', kanji: '提', strokes: 12, on: 'テイ (តេ)', kun: 'さげる (សាហ្គេរឹ)', khMeaning: 'ស្នើ / ដាក់ជូន', exWord: '提出', exKana: 'ていしゅつ', exRomaji: 'Teishutsu', exKhSound: 'តេស្យ៊ុត្ស៊ឹ', exKhMeaning: 'ការដាក់ឯកសារជូន' },
+      { id: 'kn2_17', lvl: 'N2', kanji: '更', strokes: 7, on: 'コウ (កូ)', kun: 'さら (សារ៉ា)', khMeaning: 'បន្តថ្មី / រឹតតែ', exWord: '更新', exKana: 'こうしん', exRomaji: 'Koushin', exKhSound: 'កូស៊ីន', exKhMeaning: 'ការបន្តសុពលភាព' },
+      { id: 'kn2_18', lvl: 'N2', kanji: '輸', strokes: 16, on: 'ユ (យុ)', kun: '—', khMeaning: 'ដឹកជញ្ជូន', exWord: '輸出', exKana: 'ゆしゅつ', exRomaji: 'Yushutsu', exKhSound: 'យុស្យ៊ុត្ស៊ឹ', exKhMeaning: 'ការនាំចេញ' },
+      { id: 'kn2_19', lvl: 'N2', kanji: '政', strokes: 9, on: 'セイ (សេ)', kun: 'まつりごと (ម៉ាត្ស៊ឹរីហ្គោតូ)', khMeaning: 'រដ្ឋបាល / នយោបាយ', exWord: '政府', exKana: 'せいふ', exRomaji: 'Seifu', exKhSound: 'សេហ៊្វុ', exKhMeaning: 'រដ្ឋាភិបាល' },
+      { id: 'kn2_20', lvl: 'N2', kanji: '庁', strokes: 5, on: 'チョウ (ឈូ)', kun: '—', khMeaning: 'ទីស្នាក់ការរដ្ឋ', exWord: '市庁舎', exKana: 'しちょうしゃ', exRomaji: 'Shichousha', exKhSound: 'ឈីឈូស្យា', exKhMeaning: 'អគារសាលាក្រុង' },
+
+      // --- N1 ---
+      { id: 'kn1_1', lvl: 'N1', kanji: '契', strokes: 9, on: 'ケイ (កេ)', kun: 'ちぎる (ឈីហ្គីរឹ)', khMeaning: 'កិច្ចសន្យា', exWord: '契約書', exKana: 'けいやくしょ', exRomaji: 'Keiyakusho', exKhSound: 'កេយ៉ាគុស្យូ', exKhMeaning: 'លិខិតកិច្ចសន្យា' },
+      { id: 'kn1_2', lvl: 'N1', kanji: '遵', strokes: 15, on: 'ジュン (ជុន)', kun: '—', khMeaning: 'គោរពតាម', exWord: '遵守', exKana: 'じゅんしゅ', exRomaji: 'Junshu', exKhSound: 'ជុនស្យ៊ុ', exKhMeaning: 'ការគោរពអនុវត្តតាមច្បាប់' },
+      { id: 'kn1_3', lvl: 'N1', kanji: '徹', strokes: 15, on: 'テツ (តេត្ស៊ឹ)', kun: '—', khMeaning: 'ស៊ីជម្រៅ / ហ្មត់ចត់', exWord: '徹底', exKana: 'てってい', exRomaji: 'Tettei', exKhSound: 'តេតតេ', exKhMeaning: 'ការអនុវត្តយ៉ាងម៉ឺងម៉ាត់' },
+      { id: 'kn1_4', lvl: 'N1', kanji: '遂', strokes: 12, on: 'スイ (ស៊ុយ)', kun: 'とげる (តូហ្គេរឹ)', khMeaning: 'សម្រេចបាន', exWord: '遂行', exKana: 'すいこう', exRomaji: 'Suikou', exKhSound: 'ស៊ុយកូ', exKhMeaning: 'ការអនុវត្តឲ្យបានសម្រេច' },
+      { id: 'kn1_5', lvl: 'N1', kanji: '慎', strokes: 13, on: 'シン (ស៊ីន)', kun: 'つつしむ (ត្ស៊ឹត្ស៊ឹឈីមុ)', khMeaning: 'ប្រុងប្រយ័ត្ន / សង្រួម', exWord: '慎重', exKana: 'しんちょう', exRomaji: 'Shinchou', exKhSound: 'ស៊ីនឈូ', exKhMeaning: 'ភាពប្រុងប្រយ័ត្នខ្ពស់' },
+      { id: 'kn1_6', lvl: 'N1', kanji: '迅', strokes: 6, on: 'ジン (ជីន)', kun: '—', khMeaning: 'រហ័សទាន់ចិត្ត', exWord: '迅速', exKana: 'じんそく', exRomaji: 'Jinsoku', exKhSound: 'ជីនសូគុ', exKhMeaning: 'ភាពរហ័សរហួន' },
+      { id: 'kn1_7', lvl: 'N1', kanji: '妥', strokes: 7, on: 'ダ (ដា)', kun: '—', khMeaning: 'សមហេតុផល / សម្របសម្រួល', exWord: '妥当', exKana: 'だとう', exRomaji: 'Datou', exKhSound: 'ដាតូ', exKhMeaning: 'ភាពសមស្រប / សមហេតុផល' },
+      { id: 'kn1_8', lvl: 'N1', kanji: '弊', strokes: 15, on: 'ヘイ (ហេ)', kun: '—', khMeaning: 'អន់ / ក្រុមហ៊ុនយើង (បន្ទាបខ្លួន)', exWord: '弊社', exKana: 'へいしゃ', exRomaji: 'Heisha', exKhSound: 'ហេស្យា', exKhMeaning: 'ក្រុមហ៊ុនរបស់យើងខ្ញុំ' },
+      { id: 'kn1_9', lvl: 'N1', kanji: '謙', strokes: 17, on: 'ケン (កេន)', kun: '—', khMeaning: 'ដាក់ខ្លួន / រាបសា', exWord: '謙遜', exKana: 'けんそん', exRomaji: 'Kenson', exKhSound: 'កេនសូន', exKhMeaning: 'ការបន្ទាបខ្លួន' },
+      { id: 'kn1_10', lvl: 'N1', kanji: '諾', strokes: 15, on: 'ダク (ដាគុ)', kun: '—', khMeaning: 'យល់ព្រម', exWord: '承諾', exKana: 'しょうだく', exRomaji: 'Shoudaku', exKhSound: 'ស្យូដាគុ', exKhMeaning: 'ការយល់ព្រមទទួលយក' },
+      { id: 'kn1_11', lvl: 'N1', kanji: '顕', strokes: 18, on: 'ケン (កេន)', kun: '—', khMeaning: 'ច្បាស់ក្រឡែត', exWord: '顕著', exKana: 'けんちょ', exRomaji: 'Kencho', exKhSound: 'កេនឈូ', exKhMeaning: 'លេចធ្លោ / គួរឲ្យកត់សម្គាល់' },
+      { id: 'kn1_12', lvl: 'N1', kanji: '曖', strokes: 17, on: 'アイ (អៃ)', kun: '—', khMeaning: 'ស្រពិចស្រពិល', exWord: '曖昧', exKana: 'あいまい', exRomaji: 'Aimai', exKhSound: 'អៃម៉ៃ', exKhMeaning: 'មិនច្បាស់លាស់ / ស្រពិចស្រពិល' },
+      { id: 'kn1_13', lvl: 'N1', kanji: '携', strokes: 13, on: 'ケイ (កេ)', kun: 'たずさえる (តាហ្ស៊ុសាអេរឹ)', khMeaning: 'កាន់ជាប់ខ្លួន / សហការ', exWord: '携帯', exKana: 'けいたい', exRomaji: 'Keitai', exKhSound: 'កេតៃ', exKhMeaning: 'ទូរស័ព្ទដៃ / ការយកតាមខ្លួន' },
+      { id: 'kn1_14', lvl: 'N1', kanji: '擁', strokes: 16, on: 'ヨウ (យ៉ូ)', kun: '—', khMeaning: 'ការពារ / ឱបក្រសោប', exWord: '擁護', exKana: 'ようご', exRomaji: 'Yougo', exKhSound: 'យ៉ូហ្គោ', exKhMeaning: 'ការការពារសិទ្ធិ' },
+      { id: 'kn1_15', lvl: 'N1', kanji: '紛', strokes: 10, on: 'フン (ហ៊្វុន)', kun: 'まぎれる (ម៉ាហ្គីរ៉េរឹ)', khMeaning: 'ច្របូកច្របល់ / បាត់បង់', exWord: '紛失', exKana: 'ふんしつ', exRomaji: 'Funshitsu', exKhSound: 'ហ៊្វុនឈីត្ស៊ឹ', exKhMeaning: 'ការបាត់បង់ឯកសារ' },
+      { id: 'kn1_16', lvl: 'N1', kanji: '網', strokes: 14, on: 'モウ (ម៉ូ)', kun: 'あみ (អាមី)', khMeaning: 'សំណាញ់', exWord: '網羅', exKana: 'もうら', exRomaji: 'Moura', exKhSound: 'ម៉ូរ៉ា', exKhMeaning: 'គ្របដណ្តប់ទាំងអស់' },
+      { id: 'kn1_17', lvl: 'N1', kanji: '邁', strokes: 15, on: 'マイ (ម៉ៃ)', kun: '—', khMeaning: 'បោះជំហានទៅមុខ', exWord: '邁進', exKana: 'まいしん', exRomaji: 'Maishin', exKhSound: 'ម៉ៃស៊ីន', exKhMeaning: 'ការតស៊ូបោះជំហានទៅមុខ' },
+      { id: 'kn1_18', lvl: 'N1', kanji: '鑑', strokes: 23, on: 'カン (កាន់)', kun: 'かんがみる (កាន់ហ្កាមីរឹ)', khMeaning: 'គំរូ / ត្រួតពិនិត្យ', exWord: '印鑑', exKana: 'いんかん', exRomaji: 'Inkan', exKhSound: 'អ៊ីនកាន់', exKhMeaning: 'ត្រាផ្ទាល់ខ្លួន (សំខាន់នៅជប៉ុន)' },
+      { id: 'kn1_19', lvl: 'N1', kanji: '把', strokes: 7, on: 'ハ (ហា)', kun: '—', khMeaning: 'ក្តោបក្តាប់', exWord: '把握', exKana: 'はあく', exRomaji: 'Haaku', exKhSound: 'ហាអាគុ', exKhMeaning: 'ការយល់ដឹង និងក្តោបក្តាប់ស្ថានការណ៍' },
+      { id: 'kn1_20', lvl: 'N1', kanji: '講', strokes: 17, on: 'コウ (កូ)', kun: '—', khMeaning: 'បង្រៀន / ចាត់វិធានការ', exWord: '講義', exKana: 'こうぎ', exRomaji: 'Kougi', exKhSound: 'កូហ្គី', exKhMeaning: 'មេរៀនបង្រៀន / សិក្ខាសាលា' }
     ];
 
-    const KANJI_N5 = [
-      // ធម្មជាតិ & ពេលវេលា
-      { id: 'k1', cat: 'nature', kanji: '日', strokes: 4, on: 'ニチ・ジツ (នីឈិ / ជិតស៊ឹ)', kun: 'ひ・か (ហ៊ី / កា)', khMeaning: 'ថ្ងៃ / ព្រះអាទិត្យ', exWord: '日本', exKana: 'にほん', exRomaji: 'Nihon', exKhSound: 'នីហុង', exKhMeaning: 'ប្រទេសជប៉ុន' },
-      { id: 'k2', cat: 'nature', kanji: '月', strokes: 4, on: 'ゲツ・ガツ (ហ្គេតស៊ឹ / ហ្កាតស៊ឹ)', kun: 'つき (ត្ស៊ឹគី)', khMeaning: 'ខែ / ព្រះច័ន្ទ', exWord: '今月', exKana: 'こんげつ', exRomaji: 'Kongetsu', exKhSound: 'កូនហ្គេតស៊ឹ', exKhMeaning: 'ខែនេះ' },
-      { id: 'k3', cat: 'nature', kanji: '火', strokes: 4, on: 'カ (កា)', kun: 'ひ (ហ៊ី)', khMeaning: 'ភ្លើង', exWord: '火曜日', exKana: 'かようび', exRomaji: 'Kayoubi', exKhSound: 'កាយ៉ូប៊ី', exKhMeaning: 'ថ្ងៃអង្គារ' },
-      { id: 'k4', cat: 'nature', kanji: '水', strokes: 4, on: 'スイ (ស៊ុយ)', kun: 'みず (មីហ្ស៊ុ)', khMeaning: 'ទឹក', exWord: 'お水', exKana: 'おみず', exRomaji: 'Omizu', exKhSound: 'អូមីហ្ស៊ុ', exKhMeaning: 'ទឹកផឹក' },
-      { id: 'k5', cat: 'nature', kanji: '木', strokes: 4, on: 'モク・ボク (ម៉ូគុ / បូគុ)', kun: 'き (គី)', khMeaning: 'ដើមឈើ / ឈើ', exWord: '木曜日', exKana: 'もくようび', exRomaji: 'Mokuyoubi', exKhSound: 'ម៉ូគុយ៉ូប៊ី', exKhMeaning: 'ថ្ងៃព្រហស្បតិ៍' },
-      { id: 'k6', cat: 'nature', kanji: '金', strokes: 8, on: 'キン・コン (គីន / កូន)', kun: 'かね (កាណេ)', khMeaning: 'មាស / លុយ', exWord: 'お金', exKana: 'おかね', exRomaji: 'Okane', exKhSound: 'អូកាណេ', exKhMeaning: 'លុយ / ប្រាក់' },
-      { id: 'k7', cat: 'nature', kanji: '土', strokes: 3, on: 'ド・ト (ដូ / តូ)', kun: 'つち (ត្ស៊ឹឈី)', khMeaning: 'ដី', exWord: '土曜日', exKana: 'どようび', exRomaji: 'Doyoubi', exKhSound: 'ដូយ៉ូប៊ី', exKhMeaning: 'ថ្ងៃសៅរ៍' },
-      { id: 'k8', cat: 'nature', kanji: '山', strokes: 3, on: 'サン (សាន់)', kun: 'やま (យ៉ាម៉ា)', khMeaning: 'ភ្នំ', exWord: '富士山', exKana: 'ふじさん', exRomaji: 'Fujisan', exKhSound: 'ហ៊្វុជីសាន់', exKhMeaning: 'ភ្នំហ៊្វុជី' },
-      { id: 'k9', cat: 'nature', kanji: '川', strokes: 3, on: 'セン (សេន)', kun: 'かわ (កាវ៉ា)', khMeaning: 'ទន្លេ / ស្ទឹង', exWord: '川', exKana: 'かわ', exRomaji: 'Kawa', exKhSound: 'កាវ៉ា', exKhMeaning: 'ទន្លេ' },
-      { id: 'k10', cat: 'nature', kanji: '雨', strokes: 8, on: 'ウ (អ៊ុ)', kun: 'あめ (អាម៉េ)', khMeaning: 'ភ្លៀង', exWord: '大雨', exKana: 'おおあめ', exRomaji: 'Ooame', exKhSound: 'អូអាម៉េ', exKhMeaning: 'ភ្លៀងធំ' },
-      { id: 'k11', cat: 'nature', kanji: '年', strokes: 6, on: 'ネン (ណេន)', kun: 'とし (តូឈី)', khMeaning: 'ឆ្នាំ', exWord: '今年', exKana: 'ことし', exRomaji: 'Kotoshi', exKhSound: 'កូតូឈី', exKhMeaning: 'ឆ្នាំនេះ' },
-      { id: 'k12', cat: 'nature', kanji: '今', strokes: 4, on: 'コン (កូន)', kun: 'いま (អ៊ីម៉ា)', khMeaning: 'ឥឡូវនេះ', exWord: '今日', exKana: 'きょう', exRomaji: 'Kyou', exKhSound: 'ឃ្យូ', exKhMeaning: 'ថ្ងៃនេះ' },
-      { id: 'k13', cat: 'nature', kanji: '時', strokes: 10, on: 'ジ (ជី)', kun: 'とき (តូគី)', khMeaning: 'ម៉ោង / ពេលវេលា', exWord: '時間', exKana: 'じかん', exRomaji: 'Jikan', exKhSound: 'ជីកាន់', exKhMeaning: 'ពេលវេលា' },
+    // =========================================================================
+    // ៤. វេយ្យាករណ៍ និងទម្រង់ប្រយោគ JLPT N5 ដល់ N1 (៥០ ទម្រង់)
+    // =========================================================================
+    const GRAMMAR_DATA = [
+      // N5
+      { id: 'g5_1', lvl: 'N5', pattern: '〜たいです (ចង់ធ្វើ...)', jp: '日本で働きたいです。', romaji: 'Nihon de hatarakitai desu.', khSound: 'នីហុង ដេ ហាតារ៉ាគីតៃ ដេសឹ', khMeaning: 'ខ្ញុំចង់ធ្វើការនៅប្រទេសជប៉ុន។', note: 'កិរិយាសព្ទទម្រង់ ます លុប ます + たいです' },
+      { id: 'g5_2', lvl: 'N5', pattern: '〜てください (សូមជួយធ្វើ...)', jp: 'ここに名前を書いてください。', romaji: 'Koko ni namae wo kaite kudasai.', khSound: 'កូកូ នី ណាម៉ាអេ អូ កៃតេ គុដាសៃ', khMeaning: 'សូមសរសេរឈ្មោះនៅទីនេះ។', note: 'ប្រើសម្រាប់ស្នើសុំដោយគួរសម' },
+      { id: 'g5_3', lvl: 'N5', pattern: '〜てもいいですか (តើធ្វើ...បានទេ?)', jp: '写真を撮ってもいいですか？', romaji: 'Shashin wo tottemo ii desu ka?', khSound: 'ស្យាស៊ីន អូ តុតតេម៉ូ អ៊ី ដេសឹ កា?', khMeaning: 'តើខ្ញុំថតរូបបានទេ?', note: 'ប្រើសម្រាប់សុំការអនុញ្ញាត' },
+      { id: 'g5_4', lvl: 'N5', pattern: '〜てはいけません (ហាមធ្វើ...)', jp: '工場の中でスマホを使ってはいけません。', romaji: 'Koujou no naka de sumaho wo tsukatte wa ikemasen.', khSound: 'កូចូ ណូ ណាកា ដេ ស៊ុម៉ាហូ អូ ត្ស៊ឹគាត់តេ វ៉ា អ៊ីកេម៉ាសេន', khMeaning: 'ហាមប្រើទូរស័ព្ទនៅក្នុងរោងចក្រ។', note: 'បញ្ជាក់ពីការហាមឃាត់' },
+      { id: 'g5_5', lvl: 'N5', pattern: '〜から (ពីព្រោះ...)', jp: '仕事が忙しいですから、早く寝ます。', romaji: 'Shigoto ga isogashii desu kara, hayaku nemasu.', khSound: 'ឈីហ្គោតូ ហ្កា អ៊ីសូហ្កាឈី ដេសឹ ការ៉ា ហាយ៉ាគុ ណេម៉ាសឹ', khMeaning: 'ពីព្រោះរវល់ការងារ ដូច្នេះខ្ញុំគេងលឿន។', note: 'ប្រើបញ្ជាក់មូលហេតុ' },
 
-      // មនុស្ស & រាងកាយ
-      { id: 'k14', cat: 'people', kanji: '人', strokes: 2, on: 'ジン・ニン (ជីន / នីន)', kun: 'ひと (ហ៊ីតូ)', khMeaning: 'មនុស្ស', exWord: '日本人', exKana: 'にほんじん', exRomaji: 'Nihonjin', exKhSound: 'នីហុងជីន', exKhMeaning: 'ជនជាតិជប៉ុន' },
-      { id: 'k15', cat: 'people', kanji: '男', strokes: 7, on: 'ダン・ナン (ដាន់ / ណាន់)', kun: 'おとこ (អូតូកូ)', khMeaning: 'បុរស / ប្រុស', exWord: '男の人', exKana: 'おとこのひと', exRomaji: 'Otoko no hito', exKhSound: 'អូតូកូ ណូ ហ៊ីតូ', exKhMeaning: 'បុរស' },
-      { id: 'k16', cat: 'people', kanji: '女', strokes: 3, on: 'ジョ・ニョ (ចូ / ញ៉ូ)', kun: 'おんな (អូនណា)', khMeaning: 'ស្ត្រី / ស្រី', exWord: '女の人', exKana: 'おんなのひと', exRomaji: 'Onna no hito', exKhSound: 'អូនណា ណូ ហ៊ីតូ', exKhMeaning: 'ស្ត្រី' },
-      { id: 'k17', cat: 'people', kanji: '子', strokes: 3, on: 'シ・ス (ឈី / ស៊ុ)', kun: 'こ (កូ)', khMeaning: 'កូន / ក្មេង', exWord: '子ども', exKana: 'こども', exRomaji: 'Kodomo', exKhSound: 'កូដូម៉ូ', exKhMeaning: 'កុមារ / ក្មេង' },
-      { id: 'k18', cat: 'people', kanji: '父', strokes: 4, on: 'フ (ហ៊្វុ)', kun: 'ちち (ឈីឈី)', khMeaning: 'ឪពុក', exWord: 'お父さん', exKana: 'おとうさん', exRomaji: 'Otousan', exKhSound: 'អូតូសាន់', exKhMeaning: 'លោកប៉ា / ឪពុក' },
-      { id: 'k19', cat: 'people', kanji: '母', strokes: 5, on: 'ボ (បូ)', kun: 'はは (ហាហា)', khMeaning: 'ម្តាយ', exWord: 'お母さん', exKana: 'おかあさん', exRomaji: 'Okaasan', exKhSound: 'អូកាសាន់', exKhMeaning: 'អ្នកម៉ាក់ / ម្តាយ' },
-      { id: 'k20', cat: 'people', kanji: '友', strokes: 4, on: 'ユウ (យូ)', kun: 'とも (តូម៉ូ)', khMeaning: 'មិត្តភក្តិ', exWord: '友だち', exKana: 'ともだち', exRomaji: 'Tomodachi', exKhSound: 'តូម៉ូដាឈី', exKhMeaning: 'មិត្តភក្តិ' },
-      { id: 'k21', cat: 'people', kanji: '目', strokes: 5, on: 'モク (ម៉ូគុ)', kun: 'め (ម៉េ)', khMeaning: 'ភ្នែក', exWord: '目', exKana: 'め', exRomaji: 'Me', exKhSound: 'ម៉េ', exKhMeaning: 'ភ្នែក' },
-      { id: 'k22', cat: 'people', kanji: '口', strokes: 3, on: 'コウ (កូ)', kun: 'くち (គុឈី)', khMeaning: 'មាត់ / ច្រក', exWord: '入口', exKana: 'いりぐち', exRomaji: 'Iriguchi', exKhSound: 'អ៊ីរីហ្គុឈី', exKhMeaning: 'ច្រកចូល' },
-      { id: 'k23', cat: 'people', kanji: '手', strokes: 4, on: 'シュ (ស្យ៊ុ)', kun: 'て (តេ)', khMeaning: 'ដៃ', exWord: '手紙', exKana: 'てがみ', exRomaji: 'Tegami', exKhSound: 'តេហ្កាមី', exKhMeaning: 'សំបុត្រ' },
-      { id: 'k24', cat: 'people', kanji: '足', strokes: 7, on: 'ソク (សូគុ)', kun: 'あし (អាឈី)', khMeaning: 'ជើង / គ្រប់គ្រាន់', exWord: '足', exKana: 'あし', exRomaji: 'Ashi', exKhSound: 'អាឈី', exKhMeaning: 'ជើង' },
+      // N4
+      { id: 'g4_1', lvl: 'N4', pattern: '〜なければなりません (ត្រូវតែ...)', jp: '毎日ゴミを分別しなければなりません。', romaji: 'Mainichi gomi wo bunbetsu shinakereba narimasen.', khSound: 'ម៉ៃនីឈី ហ្គោមី អូ ប៊ុនបេត្ស៊ឹ ឈីណាកេរ៉េបា ណារីម៉ាសេន', khMeaning: 'រាល់ថ្ងៃត្រូវតែបែងចែកសំរាម។', note: 'បង្ហាញពីកាតព្វកិច្ចដែលត្រូវធ្វើជាចាំបាច់' },
+      { id: 'g4_2', lvl: 'N4', pattern: '〜てみます (សាកល្បងធ្វើ...)', jp: '日本のラーメンを食べてみます。', romaji: 'Nihon no raamen wo tabete mimasu.', khSound: 'នីហុង ណូ រ៉ាម៉េន អូ តាបេតេ មីម៉ាសឹ', khMeaning: 'ខ្ញុំនឹងសាកល្បងញ៉ាំមីជប៉ុនមើល។', note: 'កិរិយាសព្ទទម្រង់ て + みます' },
+      { id: 'g4_3', lvl: 'N4', pattern: '〜てしまいました (ជ្រុលធ្វើ / រួចរាល់)', jp: '電車に乗り遅れてしまいました。', romaji: 'Densha ni noriokurete shimaimashita.', khSound: 'ដេនស្យា នី ណូរីអូគុរ៉េតេ ឈីម៉ៃម៉ាឈីតា', khMeaning: 'ខ្ញុំបានខកជើងរថភ្លើងបាត់ហើយ។', note: 'បង្ហាញពីការសោកស្តាយ ឬការងារចប់សព្វគ្រប់' },
+      { id: 'g4_4', lvl: 'N4', pattern: '〜ようにします (ព្យាយាមធ្វើជាទម្លាប់)', jp: '遅刻しないようにしています。', romaji: 'Chikoku shinai you ni shite imasu.', khSound: 'ឈីកូគុ ឈីណៃ យ៉ូ នី ឈីតេ អ៊ីម៉ាសឹ', khMeaning: 'ខ្ញុំព្យាយាមមិនឲ្យយឺតម៉ោងទេ។', note: 'បង្ហាញពីការតាំងចិត្តអនុវត្ត' },
+      { id: 'g4_5', lvl: 'N4', pattern: '〜ながら (បណ្តើរ...បណ្តើរ)', jp: '音楽を聞きながら日本語を勉強します。', romaji: 'Ongaku wo kikinagara nihongo wo benkyou shimasu.', khSound: 'អូនហ្កាគុ អូ គីគីណាហ្ការ៉ា នីហុងហ្គោ អូ បេនឃ្យូ ឈីម៉ាសឹ', khMeaning: 'រៀនភាសាជប៉ុនបណ្តើរ ស្តាប់ភ្លេងបណ្តើរ។', note: 'ធ្វើសកម្មភាពពីរក្នុងពេលតែមួយ' },
 
-      // ទិសដៅ & កន្លែង
-      { id: 'k25', cat: 'place', kanji: '上', strokes: 3, on: 'ジョウ (ចូ)', kun: 'うえ (អ៊ុអេ)', khMeaning: 'ខាងលើ / ឡើង', exWord: '机の上', exKana: 'つくえのうえ', exRomaji: 'Tsukue no ue', exKhSound: 'ត្ស៊ឹគុអេ ណូ អ៊ុអេ', exKhMeaning: 'នៅលើតុ' },
-      { id: 'k26', cat: 'place', kanji: '下', strokes: 3, on: 'カ・ゲ (កា / ហ្គេ)', kun: 'した (ឈីតា)', khMeaning: 'ខាងក្រោម / ចុះ', exWord: '地下鉄', exKana: 'ちかてつ', exRomaji: 'Chikatetsu', exKhSound: 'ឈីកាតេតស៊ឹ', exKhMeaning: 'រថភ្លើងក្រោមដី' },
-      { id: 'k27', cat: 'place', kanji: '左', strokes: 5, on: 'サ (សា)', kun: 'ひだり (ហ៊ីដារី)', khMeaning: 'ខាងឆ្វេង', exWord: '左', exKana: 'ひだり', exRomaji: 'Hidari', exKhSound: 'ហ៊ីដារី', exKhMeaning: 'ខាងឆ្វេង' },
-      { id: 'k28', cat: 'place', kanji: '右', strokes: 5, on: 'ウ・ユウ (អ៊ុ / យូ)', kun: 'みぎ (មីហ្គី)', khMeaning: 'ខាងស្តាំ', exWord: '右', exKana: 'みぎ', exRomaji: 'Migi', exKhSound: 'មីហ្គី', exKhMeaning: 'ខាងស្តាំ' },
-      { id: 'k29', cat: 'place', kanji: '中', strokes: 4, on: 'チュウ (ឈូ)', kun: 'なか (ណាកា)', khMeaning: 'ខាងក្នុង / កណ្តាល', exWord: '中国', exKana: 'ちゅうごく', exRomaji: 'Chuugoku', exKhSound: 'ឈូហ្គោគុ', exKhMeaning: 'ប្រទេសចិន' },
-      { id: 'k30', cat: 'place', kanji: '外', strokes: 5, on: 'ガイ (ហ្កៃ)', kun: 'そと (សូតូ)', khMeaning: 'ខាងក្រៅ', exWord: '外国人', exKana: 'がいこくじん', exRomaji: 'Gaikokujin', exKhSound: 'ហ្កៃកូគុជីន', exKhMeaning: 'ជនបរទេស' },
-      { id: 'k31', cat: 'place', kanji: '前', strokes: 9, on: 'ゼン (ហ្សេន)', kun: 'まえ (ម៉ាអេ)', khMeaning: 'ខាងមុខ / មុន', exWord: '名前', exKana: 'なまえ', exRomaji: 'Namae', exKhSound: 'ណាម៉ាអេ', exKhMeaning: 'ឈ្មោះ' },
-      { id: 'k32', cat: 'place', kanji: '後', strokes: 9, on: 'ゴ・コウ (ហ្គោ / កូ)', kun: 'うしろ・あと (អ៊ុឈីរ៉ូ / អាតូ)', khMeaning: 'ខាងក្រោយ / ក្រោយ', exWord: '後ろ', exKana: 'うしろ', exRomaji: 'Ushiro', exKhSound: 'អ៊ុឈីរ៉ូ', exKhMeaning: 'ខាងក្រោយ' },
-      { id: 'k33', cat: 'place', kanji: '国', strokes: 8, on: 'コク (កូគុ)', kun: 'くに (គុនី)', khMeaning: 'ប្រទេស', exWord: '外国', exKana: 'がいこく', exRomaji: 'Gaikoku', exKhSound: 'ហ្កៃកូគុ', exKhMeaning: 'បរទេស' },
-      { id: 'k34', cat: 'place', kanji: '学', strokes: 8, on: 'ガク (ហ្កាគុ)', kun: 'まなぶ (ម៉ាណាប៊ុ)', khMeaning: 'រៀនសូត្រ', exWord: '学生', exKana: 'がくせい', exRomaji: 'Gakusei', exKhSound: 'ហ្កាគុសេ', exKhMeaning: 'សិស្ស / និស្សិត' },
-      { id: 'k35', cat: 'place', kanji: '校', strokes: 10, on: 'コウ (កូ)', kun: '—', khMeaning: 'សាលារៀន', exWord: '学校', exKana: 'がっこう', exRomaji: 'Gakkou', exKhSound: 'ហ្កាក់កូ', exKhMeaning: 'សាលារៀន' },
-      { id: 'k36', cat: 'place', kanji: '駅', strokes: 14, on: 'エキ (អេគី)', kun: '—', khMeaning: 'ស្ថានីយ៍រថភ្លើង', exWord: '東京駅', exKana: 'とうきょうえき', exRomaji: 'Toukyoueki', exKhSound: 'តូក្យូអេគី', exKhMeaning: 'ស្ថានីយ៍តូក្យូ' },
+      // N3
+      { id: 'g3_1', lvl: 'N3', pattern: '〜わけにはいかない (មិនអាច...បានទេ)', jp: '大事な仕事があるので、休むわけにはいかない。', romaji: 'Daiji na shigoto ga aru node, yasumu wake ni wa ikanai.', khSound: 'ដៃជី ណា ឈីហ្គោតូ ហ្កា អារឹ ណូដេ យ៉ាស៊ុមុ វ៉ាកេ នី វ៉ា អ៊ីកាណៃ', khMeaning: 'ដោយសារមានការងារសំខាន់ ខ្ញុំមិនអាចឈប់សម្រាកបានទេ។', note: 'មិនអាចធ្វើបានដោយសារទំនួលខុសត្រូវ ឬសីលធម៌' },
+      { id: 'g3_2', lvl: 'N3', pattern: '〜おかげで (ដោយសារគុណ...)', jp: '先輩のおかげで、仕事に慣れました。', romaji: 'Senpai no okage de, shigoto ni naremashita.', khSound: 'សេនប៉ៃ ណូ អូកាហ្គេ ដេ ឈីហ្គោតូ នី ណារ៉េម៉ាឈីតា', khMeaning: 'ដោយសារមានសិស្សច្បងជួយ ខ្ញុំស៊ាំនឹងការងារហើយ។', note: 'ប្រើសម្រាប់លទ្ធផលល្អ (ផ្ទុយពី せいで សម្រាប់រឿងមិនល្អ)' },
+      { id: 'g3_3', lvl: 'N3', pattern: '〜に対して (ចំពោះ / ផ្ទុយទៅវិញ)', jp: 'お客様に対して、丁寧な言葉を使います。', romaji: 'Okyakusama ni taishite, teinei na kotoba wo tsukaimasu.', khSound: 'អូឃ្យាគុសាម៉ា នី តៃឈីតេ តេណេ ណា កូតូបា អូ ត្ស៊ឹគាអ៊ីម៉ាសឹ', khMeaning: 'ចំពោះអតិថិជន យើងប្រើពាក្យសម្តីគួរសម។', note: 'បង្ហាញពីទិសដៅនៃឥរិយាបថ' },
+      { id: 'g3_4', lvl: 'N3', pattern: '〜べきだ (គួរតែ...)', jp: '会社の規則はきちんと守るべきです。', romaji: 'Kaisha no kisoku wa kichinto mamoru beki desu.', khSound: 'កៃស្យា ណូ គីសូគុ វ៉ា គីឈីនតូ ម៉ាម៉ូរឹ បេគី ដេសឹ', khMeaning: 'ច្បាប់ទម្លាប់របស់ក្រុមហ៊ុនគួរតែគោរពតាមឲ្យបានត្រឹមត្រូវ។', note: 'បង្ហាញពីអ្វីដែលសមគួរធ្វើ' },
+      { id: 'g3_5', lvl: 'N3', pattern: '〜たばかり (ទើបតែ...)', jp: '先月、日本に来たばかりです。', romaji: 'Sengetsu, Nihon ni kita bakari desu.', khSound: 'សេនហ្គេត្ស៊ឹ នីហុង នី គីតា បាការី ដេសឹ', khMeaning: 'ខ្ញុំទើបតែមកដល់ប្រទេសជប៉ុនកាលពីខែមុននេះឯង។', note: 'បញ្ជាក់ពីរឿងដែលទើបកើតឡើងថ្មីៗ' },
 
-      // កិរិយាសព្ទ & គុណនាម
-      { id: 'k37', cat: 'action', kanji: '大', strokes: 3, on: 'ダイ・タイ (ដៃ / តៃ)', kun: 'おおきい (អូគី)', khMeaning: 'ធំ', exWord: '大きい', exKana: 'おおきい', exRomaji: 'Ookii', exKhSound: 'អូគី', exKhMeaning: 'ធំ' },
-      { id: 'k38', cat: 'action', kanji: '小', strokes: 3, on: 'ショウ (ស្យូ)', kun: 'ちいさい (ឈីសៃ)', khMeaning: 'តូច', exWord: '小さい', exKana: 'ちいさい', exRomaji: 'Chiisai', exKhSound: 'ឈីសៃ', exKhMeaning: 'តូច' },
-      { id: 'k39', cat: 'action', kanji: '新', strokes: 13, on: 'シン (ស៊ីន)', kun: 'あたらしい (អាតារ៉ាឈី)', khMeaning: 'ថ្មី', exWord: '新しい', exKana: 'あたらしい', exRomaji: 'Atarashii', exKhSound: 'អាតារ៉ាឈី', exKhMeaning: 'ថ្មី' },
-      { id: 'k40', cat: 'action', kanji: '古', strokes: 5, on: 'コ (កូ)', kun: 'ふるい (ហ៊្វុរុយ)', khMeaning: 'ចាស់', exWord: '古い', exKana: 'ふるい', exRomaji: 'Furui', exKhSound: 'ហ៊្វុរុយ', exKhMeaning: 'ចាស់' },
-      { id: 'k41', cat: 'action', kanji: '高', strokes: 10, on: 'コウ (កូ)', kun: 'たかい (តាកៃ)', khMeaning: 'ខ្ពស់ / ថ្លៃ', exWord: '高い', exKana: 'たかい', exRomaji: 'Takai', exKhSound: 'តាកៃ', exKhMeaning: 'ខ្ពស់ / ថ្លៃ' },
-      { id: 'k42', cat: 'action', kanji: '安', strokes: 6, on: 'アン (អាន)', kun: 'やすい (យ៉ាស៊ុយ)', khMeaning: 'ថោក / សុវត្ថិភាព', exWord: '安い', exKana: 'やすい', exRomaji: 'Yasui', exKhSound: 'យ៉ាស៊ុយ', exKhMeaning: 'ថោក' },
-      { id: 'k43', cat: 'action', kanji: '見', strokes: 7, on: 'ケン (កេន)', kun: 'みる (មីរឹ)', khMeaning: 'មើល / ឃើញ', exWord: '見る', exKana: 'みる', exRomaji: 'Miru', exKhSound: 'មីរឹ', exKhMeaning: 'មើល' },
-      { id: 'k44', cat: 'action', kanji: '行', strokes: 6, on: 'コウ (កូ)', kun: 'いく (អ៊ីគុ)', khMeaning: 'ទៅ', exWord: '行く', exKana: 'いく', exRomaji: 'Iku', exKhSound: 'អ៊ីគុ', exKhMeaning: 'ទៅ' },
-      { id: 'k45', cat: 'action', kanji: '来', strokes: 7, on: 'ライ (រ៉ៃ)', kun: 'くる (គុរឹ)', khMeaning: 'មក', exWord: '来る', exKana: 'くる', exRomaji: 'Kuru', exKhSound: 'គុរឹ', exKhMeaning: 'មក' },
-      { id: 'k46', cat: 'action', kanji: '食', strokes: 9, on: 'ショク (ស្យូគុ)', kun: 'たべる (តាបេរឹ)', khMeaning: 'ញ៉ាំ / អាហារ', exWord: '食べる', exKana: 'たべる', exRomaji: 'Taberu', exKhSound: 'តាបេរឹ', exKhMeaning: 'ញ៉ាំ' },
-      { id: 'k47', cat: 'action', kanji: '飲', strokes: 12, on: 'イン (អ៊ីន)', kun: 'のむ (ណូមុ)', khMeaning: 'ផឹក', exWord: '飲む', exKana: 'のむ', exRomaji: 'Nomu', exKhSound: 'ណូមុ', exKhMeaning: 'ផឹក' },
-      { id: 'k48', cat: 'action', kanji: '買', strokes: 12, on: 'バイ (បៃ)', kun: 'かう (កាអ៊ុ)', khMeaning: 'ទិញ', exWord: '買う', exKana: 'かう', exRomaji: 'Kau', exKhSound: 'កាអ៊ុ', exKhMeaning: 'ទិញ' },
-      { id: 'k49', cat: 'action', kanji: '読', strokes: 14, on: 'ドク (ដូគុ)', kun: 'よむ (យ៉ូមុ)', khMeaning: 'អាន', exWord: '読む', exKana: 'よむ', exRomaji: 'Yomu', exKhSound: 'យ៉ូមុ', exKhMeaning: 'អាន' },
-      { id: 'k50', cat: 'action', kanji: '書', strokes: 10, on: 'ショ (ស្យូ)', kun: 'かく (កាគុ)', khMeaning: 'សរសេរ / សៀវភៅ', exWord: '書く', exKana: 'かく', exRomaji: 'Kaku', exKhSound: 'កាគុ', exKhMeaning: 'សរសេរ' },
-      { id: 'k51', cat: 'action', kanji: '話', strokes: 13, on: 'ワ (វ៉ា)', kun: 'はなす (ហាណាស៊ុ)', khMeaning: 'និយាយ / រឿង', exWord: '話す', exKana: 'はなす', exRomaji: 'Hanasu', exKhSound: 'ហាណាស៊ុ', exKhMeaning: 'និយាយ' },
-      { id: 'k52', cat: 'action', kanji: '聞', strokes: 14, on: 'ブン・モン (ប៊ុន / ម៉ូន)', kun: 'きく (គីគុ)', khMeaning: 'ស្តាប់ / សួរ', exWord: '聞く', exKana: 'きく', exRomaji: 'Kiku', exKhSound: 'គីគុ', exKhMeaning: 'ស្តាប់ / សួរ' }
+      // N2
+      { id: 'g2_1', lvl: 'N2', pattern: '〜にもかかわらず (ទោះបីជា...ក៏ដោយ)', jp: '雨にもかかわらず、多くの人が出勤した。', romaji: 'Ame ni mo kakawarazu, ooku no hito ga shukkin shita.', khSound: 'អាម៉េ នី ម៉ូ កាកាវ៉ារ៉ាហ្ស៊ុ អូគុ ណូ ហ៊ីតូ ហ្កា ស្យ៊ុគគីន ឈីតា', khMeaning: 'ទោះបីជាភ្លៀងក៏ដោយ ក៏មនុស្សជាច្រើនបានមកធ្វើការ។', note: 'ទម្រង់ផ្លូវការជាង のに' },
+      { id: 'g2_2', lvl: 'N2', pattern: '〜を問わず (ដោយមិនគិតពី...)', jp: '国籍や年齢を問わず、誰でも応募できます。', romaji: 'Kokuseki ya nenrei wo towazu, daredemo oubo dekimasu.', khSound: 'កូគុសេគី យ៉ា ណេនរ៉េ អូ តូវ៉ាហ្ស៊ុ ដារ៉េដេម៉ូ អូបូ ដេគីម៉ាសឹ', khMeaning: 'ដោយមិនគិតពីសញ្ជាតិ ឬអាយុ នរណាក៏អាចដាក់ពាក្យបានដែរ។', note: 'ប្រើញឹកញាប់ក្នុងការប្រកាសរើសបុគ្គលិក' },
+      { id: 'g2_3', lvl: 'N2', pattern: '〜ざるを得ない (ចាំបាច់ត្រូវតែ...)', jp: '病気のため、仕事を休まざるを得ない。', romaji: 'Byouki no tame, shigoto wo yasumazaru wo enai.', khSound: 'ប្យូគី ណូ តាម៉េ ឈីហ្គោតូ អូ យ៉ាស៊ុម៉ាហ្សារឹ អូ អេណៃ', khMeaning: 'ដោយសារជំងឺ ខ្ញុំគ្មានជម្រើសក្រៅពីត្រូវឈប់សម្រាកការងារទេ។', note: 'បញ្ជាក់ពីស្ថានភាពបង្ខំចិត្ត' },
+      { id: 'g2_4', lvl: 'N2', pattern: '〜に際して (ក្នុងឱកាស / មុនពេល...)', jp: '契約を結ぶに際して、内容をよく確認してください。', romaji: 'Keiyaku wo musubu ni saishite, naiyou wo yoku kakunin shite kudasai.', khSound: 'កេយ៉ាគុ អូ មុស៊ុប៊ុ នី សៃឈីតេ ណៃយ៉ូ អូ យ៉ូគុ កាគុនីន ឈីតេ គុដាសៃ', khMeaning: 'នៅពេលចុះកិច្ចសន្យា សូមពិនិត្យខ្លឹមសារឲ្យបានល្អិតល្អន់។', note: 'ភាសាការងារផ្លូវការ' },
+      { id: 'g2_5', lvl: 'N2', pattern: '〜かねない (អាចនឹងបង្កឲ្យ...)', jp: '無理をすると、大きな事故になりかねません。', romaji: 'Muri wo suru to, ookina jiko ni narikanemasen.', khSound: 'មុរី អូ ស៊ុរឹ តូ អូគីណា ជីកូ នី ណារីកាណេម៉ាសេន', khMeaning: 'បើធ្វើការហួសកម្លាំង អាចនឹងបង្កឲ្យមានគ្រោះថ្នាក់ធំ។', note: 'បង្ហាញពីលទ្ធភាពអវិជ្ជមាន' },
+
+      // N1
+      { id: 'g1_1', lvl: 'N1', pattern: '〜を余儀なくされる (ត្រូវបង្ខំចិត្តឲ្យ...)', jp: '台風の接近により、予定の変更を余儀なくされた。', romaji: 'Taifuu no sekkin ni yori, yotei no henkou wo yoginaku sareta.', khSound: 'តៃហ៊្វូ ណូ សេគគីន នី យ៉ូរី យ៉ូតេ ណូ ហេនកូ អូ យ៉ូហ្គីណាគុ សារ៉េតា', khMeaning: 'ដោយសារព្យុះទីហ្វុងចូលមកជិត ត្រូវបង្ខំចិត្តផ្លាស់ប្តូរកម្មវិធី។', note: 'ភាសាព័ត៌មាន និងអាជីវកម្មកម្រិត N1' },
+      { id: 'g1_2', lvl: 'N1', pattern: '〜といえども (ទោះបីជា...ក៏ដោយ)', jp: 'たとえベテランといえども、油断は禁物だ。', romaji: 'Tatoe beteran to iedomo, yudan wa kinmotsu da.', khSound: 'តាតូអេ បេតេរ៉ាន់ តូ អ៊ីអេដូម៉ូ យុដាន់ វ៉ា គីនម៉ូត្ស៊ឹ ដា', khMeaning: 'ទោះបីជាអ្នកមានបទពិសោធន៍យូរឆ្នាំក៏ដោយ ក៏ហាមធ្វេសប្រហែសដែរ។', note: 'សង្កត់ធ្ងន់លើលក្ខខណ្ឌកម្រិតខ្ពស់' },
+      { id: 'g1_3', lvl: 'N1', pattern: '〜いかんにかかわらず (មិនថា...បែបណាក៏ដោយ)', jp: '理由のいかんにかかわらず、無断欠勤は認められない。', romaji: 'Riyuu no ikan ni kakawarazu, mudan kekkin wa mitomerarenai.', khSound: 'រីយូ ណូ អ៊ីកាន់ នី កាកាវ៉ារ៉ាហ្ស៊ុ មុដាន់ កេគគីន វ៉ា មីតូមេរ៉ារ៉េណៃ', khMeaning: 'មិនថាមូលហេតុបែបណាក៏ដោយ ការអវត្តមានដោយគ្មានការអនុញ្ញាតមិនត្រូវបានទទួលយកទេ។', note: 'ប្រើក្នុងបទប្បញ្ញត្តិក្រុមហ៊ុន' },
+      { id: 'g1_4', lvl: 'N1', pattern: '〜てやまない (ប្រាថ្នា/គោរពឥតឈប់ឈរ)', jp: '皆様のご健康とご活躍を願ってやみません。', romaji: 'Minasama no gokenkou to gokatsuyaku wo negatte yamimasen.', khSound: 'មីណាសាម៉ា ណូ ហ្គោគេនកូ តូ ហ្គោគាត្ស៊ឹយ៉ាគុ អូ ណេហ្កាត់តេ យ៉ាមីម៉ាសេន', khMeaning: 'សូមជូនពរអ្នកទាំងអស់គ្នាឲ្យមានសុខភាពល្អ និងជោគជ័យជានិច្ចនិរន្តរ៍។', note: 'ប្រើក្នុងសុន្ទរកថា និងលិខិតផ្លូវការ' },
+      { id: 'g1_5', lvl: 'N1', pattern: '〜あっての (មាន...ទើបមាន...)', jp: '社員の協力あっての会社の成功です。', romaji: 'Shain no kyouryoku atte no kaisha no seikou desu.', khSound: 'ស្យាអ៊ីន ណូ ឃ្យូរ្យូគុ អាត់តេ ណូ កៃស្យា ណូ សេកូ ដេសឹ', khMeaning: 'ភាពជោគជ័យរបស់ក្រុមហ៊ុនគឺកើតឡើងដោយសារកិច្ចសហការរបស់បុគ្គលិក។', note: 'បញ្ជាក់ពីមូលដ្ឋានគ្រឹះដែលមិនអាចខ្វះបាន' }
     ];
 
-    // លេខរាប់ និងថ្ងៃ
+    // =========================================================================
+    // ៥. លេខរាប់ ម៉ោង ថ្ងៃ ខែ និងឯកតារាប់
+    // =========================================================================
     const NUMBERS_AND_DAYS = [
       { id: 'n0', jp: 'ゼロ / れい', romaji: 'Zero / Rei', khSound: 'ហ្សេរ៉ូ / រេ', khMeaning: 'លេខ ០ (សូន្យ)' },
       { id: 'n1', jp: '一 (いち)', romaji: 'Ichi', khSound: 'អ៊ីឈិ', khMeaning: 'លេខ ១ (មួយ)' },
@@ -1040,34 +1139,41 @@
       { id: 'n10', jp: '十 (じゅう)', romaji: 'Juu', khSound: 'ជូ', khMeaning: 'លេខ ១០ (ដប់)' },
       { id: 'n100', jp: '百 (ひゃく)', romaji: 'Hyaku', khSound: 'ហ្យាគុ', khMeaning: 'លេខ ១០០ (មួយរយ)' },
       { id: 'n1000', jp: '千 (せん)', romaji: 'Sen', khSound: 'សេន', khMeaning: 'លេខ ១,០០០ (មួយពាន់)' },
+      { id: 'n10000', jp: '一万 (いちまん)', romaji: 'Ichiman', khSound: 'អ៊ីឈិម៉ាន់', khMeaning: 'លេខ ១០,០០០ (មួយម៉ឺន)' },
+      { id: 'nyen', jp: '千円 (せんえん)', romaji: 'Sen-en', khSound: 'សេនអេន', khMeaning: '១,០០០ យ៉េន (លុយជប៉ុន)' },
       { id: 'd1', jp: '月曜日 (げつようび)', romaji: 'Getsuyoubi', khSound: 'ហ្គេតស៊ុយ៉ូប៊ី', khMeaning: 'ថ្ងៃច័ន្ទ' },
       { id: 'd2', jp: '火曜日 (かようび)', romaji: 'Kayoubi', khSound: 'កាយ៉ូប៊ី', khMeaning: 'ថ្ងៃអង្គារ' },
       { id: 'd3', jp: '水曜日 (すいようび)', romaji: 'Suiyoubi', khSound: 'ស៊ុយយ៉ូប៊ី', khMeaning: 'ថ្ងៃពុធ' },
       { id: 'd4', jp: '木曜日 (もくようび)', romaji: 'Mokuyoubi', khSound: 'ម៉ូគុយ៉ូប៊ី', khMeaning: 'ថ្ងៃព្រហស្បតិ៍' },
       { id: 'd5', jp: '金曜日 (きんようび)', romaji: 'Kinyoubi', khSound: 'គីនយ៉ូប៊ី', khMeaning: 'ថ្ងៃសុក្រ' },
       { id: 'd6', jp: '土曜日 (どようび)', romaji: 'Doyoubi', khSound: 'ដូយ៉ូប៊ី', khMeaning: 'ថ្ងៃសៅរ៍' },
-      { id: 'd7', jp: '日曜日 (にちようび)', romaji: 'Nichiyoubi', khSound: 'នីឈីយ៉ូប៊ី', khMeaning: 'ថ្ងៃអាទិត្យ' }
+      { id: 'd7', jp: '日曜日 (にちようび)', romaji: 'Nichiyoubi', khSound: 'នីឈីយ៉ូប៊ី', khMeaning: 'ថ្ងៃអាទិត្យ' },
+      { id: 'tm1', jp: '午前九時 (ごぜんくじ)', romaji: 'Gozen kuji', khSound: 'ហ្គោហ្សេន គុជិ', khMeaning: 'ម៉ោង ៩ ព្រឹក (AM)' },
+      { id: 'tm2', jp: '午後五時半 (ごごごじはん)', romaji: 'Gogo gojihan', khSound: 'ហ្គោហ្គោ ហ្គោជិហាន់', khMeaning: 'ម៉ោង ៥:៣០ ល្ងាច (PM)' },
+      { id: 'ct1', jp: '一つ・二つ・三つ', romaji: 'Hitotsu / Futatsu / Mittsu', khSound: 'ហ៊ីតូត្ស៊ឹ / ហ៊្វុតាត្ស៊ឹ / មីតត្ស៊ឹ', khMeaning: 'រាប់វត្ថុទូទៅ ១, ២, ៣' },
+      { id: 'ct2', jp: '一人・二人・三人', romaji: 'Hitori / Futari / Sannin', khSound: 'ហ៊ីតូរី / ហ៊្វុតារី / សាន់នីន', khMeaning: 'រាប់មនុស្ស ១ នាក់, ២ នាក់, ៣ នាក់' }
     ];
 
     // State
     let activeCategory = 'all';
     let searchQuery = '';
-    let activeKanjiCategory = 'all';
-    let kanjiSearchQuery = '';
+    let jlptMode = 'kanji'; // 'kanji' | 'grammar'
+    let activeJlptLevel = 'all';
+    let jlptSearchQuery = '';
     let kanaMode = 'hiragana';
     let slowSpeech = false;
-    let favorites = JSON.parse(localStorage.getItem('jp_kh_favs') || '[]');
+    let favorites = [];
+    try { favorites = JSON.parse(localStorage.getItem('jp_kh_favs') || '[]'); } catch { favorites = []; }
     let toastTimer = null;
 
     // Quiz State
-    let quizMode = 'all';
+    let quizFilter = 'all';
     let quizScore = 0;
     let quizTotal = 0;
     let quizStreak = 0;
     let currentQuestion = null;
     let quizAnswered = false;
 
-    // ជំនួយបង្ហាញ Toast
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
@@ -1078,22 +1184,18 @@
 
     // មុខងារចាក់សំឡេងជប៉ុន (Android TTS Bridge ឬ Web Speech API)
     function speakJapanese(text, sourceEl = null) {
-      const cleanText = text.split('/')[0].replace(/\(.*?\)/g, '').trim();
+      const cleanText = text.split('/')[0].replace(/\(.*?\)/g, '').replace(/（.*?）/g, '').trim();
       const rate = slowSpeech ? 0.65 : 0.95;
 
       document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
-      if (sourceEl) {
-        sourceEl.classList.add('speaking');
-      }
+      if (sourceEl) sourceEl.classList.add('speaking');
 
       if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
         const ok = window.AndroidTTS.speak(cleanText, rate);
         if (!ok) {
           showToast('សូមដំឡើងសំឡេងជប៉ុននៅក្នុង Text-to-Speech របស់ទូរស័ព្ទ');
         }
-        if (sourceEl) {
-          setTimeout(() => sourceEl.classList.remove('speaking'), 1100);
-        }
+        if (sourceEl) setTimeout(() => sourceEl.classList.remove('speaking'), 1100);
         return;
       }
 
@@ -1110,9 +1212,7 @@
 
       const voices = window.speechSynthesis.getVoices();
       const jpVoice = voices.find(v => v.lang.toLowerCase().startsWith('ja'));
-      if (jpVoice) {
-        utterance.voice = jpVoice;
-      }
+      if (jpVoice) utterance.voice = jpVoice;
 
       if (sourceEl) {
         utterance.onend = () => sourceEl.classList.remove('speaking');
@@ -1126,7 +1226,6 @@
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
-    // ប៊ូតុងប្តូរល្បឿន
     document.getElementById('speedToggle').addEventListener('click', (e) => {
       slowSpeech = !slowSpeech;
       e.currentTarget.classList.toggle('slow', slowSpeech);
@@ -1134,7 +1233,6 @@
       showToast(slowSpeech ? 'បានបើកសំឡេងអានយឺតៗ' : 'បានប្តូរទៅសំឡេងធម្មតា');
     });
 
-    // រក្សាទុកចំណូលចិត្ត
     function toggleFavorite(id) {
       if (favorites.includes(id)) {
         favorites = favorites.filter(f => f !== id);
@@ -1143,30 +1241,32 @@
         favorites.push(id);
         showToast('បានរក្សាទុក ⭐');
       }
-      localStorage.setItem('jp_kh_favs', JSON.stringify(favorites));
+      try { localStorage.setItem('jp_kh_favs', JSON.stringify(favorites)); } catch {}
       renderPhrases();
-      renderKanji();
+      renderJlpt();
       renderNumbers();
       renderFavorites();
     }
 
-    // បង្កើត HTML Card
     function createItemCard(item) {
       const isSaved = favorites.includes(item.id);
       const card = document.createElement('div');
       card.className = 'card';
+      const lvlBadge = item.lvl ? `<span class="level-tag lvl-${item.lvl}">${item.lvl}</span>` : '';
+      const catBadge = item.cat && CAT_LABELS[item.cat] ? `<span class="cat-tag">${CAT_LABELS[item.cat]}</span>` : '';
+      const metaHtml = (lvlBadge || catBadge) ? `<div class="card-meta">${lvlBadge}${catBadge}</div>` : '';
+
       card.innerHTML = `
         <div class="card-info">
+          ${metaHtml}
           <div class="jp-text">${item.jp}</div>
           <div class="romaji">${item.romaji}</div>
           <div class="kh-sound">🔊 ${item.khSound}</div>
           <div class="kh-meaning">${item.khMeaning}</div>
         </div>
         <div class="card-actions">
-          <button class="play-btn" type="button" aria-label="ចាក់សំឡេង ${item.romaji}">🔊</button>
-          <button class="fav-btn ${isSaved ? 'saved' : ''}" type="button" aria-label="រក្សាទុក">
-            ${isSaved ? '★' : '☆'}
-          </button>
+          <button class="play-btn" type="button" aria-label="ចាក់សំឡេង">🔊</button>
+          <button class="fav-btn ${isSaved ? 'saved' : ''}" type="button" aria-label="រក្សាទុក">${isSaved ? '★' : '☆'}</button>
         </div>
       `;
 
@@ -1175,7 +1275,6 @@
       return card;
     }
 
-    // បង្កើត Kanji N5 Card
     function createKanjiCard(item) {
       const isSaved = favorites.includes(item.id);
       const card = document.createElement('div');
@@ -1186,7 +1285,10 @@
           <div class="kanji-strokes">${item.strokes} គំនូស</div>
         </div>
         <div class="kanji-details">
-          <div class="kanji-meaning">${item.khMeaning}</div>
+          <div class="kanji-meaning">
+            <span class="level-tag lvl-${item.lvl}">${item.lvl}</span>
+            <span>${item.khMeaning}</span>
+          </div>
           <div class="kanji-readings">
             <div><span class="reading-tag tag-on">On</span> ${item.on}</div>
             <div><span class="reading-tag tag-kun">Kun</span> ${item.kun}</div>
@@ -1198,9 +1300,7 @@
         </div>
         <div class="card-actions">
           <button class="play-btn" type="button" aria-label="ចាក់សំឡេង ${item.exRomaji}">🔊</button>
-          <button class="fav-btn ${isSaved ? 'saved' : ''}" type="button" aria-label="រក្សាទុក">
-            ${isSaved ? '★' : '☆'}
-          </button>
+          <button class="fav-btn ${isSaved ? 'saved' : ''}" type="button" aria-label="រក្សាទុក">${isSaved ? '★' : '☆'}</button>
         </div>
       `;
 
@@ -1209,7 +1309,33 @@
       return card;
     }
 
-    // បង្ហាញ Chips ប្រភេទពាក្យ
+    function createGrammarCard(item) {
+      const isSaved = favorites.includes(item.id);
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-info">
+          <div class="card-meta">
+            <span class="level-tag lvl-${item.lvl}">${item.lvl}</span>
+            <span class="cat-tag">${item.pattern}</span>
+          </div>
+          <div class="jp-text">${item.jp}</div>
+          <div class="romaji">${item.romaji}</div>
+          <div class="kh-sound">🔊 ${item.khSound}</div>
+          <div class="kh-meaning">${item.khMeaning}</div>
+          <div class="grammar-note">💡 ${item.note}</div>
+        </div>
+        <div class="card-actions">
+          <button class="play-btn" type="button" aria-label="ចាក់សំឡេង">🔊</button>
+          <button class="fav-btn ${isSaved ? 'saved' : ''}" type="button" aria-label="រក្សាទុក">${isSaved ? '★' : '☆'}</button>
+        </div>
+      `;
+
+      card.querySelector('.play-btn').addEventListener('click', () => speakJapanese(item.jp, card));
+      card.querySelector('.fav-btn').addEventListener('click', () => toggleFavorite(item.id));
+      return card;
+    }
+
     function renderCategoryChips() {
       const container = document.getElementById('categoryChips');
       container.innerHTML = '';
@@ -1227,7 +1353,6 @@
       });
     }
 
-    // បង្ហាញបញ្ជីពាក្យប្រចាំថ្ងៃ
     function renderPhrases() {
       const list = document.getElementById('phraseList');
       const q = searchQuery.trim().toLowerCase();
@@ -1238,71 +1363,100 @@
           p.jp.toLowerCase().includes(q) ||
           p.romaji.toLowerCase().includes(q) ||
           p.khSound.toLowerCase().includes(q) ||
-          p.khMeaning.toLowerCase().includes(q);
+          p.khMeaning.toLowerCase().includes(q) ||
+          (p.lvl && p.lvl.toLowerCase().includes(q));
         return matchCat && matchQuery;
       });
 
-      document.getElementById('phraseCount').textContent = `${filtered.length} ឃ្លា`;
+      document.getElementById('phraseCount').textContent = `${filtered.length} ប្រយោគ`;
       list.innerHTML = '';
 
       if (filtered.length === 0) {
-        list.innerHTML = '<div class="empty-state">រកមិនឃើញពាក្យដែលអ្នកស្វែងរកទេ 🔎</div>';
+        list.innerHTML = '<div class="empty-state">រកមិនឃើញសន្ទនាដែលអ្នកស្វែងរកទេ 🔎</div>';
         return;
       }
 
       filtered.forEach(item => list.appendChild(createItemCard(item)));
     }
 
-    // បង្ហាញ Chips ប្រភេទ Kanji
-    function renderKanjiChips() {
-      const container = document.getElementById('kanjiCategoryChips');
-      container.innerHTML = '';
-      KANJI_CATEGORIES.forEach(cat => {
+    function renderJlptPills() {
+      const box = document.getElementById('jlptLevelPills');
+      box.innerHTML = '';
+      JLPT_LEVELS.forEach(lvl => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `chip ${activeKanjiCategory === cat.id ? 'active' : ''}`;
-        btn.textContent = cat.label;
+        btn.className = `level-pill ${activeJlptLevel === lvl ? 'active' : ''}`;
+        btn.textContent = lvl === 'all' ? 'ទាំងអស់' : lvl;
         btn.addEventListener('click', () => {
-          activeKanjiCategory = cat.id;
-          renderKanjiChips();
-          renderKanji();
+          activeJlptLevel = lvl;
+          renderJlptPills();
+          renderJlpt();
         });
-        container.appendChild(btn);
+        box.appendChild(btn);
       });
     }
 
-    // បង្ហាញ Kanji N5
-    function renderKanji() {
-      const list = document.getElementById('kanjiList');
-      const q = kanjiSearchQuery.trim().toLowerCase();
-
-      const filtered = KANJI_N5.filter(k => {
-        const matchCat = activeKanjiCategory === 'all' || k.cat === activeKanjiCategory;
-        const matchQuery = !q ||
-          k.kanji.includes(q) ||
-          k.on.toLowerCase().includes(q) ||
-          k.kun.toLowerCase().includes(q) ||
-          k.khMeaning.toLowerCase().includes(q) ||
-          k.exWord.toLowerCase().includes(q) ||
-          k.exKana.toLowerCase().includes(q) ||
-          k.exRomaji.toLowerCase().includes(q) ||
-          k.exKhSound.toLowerCase().includes(q) ||
-          k.exKhMeaning.toLowerCase().includes(q);
-        return matchCat && matchQuery;
-      });
-
-      document.getElementById('kanjiCount').textContent = `${filtered.length} អក្សរ`;
+    function renderJlpt() {
+      const list = document.getElementById('jlptList');
+      const q = jlptSearchQuery.trim().toLowerCase();
       list.innerHTML = '';
 
-      if (filtered.length === 0) {
-        list.innerHTML = '<div class="empty-state">រកមិនឃើញអក្សរ Kanji ដែលអ្នកស្វែងរកទេ 🔎</div>';
-        return;
-      }
+      if (jlptMode === 'kanji') {
+        const filtered = KANJI_DATA.filter(k => {
+          const matchLvl = activeJlptLevel === 'all' || k.lvl === activeJlptLevel;
+          const matchQ = !q ||
+            k.kanji.includes(q) ||
+            k.on.toLowerCase().includes(q) ||
+            k.kun.toLowerCase().includes(q) ||
+            k.khMeaning.toLowerCase().includes(q) ||
+            k.exWord.toLowerCase().includes(q) ||
+            k.exKana.toLowerCase().includes(q) ||
+            k.exRomaji.toLowerCase().includes(q) ||
+            k.exKhMeaning.toLowerCase().includes(q);
+          return matchLvl && matchQ;
+        });
 
-      filtered.forEach(item => list.appendChild(createKanjiCard(item)));
+        document.getElementById('jlptCount').textContent = `${filtered.length} Kanji`;
+        if (filtered.length === 0) {
+          list.innerHTML = '<div class="empty-state">រកមិនឃើញអក្សរ Kanji ទេ 🔎</div>';
+          return;
+        }
+        filtered.forEach(item => list.appendChild(createKanjiCard(item)));
+      } else {
+        const filtered = GRAMMAR_DATA.filter(g => {
+          const matchLvl = activeJlptLevel === 'all' || g.lvl === activeJlptLevel;
+          const matchQ = !q ||
+            g.pattern.toLowerCase().includes(q) ||
+            g.jp.toLowerCase().includes(q) ||
+            g.romaji.toLowerCase().includes(q) ||
+            g.khMeaning.toLowerCase().includes(q) ||
+            g.note.toLowerCase().includes(q);
+          return matchLvl && matchQ;
+        });
+
+        document.getElementById('jlptCount').textContent = `${filtered.length} ទម្រង់`;
+        if (filtered.length === 0) {
+          list.innerHTML = '<div class="empty-state">រកមិនឃើញទម្រង់វេយ្យាករណ៍ទេ 🔎</div>';
+          return;
+        }
+        filtered.forEach(item => list.appendChild(createGrammarCard(item)));
+      }
     }
 
-    // បង្ហាញតារាង Kana
+    document.getElementById('btnModeKanji').addEventListener('click', () => {
+      jlptMode = 'kanji';
+      document.getElementById('btnModeKanji').classList.add('active');
+      document.getElementById('btnModeGrammar').classList.remove('active');
+      renderJlpt();
+    });
+
+    document.getElementById('btnModeGrammar').addEventListener('click', () => {
+      jlptMode = 'grammar';
+      document.getElementById('btnModeGrammar').classList.add('active');
+      document.getElementById('btnModeKanji').classList.remove('active');
+      renderJlpt();
+    });
+
     function renderKana() {
       const grid = document.getElementById('kanaGrid');
       const badge = document.getElementById('kanaBadge');
@@ -1342,51 +1496,70 @@
       renderKana();
     });
 
-    // បង្ហាញលេខ និងថ្ងៃ
     function renderNumbers() {
       const list = document.getElementById('numberList');
       list.innerHTML = '';
       NUMBERS_AND_DAYS.forEach(item => list.appendChild(createItemCard(item)));
     }
 
-    // បង្ហាញចំណូលចិត្ត
     function renderFavorites() {
       const list = document.getElementById('favList');
-      const savedBasic = [...PHRASES, ...NUMBERS_AND_DAYS].filter(item => favorites.includes(item.id));
-      const savedKanji = KANJI_N5.filter(item => favorites.includes(item.id));
-      const totalSaved = savedBasic.length + savedKanji.length;
+      const savedPhrases = [...PHRASES, ...NUMBERS_AND_DAYS].filter(i => favorites.includes(i.id));
+      const savedKanji = KANJI_DATA.filter(i => favorites.includes(i.id));
+      const savedGrammar = GRAMMAR_DATA.filter(i => favorites.includes(i.id));
+      const total = savedPhrases.length + savedKanji.length + savedGrammar.length;
 
-      document.getElementById('favCount').textContent = `${totalSaved} មុខ`;
+      document.getElementById('favCount').textContent = `${total} មុខ`;
       list.innerHTML = '';
 
-      if (totalSaved === 0) {
-        list.innerHTML = '<div class="empty-state">មិនទាន់មានពាក្យ ឬ Kanji រក្សាទុកទេ។ ចុចរូបផ្កាយ ☆ ដើម្បីរក្សាទុក!</div>';
+      if (total === 0) {
+        list.innerHTML = '<div class="empty-state">មិនទាន់មានមេរៀនរក្សាទុកទេ។ ចុចរូបផ្កាយ ☆ ដើម្បីរក្សាទុក!</div>';
         return;
       }
 
       savedKanji.forEach(item => list.appendChild(createKanjiCard(item)));
-      savedBasic.forEach(item => list.appendChild(createItemCard(item)));
+      savedGrammar.forEach(item => list.appendChild(createGrammarCard(item)));
+      savedPhrases.forEach(item => list.appendChild(createItemCard(item)));
     }
 
-    // មុខងារ Quiz
+    // Quiz
+    const QUIZ_FILTERS = [
+      { id: 'all', label: 'ទាំងអស់' },
+      { id: 'phrases', label: 'សន្ទនា' },
+      { id: 'N5', label: 'N5' },
+      { id: 'N4', label: 'N4' },
+      { id: 'N3', label: 'N3' },
+      { id: 'N2', label: 'N2' },
+      { id: 'N1', label: 'N1' }
+    ];
+
+    function renderQuizFilters() {
+      const box = document.getElementById('quizFilterChips');
+      box.innerHTML = '';
+      QUIZ_FILTERS.forEach(f => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `chip ${quizFilter === f.id ? 'active' : ''}`;
+        btn.textContent = f.label;
+        btn.addEventListener('click', () => {
+          quizFilter = f.id;
+          renderQuizFilters();
+          loadQuizQuestion();
+        });
+        box.appendChild(btn);
+      });
+    }
+
     function getQuizPool() {
-      const kanjiPool = KANJI_N5.map(k => ({
-        id: k.id,
-        jp: `${k.kanji} (${k.exWord})`,
-        speakText: k.exKana,
-        romaji: k.exRomaji,
-        khSound: k.exKhSound,
-        khMeaning: `${k.khMeaning} — ឧ. ${k.exKhMeaning}`
-      }));
+      const phraseItems = PHRASES.map(p => ({ id: p.id, lvl: p.lvl, jp: p.jp, speakText: p.jp, romaji: p.romaji, khSound: p.khSound, khMeaning: p.khMeaning }));
+      const kanjiItems = KANJI_DATA.map(k => ({ id: k.id, lvl: k.lvl, jp: `${k.kanji} (${k.exWord})`, speakText: k.exKana, romaji: k.exRomaji, khSound: k.exKhSound, khMeaning: `${k.khMeaning} — ${k.exKhMeaning}` }));
+      const grammarItems = GRAMMAR_DATA.map(g => ({ id: g.id, lvl: g.lvl, jp: g.jp, speakText: g.jp, romaji: g.romaji, khSound: g.khSound, khMeaning: `${g.pattern} : ${g.khMeaning}` }));
 
-      const phrasePool = [...PHRASES, ...NUMBERS_AND_DAYS].map(p => ({
-        ...p,
-        speakText: p.jp
-      }));
-
-      if (quizMode === 'kanji') return kanjiPool;
-      if (quizMode === 'phrases') return phrasePool;
-      return [...phrasePool, ...kanjiPool];
+      if (quizFilter === 'phrases') return phraseItems;
+      if (['N5', 'N4', 'N3', 'N2', 'N1'].includes(quizFilter)) {
+        return [...phraseItems, ...kanjiItems, ...grammarItems].filter(x => x.lvl === quizFilter);
+      }
+      return [...phraseItems, ...kanjiItems, ...grammarItems];
     }
 
     function loadQuizQuestion() {
@@ -1403,7 +1576,7 @@
       const options = [target, ...distractors].sort(() => Math.random() - 0.5);
 
       document.getElementById('quizJp').textContent = target.jp;
-      document.getElementById('quizRomaji').textContent = `${target.romaji} • ${target.khSound}`;
+      document.getElementById('quizRomaji').textContent = `${target.lvl ? '[' + target.lvl + '] ' : ''}${target.romaji} • ${target.khSound}`;
       document.getElementById('quizFeedback').textContent = '';
       document.getElementById('quizNextBtn').classList.remove('show');
 
@@ -1425,12 +1598,9 @@
       quizAnswered = true;
       quizTotal += 1;
 
-      const allBtns = document.querySelectorAll('.quiz-opt');
-      allBtns.forEach(b => {
+      document.querySelectorAll('.quiz-opt').forEach(b => {
         b.disabled = true;
-        if (b.textContent === currentQuestion.khMeaning) {
-          b.classList.add('correct');
-        }
+        if (b.textContent === currentQuestion.khMeaning) b.classList.add('correct');
       });
 
       const feedback = document.getElementById('quizFeedback');
@@ -1448,18 +1618,8 @@
 
       document.getElementById('quizScore').textContent = `ពិន្ទុ: ${quizScore} / ${quizTotal}`;
       document.getElementById('quizStreak').textContent = `ជាប់គ្នា: ${quizStreak} 🔥`;
-      document.getElementById('quizNextBtn').classList.remove('hidden');
       document.getElementById('quizNextBtn').classList.add('show');
     }
-
-    document.querySelectorAll('.quiz-mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        quizMode = btn.dataset.mode;
-        document.querySelectorAll('.quiz-mode-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        loadQuizQuestion();
-      });
-    });
 
     document.getElementById('quizSpeakBtn').addEventListener('click', () => {
       if (currentQuestion) speakJapanese(currentQuestion.speakText);
@@ -1470,18 +1630,16 @@
       if (currentQuestion) speakJapanese(currentQuestion.speakText);
     });
 
-    // ស្វែងរក
     document.getElementById('searchInput').addEventListener('input', (e) => {
       searchQuery = e.target.value;
       renderPhrases();
     });
 
-    document.getElementById('kanjiSearchInput').addEventListener('input', (e) => {
-      kanjiSearchQuery = e.target.value;
-      renderKanji();
+    document.getElementById('jlptSearchInput').addEventListener('input', (e) => {
+      jlptSearchQuery = e.target.value;
+      renderJlpt();
     });
 
-    // ប្តូរ Tab ខាងក្រោម
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.addEventListener('click', () => {
         const targetId = btn.dataset.tab;
@@ -1493,14 +1651,15 @@
       });
     });
 
-    // ចាប់ផ្តើមដំណើរការ
+    // Init
     renderCategoryChips();
     renderPhrases();
     renderKana();
-    renderKanjiChips();
-    renderKanji();
+    renderJlptPills();
+    renderJlpt();
     renderNumbers();
     renderFavorites();
+    renderQuizFilters();
     loadQuizQuestion();
   </script>
 </body>
